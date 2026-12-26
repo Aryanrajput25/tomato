@@ -1,0 +1,109 @@
+{
+  "timestamp": "2026-12-26T17:41:22.883Z",
+  "base_url": "https://tomato-backend-0fg9.onrender.com",
+  "scope": "smoke only; not the required full evaluation",
+  "requests": [
+    {
+      "name": "dependency_health",
+      "status": 200,
+      "elapsed_ms": 2687
+    },
+    {
+      "name": "readiness",
+      "status": 200,
+      "elapsed_ms": 251
+    },
+    {
+      "name": "swagger",
+      "status": 200,
+      "elapsed_ms": 1078
+    },
+    {
+      "name": "openapi",
+      "status": 200,
+      "elapsed_ms": 12755
+    },
+    {
+      "name": "anonymous_admin_denied",
+      "status": 401,
+      "elapsed_ms": 227
+    },
+    {
+      "name": "actor_provisioning",
+      "status": 201,
+      "elapsed_ms": 3031
+    },
+    {
+      "name": "customer_admin_denied",
+      "status": 403,
+      "elapsed_ms": 765
+    },
+    {
+      "name": "order_creation",
+      "status": 201,
+      "elapsed_ms": 1090
+    },
+    {
+      "name": "order_ownership_denied",
+      "status": 403,
+      "elapsed_ms": 286
+    },
+    {
+      "name": "unsigned_payment_denied",
+      "status": 401,
+      "elapsed_ms": 217
+    },
+    {
+      "name": "signed_payment",
+      "status": 200,
+      "elapsed_ms": 416
+    },
+    {
+      "name": "restaurant_acceptance",
+      "status": 200,
+      "elapsed_ms": 877
+    },
+    {
+      "name": "order_ready",
+      "status": 200,
+      "elapsed_ms": 381
+    },
+    {
+      "name": "offer_poll",
+      "status": 200,
+      "elapsed_ms": 712
+    },
+    {
+      "name": "offer_acceptance",
+      "status": 200,
+      "elapsed_ms": 797
+    },
+    {
+      "name": "rider_movement",
+      "status": 200,
+      "elapsed_ms": 423
+    },
+    {
+      "name": "pickup",
+      "status": 200,
+      "elapsed_ms": 467
+    },
+    {
+      "name": "delivery",
+      "status": 200,
+      "elapsed_ms": 433
+    }
+  ],
+  "passed": true,
+  "actor_counts": {
+    "riders": 2,
+    "restaurants": 1,
+    "customers": 2
+  },
+  "order_id": "c1aac425-14a0-4cf4-910d-1438863ebaf2",
+  "offer_observed_ms": 1901,
+  "sse_snapshots": 6,
+  "live_location_eta_via_sse": true,
+  "delivered_status_via_sse": true,
+  "elapsed_seconds": 28.19
+}

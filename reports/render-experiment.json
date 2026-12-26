@@ -1,0 +1,94 @@
+{
+  "timestamp": "2026-12-26T17:10:12.435824+00:00",
+  "state": "live_smoke_passed_full_evaluation_incomplete_not_ready",
+  "workspace_id": "tea-dcnu106k1f9s73a1qu20",
+  "auto_sync": false,
+  "auto_deploy": false,
+  "existing_upstash_database_id": "0c11cc60-be52-492d-b827-6f9e3b0e3de0",
+  "upstash_plan": "free",
+  "upstash_auto_upgrade": false,
+  "git_branch": "codex/postgresql-migration",
+  "source_commit": "a6225f0e1781de9275872a33b6395a8e1c440d48",
+  "mysql_backup_branch": "codex/backup-mysql-before-postgres",
+  "backup_commit": "7a7207328c71198b6fb3797d7bdc93314161582a",
+  "both_branches_pushed_and_remote_verified": true,
+  "github_actions": {
+    "url": "https://github.com/Aryanrajput25/tomato/actions/runs/51979761539",
+    "status": "success",
+    "profiles": [
+      "default",
+      "render-free"
+    ]
+  },
+  "cloud_resources_created_this_experiment": true,
+  "public_startup_measured": true,
+  "public_smoke_test_run": true,
+  "public_full_evaluation_run": true,
+  "public_readiness_verified": true,
+  "payment_details_supplied": false,
+  "original_unapplied_blueprint_id": "exs-dcnv7id9fdbs73f64f5g",
+  "original_unapplied_sync_id": "exe-dcnv7it9fdbs73f64g90",
+  "service_id": "srv-dcnvmbkipgvc73drvt60",
+  "postgres_id": "dpg-dcnvlmkipgvc73dru1gg-a",
+  "deploy_id": "dep-dcnvmbsipgvc73drvv00",
+  "public_url": "https://tomato-backend-0fg9.onrender.com",
+  "swagger_url": "https://tomato-backend-0fg9.onrender.com/docs",
+  "required_environment_variable_names_present": true,
+  "secret_values_read": false,
+  "web_plan": "free",
+  "postgres_plan": "free",
+  "postgres_version": "17",
+  "postgres_external_access_disabled": true,
+  "postgres_expires_at": "2027-01-25T17:35:23.05784Z",
+  "deploy_started_at": "2026-12-26T17:36:47.992372Z",
+  "build_finished_at": "2026-12-26T17:37:56.999042Z",
+  "actual_blueprint_id": "exs-dcnvf3cipgvc73dr9gcg",
+  "actual_blueprint_auto_sync": false,
+  "actual_blueprint_source_branch": "main",
+  "service_source_branch": "codex/postgresql-migration",
+  "service_deploy_status": "live",
+  "deploy_finished_at": "2026-12-26T17:40:22.548428Z",
+  "spring_startup_seconds": 122.402,
+  "process_elapsed_at_spring_ready_seconds": 126.902,
+  "deploy_total_seconds": 214.556,
+  "public_smoke_passed": true,
+  "observed_cpu_limit_cores": 0.15,
+  "observed_memory_limit_bytes": 536870900,
+  "direct_database_audit": "blocked by private-only SQL access; no allowlist changes made",
+  "initial_unapplied_planned_resources": [
+    {
+      "name": "tomato-postgres-8j71",
+      "type": "postgres",
+      "plan": "free",
+      "version": "17",
+      "region": "frankfurt"
+    },
+    {
+      "name": "tomato-backend-8j71",
+      "type": "web",
+      "runtime": "docker",
+      "plan": "free",
+      "region": "frankfurt",
+      "instances": 1
+    }
+  ],
+  "actual_resources": [
+    {
+      "id": "srv-dcnvmbkipgvc73drvt60",
+      "name": "tomato-backend",
+      "type": "web",
+      "plan": "free"
+    },
+    {
+      "id": "dpg-dcnvlmkipgvc73dru1gg-a",
+      "name": "tomato-postgres",
+      "type": "postgres",
+      "plan": "free",
+      "version": "17.12"
+    }
+  ],
+  "evaluation_readiness_verified": false,
+  "full_evaluation_passed": false,
+  "observed_web_cpu_peak_cores": 0.15,
+  "observed_web_memory_peak_bytes": 402071550
+}

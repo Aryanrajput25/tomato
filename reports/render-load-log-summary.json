@@ -1,0 +1,88 @@
+{
+  "scope": "Filtered application error logs during/after the bounded full attempt",
+  "has_more": false,
+  "simulator_stopped_at": "2026-12-26T17:51:25.521650Z",
+  "observations": [
+    {
+      "timestamp": "2026-12-26T17:51:28.448034499Z",
+      "message": "2026-12-26 17:51:28.447 level=ERROR logger=com.tomato.Errors message=request_failed type=AsyncRequestNotUsableException"
+    },
+    {
+      "timestamp": "2026-12-26T17:51:28.550209807Z",
+      "message": "2026-12-26 17:51:28.448 level=WARN logger=o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver message=Failure in @ExceptionHandler com.tomato.Errors#other(Exception)"
+    },
+    {
+      "timestamp": "2026-12-26T17:51:28.648141826Z",
+      "message": "2026-12-26 17:51:28.646 level=ERROR logger=com.tomato.Errors message=request_failed type=AsyncRequestNotUsableException"
+    },
+    {
+      "timestamp": "2026-12-26T17:51:28.650340779Z",
+      "message": "2026-12-26 17:51:28.648 level=WARN logger=o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver message=Failure in @ExceptionHandler com.tomato.Errors#other(Exception)"
+    },
+    {
+      "timestamp": "2026-12-26T17:51:28.848253593Z",
+      "message": "2026-12-26 17:51:28.846 level=ERROR logger=com.tomato.Errors message=request_failed type=AsyncRequestNotUsableException"
+    },
+    {
+      "timestamp": "2026-12-26T17:51:28.848328837Z",
+      "message": "2026-12-26 17:51:28.846 level=ERROR logger=com.tomato.Errors message=request_failed type=AsyncRequestNotUsableException"
+    },
+    {
+      "timestamp": "2026-12-26T17:51:28.848593799Z",
+      "message": "2026-12-26 17:51:28.846 level=WARN logger=o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver message=Failure in @ExceptionHandler com.tomato.Errors#other(Exception)"
+    },
+    {
+      "timestamp": "2026-12-26T17:51:28.850064988Z",
+      "message": "2026-12-26 17:51:28.847 level=WARN logger=o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver message=Failure in @ExceptionHandler com.tomato.Errors#other(Exception)"
+    },
+    {
+      "timestamp": "2026-12-26T17:51:28.946270177Z",
+      "message": "2026-12-26 17:51:28.945 level=ERROR logger=com.tomato.Errors message=request_failed type=AsyncRequestNotUsableException"
+    },
+    {
+      "timestamp": "2026-12-26T17:51:28.974838882Z",
+      "message": "2026-12-26 17:51:28.973 level=ERROR logger=com.tomato.Errors message=request_failed type=AsyncRequestNotUsableException"
+    },
+    {
+      "timestamp": "2026-12-26T17:51:28.976223597Z",
+      "message": "2026-12-26 17:51:28.974 level=WARN logger=o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver message=Failure in @ExceptionHandler com.tomato.Errors#other(Exception)"
+    },
+    {
+      "timestamp": "2026-12-26T17:51:29.049357787Z",
+      "message": "2026-12-26 17:51:28.947 level=WARN logger=o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver message=Failure in @ExceptionHandler com.tomato.Errors#other(Exception)"
+    },
+    {
+      "timestamp": "2026-12-26T17:51:29.147177671Z",
+      "message": "2026-12-26 17:51:29.146 level=ERROR logger=com.tomato.Errors message=request_failed type=AsyncRequestNotUsableException"
+    },
+    {
+      "timestamp": "2026-12-26T17:51:29.149386995Z",
+      "message": "2026-12-26 17:51:29.147 level=WARN logger=o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver message=Failure in @ExceptionHandler com.tomato.Errors#other(Exception)"
+    },
+    {
+      "timestamp": "2026-12-26T17:51:29.273662735Z",
+      "message": "2026-12-26 17:51:29.273 level=ERROR logger=com.tomato.Errors message=request_failed type=AsyncRequestNotUsableException"
+    },
+    {
+      "timestamp": "2026-12-26T17:51:29.347402543Z",
+      "message": "2026-12-26 17:51:29.346 level=ERROR logger=com.tomato.Errors message=request_failed type=AsyncRequestNotUsableException"
+    },
+    {
+      "timestamp": "2026-12-26T17:51:29.450639001Z",
+      "message": "2026-12-26 17:51:29.346 level=WARN logger=o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver message=Failure in @ExceptionHandler com.tomato.Errors#other(Exception)"
+    },
+    {
+      "timestamp": "2026-12-26T17:51:29.452072518Z",
+      "message": "2026-12-26 17:51:29.347 level=WARN logger=o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver message=Failure in @ExceptionHandler com.tomato.Errors#other(Exception)"
+    },
+    {
+      "timestamp": "2026-12-26T17:51:29.452581212Z",
+      "message": "2026-12-26 17:51:29.450 level=ERROR logger=com.tomato.Errors message=request_failed type=AsyncRequestNotUsableException"
+    },
+    {
+      "timestamp": "2026-12-26T17:51:29.454004458Z",
+      "message": "2026-12-26 17:51:29.452 level=WARN logger=o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver message=Failure in @ExceptionHandler com.tomato.Errors#other(Exception)"
+    }
+  ],
+  "interpretation": "Filtered errors begin after the benchmark client was terminated. AsyncRequestNotUsableException does not identify why the benchmark failed to finish; no exclusive root cause established."
+}

@@ -1,6 +1,6 @@
 # Tomato: Render Free + PostgreSQL + existing Upstash
 
-Status: local migration/testing only. No push, resource creation or deployment without explicit user approval. Filess is retired; do not request its credentials. Do not create another Redis database.
+Status: migration pushed and approved Free experiment deployed. Public smoke passed; full evaluation did not complete. See [measured results](RENDER_EXPERIMENT.md). The following steps document the setup process; do not reapply an unapplied plan or create duplicate resources. Filess is retired; do not request its credentials. Do not create another Redis database.
 
 1. Review `deployment/POSTGRESQL_MIGRATION.md`, local integration/load results and the CPU limitation before approving any push.
 2. After approval, push the migration branch and require green GitHub Actions. The current CI runs PostgreSQL 17 and Redis Testcontainers, not service mocks.

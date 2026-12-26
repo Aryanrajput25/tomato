@@ -1,6 +1,6 @@
 # PostgreSQL migration audit
 
-The project now targets PostgreSQL 17, Render Free Spring Boot, native Free Render PostgreSQL, existing Upstash TomatoEval and existing Groq configuration. Filess is retired. Nothing has been pushed or deployed, no new cloud resources were created, and no paid plan was activated.
+The project now targets PostgreSQL 17, Render Free Spring Boot, native Free Render PostgreSQL, existing Upstash TomatoEval and existing Groq configuration. Filess is retired. This document records the pre-deployment local audit. Subsequently, both branches were pushed and the approved Free experiment deployed; see [actual Render results](RENDER_EXPERIMENT.md). No paid plan was activated.
 
 ## Recovery
 
@@ -36,7 +36,7 @@ No OOM or restart occurred. The final200-order tail latency was higher, so no ge
 
 Genuine Groq tool calling was rerun against the PostgreSQL application: six provider responses, grounded assigned rider location/ETA/payment state and cross-customer 403. [AI evidence](../reports/postgres-live-ai.json). It was not repeated for the packaging-only change.
 
-The production Dockerfile builds successfully. The PostgreSQL provider helper compiles. Root `render.yaml` validates against Render's public JSON schema. Remote GitHub Actions is **pending push approval**; CI now tests both profiles.
+The production Dockerfile builds successfully. The PostgreSQL provider helper compiles. Root `render.yaml` validates against Render's public JSON schema. Remote GitHub Actions subsequently passed both profiles: [source CI](https://github.com/Aryanrajput25/tomato/actions/runs/51979761539).
 
 ## Strict 0.1-CPU limitation: not evaluation-ready
 
@@ -50,7 +50,7 @@ Uncapped load samples observed approximately 0.55–1.10 average CPU cores after
 
 The review-only Blueprint defines one Free Docker web service and one native Free PostgreSQL 17 database in Frankfurt, no worker/disk/Redis/paid resource, and auto-deploy off. Private `fromDatabase` host/port/database/user/password references construct the JDBC URL. External SQL access is denied; any separately approved external probe must use a narrow IP allowlist and `sslmode=verify-full`.
 
-Upstash TomatoEval remains unchanged. Load tests used isolated local Redis; fresh Upstash TCP/PubSub and public API/Swagger/SSE/webhook/evaluation/Groq checks remain deployment gates. Credentials stayed ignored/private; the mandated public evaluation webhook test secret is the only intentional shared test value.
+Upstash TomatoEval remains unchanged. Load tests used isolated local Redis; public smoke subsequently verified API/Swagger/SSE/webhook/evaluation/Groq behavior against existing Upstash. The full cloud workload remains unverified; see the actual Render results. Credentials stayed ignored/private; the mandated public evaluation webhook test secret is the only intentional shared test value.
 
 Render Free PostgreSQL is 1 GB, one per workspace, expires after 30 days and has no managed backups. Free web services sleep after 15 minutes without inbound traffic, pausing asynchronous workers. Export before expiry; never enable paid upgrades automatically. Follow [the setup guide](RENDER_FREE_SETUP.md) only after explicit push/deployment approval.
 

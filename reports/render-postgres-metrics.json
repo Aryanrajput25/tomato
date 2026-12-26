@@ -1,0 +1,164 @@
+{
+  "resourceId": "dpg-dcnvlmkipgvc73dru1gg-a",
+  "timeRange": {
+    "start": "2026-12-26T17:44:00Z"
+  },
+  "metrics": [
+    {
+      "type": "cpu_usage",
+      "data": [
+        {
+          "labels": [
+            {
+              "field": "resource",
+              "value": "dpg-dcnvlmkipgvc73dru1gg-a"
+            }
+          ],
+          "unit": "cpu",
+          "values": [
+            {
+              "timestamp": "2026-12-26T17:44:00Z",
+              "value": 0.011777883
+            },
+            {
+              "timestamp": "2026-12-26T17:45:00Z",
+              "value": 0.010587617
+            },
+            {
+              "timestamp": "2026-12-26T17:46:00Z",
+              "value": 0.0215088
+            },
+            {
+              "timestamp": "2026-12-26T17:47:00Z",
+              "value": 0.019376466
+            },
+            {
+              "timestamp": "2026-12-26T17:48:00Z",
+              "value": 0.02131265
+            },
+            {
+              "timestamp": "2026-12-26T17:49:00Z",
+              "value": 0.02149655
+            },
+            {
+              "timestamp": "2026-12-26T17:50:00Z",
+              "value": 0.02721375
+            },
+            {
+              "timestamp": "2026-12-26T17:51:00Z",
+              "value": 0.0278572
+            },
+            {
+              "timestamp": "2026-12-26T17:52:00Z",
+              "value": 0.023346184
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "memory_usage",
+      "data": [
+        {
+          "labels": [
+            {
+              "field": "resource",
+              "value": "dpg-dcnvlmkipgvc73dru1gg-a"
+            }
+          ],
+          "unit": "bytes",
+          "values": [
+            {
+              "timestamp": "2026-12-26T17:44:00Z",
+              "value": 46731264
+            },
+            {
+              "timestamp": "2026-12-26T17:45:00Z",
+              "value": 46952450
+            },
+            {
+              "timestamp": "2026-12-26T17:46:00Z",
+              "value": 49061890
+            },
+            {
+              "timestamp": "2026-12-26T17:47:00Z",
+              "value": 50135040
+            },
+            {
+              "timestamp": "2026-12-26T17:48:00Z",
+              "value": 50868224
+            },
+            {
+              "timestamp": "2026-12-26T17:49:00Z",
+              "value": 51601410
+            },
+            {
+              "timestamp": "2026-12-26T17:50:00Z",
+              "value": 52240384
+            },
+            {
+              "timestamp": "2026-12-26T17:51:00Z",
+              "value": 52801536
+            },
+            {
+              "timestamp": "2026-12-26T17:52:00Z",
+              "value": 53010430
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "active_connections",
+      "data": [
+        {
+          "labels": [
+            {
+              "field": "resource",
+              "value": "dpg-dcnvlmkipgvc73dru1gg-a"
+            }
+          ],
+          "unit": "unitless",
+          "values": [
+            {
+              "timestamp": "2026-12-26T17:44:00Z",
+              "value": 3
+            },
+            {
+              "timestamp": "2026-12-26T17:45:00Z",
+              "value": 3
+            },
+            {
+              "timestamp": "2026-12-26T17:46:00Z",
+              "value": 3
+            },
+            {
+              "timestamp": "2026-12-26T17:47:00Z",
+              "value": 3
+            },
+            {
+              "timestamp": "2026-12-26T17:48:00Z",
+              "value": 3
+            },
+            {
+              "timestamp": "2026-12-26T17:49:00Z",
+              "value": 3
+            },
+            {
+              "timestamp": "2026-12-26T17:50:00Z",
+              "value": 3
+            },
+            {
+              "timestamp": "2026-12-26T17:51:00Z",
+              "value": 3
+            },
+            {
+              "timestamp": "2026-12-26T17:52:00Z",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

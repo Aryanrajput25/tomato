@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-12-26T17:55:32.734059+00:00",
+  "checks": [
+    {
+      "path": "/actuator/health",
+      "status": 200,
+      "body": {
+        "status": "UP",
+        "groups": [
+          "liveness",
+          "readiness"
+        ]
+      },
+      "elapsed_ms": 753
+    },
+    {
+      "path": "/actuator/health/readiness",
+      "status": 200,
+      "body": {
+        "status": "UP"
+      },
+      "elapsed_ms": 306
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "health": "UP",
+  "openapi_paths": 13,
+  "order_lifecycle": "DELIVERED",
+  "ai_mode": "ai_tool_call",
+  "timestamp": "2026-12-26T17:42:00.466Z",
+  "scope": "Unchanged original smoke, 15-second HTTP deadlines and 10-second offer wait"
+}
