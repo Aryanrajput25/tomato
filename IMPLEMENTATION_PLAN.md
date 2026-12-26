@@ -11,3 +11,5 @@ Core Java/Spring/MySQL/Redis implementation retained. The supplied reference rem
 - GitHub and Railway access connected. Existing base-commit CI is green; corrected-commit CI and public deployment require push/deployment approval. A separate Tomato project is planned in `deployment/RAILWAY.md`.
 
 Detailed evidence and limitations: EVALUATION_CHECKLIST.md, AUDIT_REPORT.md and reports/*.json. No evaluation score is guaranteed.
+
+Publication update: corrected source commit `5c06376` is pushed and remote CI passed. Railway rejected new-project creation because the trial expired; paid-plan/spending-cap approval is pending. MailQ was not modified.

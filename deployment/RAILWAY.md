@@ -1,8 +1,8 @@
-# Railway deployment plan — approval pending
+# Railway deployment plan — paid-plan approval required
 
 Deploy the reviewed commit to a **new Tomato project**, with three services and two persistent volumes. The connected account's current project belongs to another application; do not modify it. No cloud resources have been created for this plan.
 
-1. Approve the GitHub push and external deployment. Push the reviewed commit to the existing Tomato repository and confirm its GitHub Actions run succeeds.
+1. GitHub push and deployment were approved. Corrected commit `5c063765925446fb8c5c9a1f40035420b597cf20` is pushed; its [GitHub Actions run](https://github.com/Aryanrajput25/tomato/actions/runs/51952358994) succeeded. Railway rejected project creation with "Your trial has expired. Please select a plan to continue using Railway." No project or resources were created. Obtain paid-plan and spending-cap approval before provisioning.
 2. Create a private Railway project named `tomato`, production environment. Create `mysql` from `mysql:8.4`, `redis` from `redis:7.4-alpine`, and `backend` from the reviewed repository commit using its Dockerfile. Keep data services on private networking.
 3. Attach a persistent MySQL volume at `/var/lib/mysql` and Redis volume at `/data`. Set MySQL `MYSQL_DATABASE=tomato`, `MYSQL_USER=tomato`, and distinct random MYSQL_PASSWORD/MYSQL_ROOT_PASSWORD secrets. Set a random REDIS_PASSWORD secret.
 4. Redis start command (Railway overrides ENTRYPOINT in exec form):
@@ -50,4 +50,4 @@ Deploy the reviewed commit to a **new Tomato project**, with three services and 
    These exercise evaluator actors, signed payment, real dispatch/acceptance, location, delivery and genuine support tool calls. Separately log in through `/api/auth/login`, then call `/api/ops/delays?limit=50` with the ADMIN JWT; repeat as a customer and without a JWT to confirm 403/401. Open an authenticated SSE subscription through the public proxy, move the assigned rider and change order state, and verify snapshot/movement/status/heartbeat events, reconnection and cleanup. Run both scattered simulator scenarios against isolated deployment evaluation data. Check all three bonus features with explicit compatibility, surge-demand and reduced-rate-limit probes; restore RATE_LIMIT_API=6000 afterward.
 8. Save the actual public URL, deployed commit, live CI run, health/SSE/provider/probe results before marking cloud verification complete. Never substitute local results for deployment verification.
 
-The backend deployment and CI for the new changes are **pending approval**, not verified. Hosting consumes Railway resources; the project has a backend service, MySQL service, Redis service and two volumes. Exact usage charges depend on the account plan and runtime consumption; no cost estimate is invented here.
+The corrected source commit has verified green remote CI. The public backend deployment is **blocked by the expired Railway trial and paid-plan approval**, not verified. Hosting consumes Railway resources; the project has a backend service, MySQL service, Redis service and two volumes. Exact usage charges depend on the account plan and runtime consumption; no cost estimate is invented here.

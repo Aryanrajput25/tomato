@@ -11,7 +11,7 @@ Target: all mandatory and bonus criteria; no guaranteed mark. VERIFIED means the
 | M5 SSE/ETA | Authenticated initial snapshot, movement/status updates, heartbeat, ownership and stale-state tests; local Docker lifecycle and simulator events | VERIFIED locally; public proxy pending |
 | M6 payments | Raw UTF-8 bytes, constant-time HMAC, ±300 s timestamps, amount/event checks, replay/conflict and concurrent payment tests; signed simulator payments | VERIFIED |
 | M7 grounded AI | Live Groq tool exchange, real assigned location/ETA/status and payment-pending facts; six provider response IDs; unauthorized access 403; stub factual-rejection/failure tests | VERIFIED locally with real provider |
-| Engineering | Real MySQL 8.4 + Redis 7.4 Testcontainers, Flyway/Hibernate validation, Wrapper, formatting, Docker build/health, CI command, docs | VERIFIED locally; new-commit remote CI pending |
+| Engineering | Real MySQL 8.4 + Redis 7.4 Testcontainers, Flyway/Hibernate validation, Wrapper, formatting, Docker build/health, CI command, docs | VERIFIED locally; corrected-source remote CI passed |
 | Route-aware batching | Compatible/incompatible pickup routes, detour, capacity-two concurrency and release, ETA allowances | VERIFIED locally |
 | Surge | Bounded radius, disablement, 100-rider calculation uses two SQL queries rather than N+1 | VERIFIED locally |
 | Redis rate limiting | Atomic actor counters, separate location bucket, 429 + Retry-After under genuine configured exhaustion; evaluation API limit 6000 | VERIFIED locally |
