@@ -1,3 +1,5 @@
+> Historical MySQL audit, before the PostgreSQL migration. Current findings and limitations: [PostgreSQL migration](deployment/POSTGRESQL_MIGRATION.md).
+
 # Final correction audit
 
 The existing modular Spring Boot implementation was retained. Corrections are targeted; MySQL remains authoritative for assignments, reservations and state.

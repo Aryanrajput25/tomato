@@ -24,8 +24,10 @@ public class ProviderPreflight {
     return DriverManager.getConnection(env("DATABASE_URL"), env("DATABASE_USER"), env("DATABASE_PASSWORD"));
   }
   static void rejected(Statement s, String query) throws SQLException {
+    var savepoint=s.getConnection().setSavepoint();
     try { s.executeUpdate(query); } catch (SQLException expected) {
-      if (expected instanceof SQLIntegrityConstraintViolationException || expected.getErrorCode()==3819) return;
+      s.getConnection().rollback(savepoint);
+      if (expected.getSQLState()!=null && expected.getSQLState().startsWith("23")) return;
       throw expected;
     }
     throw new IllegalStateException("CONSTRAINT_NOT_ENFORCED");
@@ -35,23 +37,17 @@ public class ProviderPreflight {
     report.put("timestamp", java.time.Instant.now().toString());
     try {
       check("true".equals(System.getenv("PROVIDER_PREFLIGHT_ISOLATED")), "ISOLATED_EMPTY_DATABASE_REQUIRED");
-      check(env("DATABASE_URL").contains("sslMode=VERIFY_IDENTITY"), "MYSQL_CERTIFICATE_VERIFICATION_REQUIRED");
-      phase = "mysql_tls_version";
+      check(env("DATABASE_URL").startsWith("jdbc:postgresql:") && env("DATABASE_URL").contains("sslmode=verify-full"), "POSTGRES_CERTIFICATE_VERIFICATION_REQUIRED");
+      phase = "postgres_tls_version";
       try (var c=sql(); var s=c.createStatement()) {
-        try(var r=s.executeQuery("SELECT VERSION(), @@version_comment, @@transaction_isolation")) {
-          r.next(); String version=r.getString(1), comment=r.getString(2);
-          check(!version.toLowerCase().contains("mariadb") && !version.toLowerCase().contains("tidb")
-              && !comment.toLowerCase().contains("tidb"), "ACTUAL_MYSQL_REQUIRED");
-          String[] v=version.split("[.\\-]");
-          check(Integer.parseInt(v[0])==8 && (Integer.parseInt(v[1])>0 || Integer.parseInt(v[2])>=16), "SUPPORTED_MYSQL_8_REQUIRED");
-          report.put("mysql_version",version);
+        check("PostgreSQL".equals(c.getMetaData().getDatabaseProductName()) && c.getMetaData().getDatabaseMajorVersion()==17,"POSTGRES_17_REQUIRED");
+        report.put("postgres_version",c.getMetaData().getDatabaseProductVersion());
+        try(var r=s.executeQuery("SELECT ssl FROM pg_stat_ssl WHERE pid=pg_backend_pid()")) {
+          check(r.next() && r.getBoolean(1),"POSTGRES_TLS_REQUIRED");
+          report.put("postgres_tls",true);
         }
-        try(var r=s.executeQuery("SHOW SESSION STATUS LIKE 'Ssl_cipher'")) {
-          check(r.next() && !r.getString(2).isBlank(),"MYSQL_TLS_REQUIRED");
-          report.put("mysql_tls",true);
-        }
-        try(var r=s.executeQuery("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='users'")) {
-          r.next(); if(r.getInt(1)>0) try(var users=s.executeQuery("SELECT COUNT(*) FROM users")) {
+        try(var r=s.executeQuery("SELECT to_regclass('public.users') IS NOT NULL")) {
+          r.next(); if(r.getBoolean(1)) try(var users=s.executeQuery("SELECT COUNT(*) FROM users")) {
             users.next(); check(users.getInt(1)==0,"NONEMPTY_DATABASE_PRESERVED");
           }
         }
@@ -59,7 +55,7 @@ public class ProviderPreflight {
       phase="flyway";
       var migration=Flyway.configure().dataSource(env("DATABASE_URL"),env("DATABASE_USER"),env("DATABASE_PASSWORD")).load();
       migration.migrate(); migration.validate(); report.put("flyway_valid",true);
-      phase="mysql_constraints";
+      phase="postgres_constraints";
       String customer=UUID.randomUUID().toString(), rider=UUID.randomUUID().toString(), restaurant=UUID.randomUUID().toString(), order=UUID.randomUUID().toString();
       try(var c=sql();var s=c.createStatement()) {
         c.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED);
@@ -71,14 +67,14 @@ public class ProviderPreflight {
           rejected(s,"UPDATE riders SET reserved=2 WHERE id='"+rider+"'");
           s.executeUpdate("INSERT INTO orders(id,customer_id,restaurant_id,total,units,lat,lng) VALUES ('"+order+"','"+customer+"','"+restaurant+"',250,1,12.9,77.5)");
           rejected(s,"UPDATE orders SET customer_id='missing-parent' WHERE id='"+order+"'");
-          s.executeUpdate("INSERT INTO offers(id,order_id,rider_id,units,expires_at) VALUES ('"+UUID.randomUUID()+"','"+order+"','"+rider+"',1,DATE_ADD(CURRENT_TIMESTAMP(6),INTERVAL 30 SECOND))");
-          rejected(s,"INSERT INTO offers(id,order_id,rider_id,units,expires_at) VALUES ('"+UUID.randomUUID()+"','"+order+"','"+rider+"',1,DATE_ADD(CURRENT_TIMESTAMP(6),INTERVAL 30 SECOND))");
+          s.executeUpdate("INSERT INTO offers(id,order_id,rider_id,units,expires_at) VALUES ('"+UUID.randomUUID()+"','"+order+"','"+rider+"',1,(clock_timestamp()+INTERVAL '30 seconds'))");
+          rejected(s,"INSERT INTO offers(id,order_id,rider_id,units,expires_at) VALUES ('"+UUID.randomUUID()+"','"+order+"','"+rider+"',1,(clock_timestamp()+INTERVAL '30 seconds'))");
           s.executeUpdate("INSERT INTO assignments(order_id,rider_id,units) VALUES ('"+order+"','"+rider+"',1)");
           rejected(s,"INSERT INTO assignments(order_id,rider_id,units) VALUES ('"+order+"','"+rider+"',1)");
         } finally { c.rollback(); }
       }
       report.put("capacity_check_foreign_keys_pending_unique_assignment_unique",true);
-      phase="mysql_row_locks";
+      phase="postgres_row_locks";
       try(var c=sql();var s=c.createStatement()) {
         s.executeUpdate("INSERT INTO users(id,role) VALUES ('"+rider+"','RIDER')");
         try {

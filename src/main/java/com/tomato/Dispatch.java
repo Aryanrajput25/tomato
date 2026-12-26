@@ -51,11 +51,11 @@ class Dispatch {
             if (position == null || Tracking.distance(position, restaurant) > radius) continue;
             if (db.count(
                     "SELECT COUNT(*) FROM offers WHERE order_id=? AND rider_id=? AND"
-                        + " created_at>DATE_SUB(CURRENT_TIMESTAMP(6),INTERVAL 60 SECOND)",
+                        + " created_at>(clock_timestamp() - INTERVAL '60 seconds')",
                     id,
                     rider)
                 > 0) continue;
-            var r = db.one("SELECT * FROM riders WHERE id=? FOR UPDATE", rider);
+            var r = db.one("SELECT * FROM riders WHERE id=? FOR NO KEY UPDATE", rider);
             if (Db.num(r, "reserved") + Db.num(r, "active") + Db.num(o, "units")
                 > Db.num(r, "capacity")) continue;
             if (!compatible(o, restaurant, rider)) continue;
@@ -70,7 +70,7 @@ class Dispatch {
                 != 1) continue;
             db.update(
                 "INSERT INTO offers(id,order_id,rider_id,units,expires_at)"
-                    + " VALUES(?,?,?,?,TIMESTAMPADD(SECOND,?,CURRENT_TIMESTAMP(6)))",
+                    + " VALUES(?,?,?,?,(clock_timestamp() + ? * INTERVAL '1 second'))",
                 offer,
                 id,
                 rider,
@@ -86,7 +86,7 @@ class Dispatch {
             return null;
           }
           db.update(
-              "UPDATE orders SET next_dispatch_at=TIMESTAMPADD(SECOND,2,CURRENT_TIMESTAMP(6)) WHERE"
+              "UPDATE orders SET next_dispatch_at=(clock_timestamp() + INTERVAL '2 seconds') WHERE"
                   + " id=?",
               id);
           metrics.counter("tomato.dispatch.no_capacity").increment();
@@ -142,7 +142,7 @@ class Dispatch {
           == 0) continue;
       if (db.count(
               "SELECT COUNT(*) FROM offers WHERE order_id=? AND rider_id=? AND"
-                  + " created_at>DATE_SUB(CURRENT_TIMESTAMP(6),INTERVAL 60 SECOND)",
+                  + " created_at>(clock_timestamp() - INTERVAL '60 seconds')",
               order.get("id"),
               rider)
           > 0) continue;
@@ -189,11 +189,11 @@ class Dispatch {
     db.transaction(
         () -> {
           var o = db.order(Db.str(prior, "order_id"), true);
-          db.one("SELECT id FROM riders WHERE id=? FOR UPDATE", prior.get("rider_id"));
-          var offer = db.one("SELECT * FROM offers WHERE id=? FOR UPDATE", offerId);
+          db.one("SELECT id FROM riders WHERE id=? FOR NO KEY UPDATE", prior.get("rider_id"));
+          var offer = db.one("SELECT * FROM offers WHERE id=? FOR NO KEY UPDATE", offerId);
           if (db.update(
                   "UPDATE offers SET state='EXPIRED' WHERE id=? AND state='PENDING' AND"
-                      + " expires_at<=CURRENT_TIMESTAMP(6)",
+                      + " expires_at<=clock_timestamp()",
                   offerId)
               == 1) {
             db.update(
@@ -202,8 +202,7 @@ class Dispatch {
                 offer.get("rider_id"));
             if ("READY".equals(o.get("status")) && o.get("rider_id") == null) {
               db.update(
-                  "UPDATE orders SET next_dispatch_at=CURRENT_TIMESTAMP(6) WHERE id=?",
-                  o.get("id"));
+                  "UPDATE orders SET next_dispatch_at=clock_timestamp() WHERE id=?", o.get("id"));
               db.event(Db.str(o, "id"), "DISPATCH");
             }
             db.event(Db.str(o, "id"), "TRACK");
@@ -224,12 +223,12 @@ class Dispatch {
         () -> {
           for (var row :
               db.list(
-                  "SELECT id FROM offers WHERE state='PENDING' AND expires_at<=CURRENT_TIMESTAMP(6)"
+                  "SELECT id FROM offers WHERE state='PENDING' AND expires_at<=clock_timestamp()"
                       + " LIMIT 200")) expire(Db.str(row, "id"));
           for (var row :
               db.list(
                   "SELECT id FROM orders WHERE status='READY' AND rider_id IS NULL AND"
-                      + " next_dispatch_at<=CURRENT_TIMESTAMP(6) AND NOT EXISTS(SELECT 1 FROM"
+                      + " next_dispatch_at<=clock_timestamp() AND NOT EXISTS(SELECT 1 FROM"
                       + " offers f WHERE f.order_id=orders.id AND f.state='PENDING') ORDER BY"
                       + " created_at LIMIT 200")) dispatch(Db.str(row, "id"));
         });
@@ -257,7 +256,8 @@ class Dispatch {
                       String order = Db.str(event, "order_id");
                       if ("DISPATCH".equals(event.get("kind"))) {
                         redis.command("XADD", STREAM, "*", "order_id", order);
-                        // Wake this instance immediately; MySQL maintenance also reconciles READY.
+                        // Wake this instance immediately; PostgreSQL maintenance also reconciles
+                        // READY.
                         nextStreamPollNanos = 0;
                       } else redis.template.convertAndSend("tomato:tracking", order);
                       db.update(

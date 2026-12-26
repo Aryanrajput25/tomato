@@ -19,12 +19,12 @@ for line in source.read_text().splitlines():
             sys.exit('Invalid provider environment format; use plain KEY=value lines.')
         values[k.strip()] = v.strip().strip('\"\'')
 required = ['DATABASE_URL', 'DATABASE_USER', 'DATABASE_PASSWORD', 'REDIS_HOST', 'REDIS_PORT', 'REDIS_PASSWORD']
-if any(not values.get(k) for k in required) or 'MYSQL_HOST' in values.get('DATABASE_URL', ''):
+if any(not values.get(k) for k in required) or 'POSTGRES_HOST' in values.get('DATABASE_URL', ''):
     sys.exit('Provider details are not ready. Fill .env.providers privately; no credentials displayed.')
 if values.get('PROVIDER_PREFLIGHT_ISOLATED') != 'true':
     sys.exit('Set PROVIDER_PREFLIGHT_ISOLATED=true only for your isolated empty free provider database.')
-if values.get('MYSQL_CA_FILE'):
-    sys.exit('A custom CA was specified; configure the MySQL-only truststore before running. Certificate verification stays enabled.')
+if values.get('PGSSLROOTCERT'):
+    sys.exit('A custom CA was specified; configure the PostgreSQL sslrootcert before running. Certificate verification stays enabled.')
 # Compile/runtime output can contain private hostnames; capture it in an ignored 0600 log.
 logpath = private / 'provider-preflight.log'
 fd = os.open(logpath, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)

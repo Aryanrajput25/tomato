@@ -37,12 +37,12 @@ class Support {
     if ("READY".equals(status) && o.get("rider_id") == null) {
       if (db.count(
               "SELECT COUNT(*) FROM offers WHERE order_id=? AND state='PENDING' AND"
-                  + " expires_at>CURRENT_TIMESTAMP(6)",
+                  + " expires_at>clock_timestamp()",
               o.get("id"))
           > 0) return "ON_TIME";
       if (db.count(
               "SELECT COUNT(*) FROM offers WHERE order_id=? AND (state='EXPIRED' OR state='PENDING'"
-                  + " AND expires_at<=CURRENT_TIMESTAMP(6))",
+                  + " AND expires_at<=clock_timestamp())",
               o.get("id"))
           > 0) return "OFFER_TIMEOUT";
       return dispatch.hasEligibleRider(o) ? "UNKNOWN" : "UNAVAILABLE_RIDERS";

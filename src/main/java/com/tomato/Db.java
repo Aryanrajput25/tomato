@@ -38,7 +38,7 @@ class Db {
   }
 
   Map<String, Object> order(String id, boolean lock) {
-    return one("SELECT * FROM orders WHERE id=?" + (lock ? " FOR UPDATE" : ""), id);
+    return one("SELECT * FROM orders WHERE id=?" + (lock ? " FOR NO KEY UPDATE" : ""), id);
   }
 
   int update(String query, Object... args) {

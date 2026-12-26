@@ -121,8 +121,7 @@ class Payments {
                 order,
                 event,
                 amount.decimalValue());
-          db.update(
-              "UPDATE orders SET paid=TRUE,updated_at=CURRENT_TIMESTAMP(6) WHERE id=?", order);
+          db.update("UPDATE orders SET paid=TRUE,updated_at=clock_timestamp() WHERE id=?", order);
           db.event(order, "TRACK");
           return Map.of("received", true, "duplicate", false);
         });

@@ -11,11 +11,11 @@ spring:
   application:
     name: tomato
   datasource:
-    url: ${DATABASE_URL:jdbc:mysql://localhost:3307/tomato?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true}
+    url: ${DATABASE_URL:jdbc:postgresql://${DATABASE_HOST:localhost}:${DATABASE_PORT:5433}/${DATABASE_NAME:tomato}?reWriteBatchedInserts=true}
     username: ${DATABASE_USER:tomato}
     password: ${DATABASE_PASSWORD:tomato}
     hikari:
-      connection-init-sql: "SET time_zone = '+00:00'"
+      connection-init-sql: "SET TIME ZONE 'UTC'"
       maximum-pool-size: 24
       transaction-isolation: TRANSACTION_READ_COMMITTED
   jpa:

@@ -1,0 +1,11 @@
+{
+  "load_phase": "actor_provisioning",
+  "request_timeout_seconds": 20,
+  "actors_persisted": 0,
+  "orders_created": 0,
+  "assignments": 0,
+  "load_completed": false,
+  "failure": "unchanged evaluator actor HTTP request timed out at strict 0.1 CPU after explicit warm startup",
+  "cpu_limit": 0.1,
+  "payment_sse_order_workload_started": false
+}
