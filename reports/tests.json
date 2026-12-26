@@ -1,0 +1,112 @@
+{
+  "command": "./mvnw -q spotless:apply verify",
+  "java": "17.0.19",
+  "maven_wrapper": "3.9.9",
+  "services": [
+    "mysql:8.4",
+    "redis:7.4-alpine"
+  ],
+  "tests": 19,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "elapsed_seconds": 14.894,
+  "timestamp": null,
+  "test_cases": [
+    {
+      "name": "realAiToolProtocolAndInvalidFactsRejected",
+      "elapsed_seconds": 0.413,
+      "passed": true
+    },
+    {
+      "name": "concurrentDispatchAndDuplicateAcceptanceCapacityTwo",
+      "elapsed_seconds": 0.601,
+      "passed": true
+    },
+    {
+      "name": "databaseConstraintsRejectOverloadAndDuplicatePending",
+      "elapsed_seconds": 0.066,
+      "passed": true
+    },
+    {
+      "name": "batchingCompatibilitySurgeBoundsAndAtomicRateLimit",
+      "elapsed_seconds": 0.236,
+      "passed": true
+    },
+    {
+      "name": "paymentsRawSignatureReplayValidationAndPaidStateMachine",
+      "elapsed_seconds": 0.052,
+      "passed": true
+    },
+    {
+      "name": "capacityOneCompetingOrdersAndDuplicatePaymentConcurrency",
+      "elapsed_seconds": 0.239,
+      "passed": true
+    },
+    {
+      "name": "supportGroundingClassificationOwnershipAndProviderFailure",
+      "elapsed_seconds": 0.055,
+      "passed": true
+    },
+    {
+      "name": "outboxStreamDuplicatesAbandonedRecoveryAndReconciliation",
+      "elapsed_seconds": 0.185,
+      "passed": true
+    },
+    {
+      "name": "simultaneousHttpIdempotencyAndFingerprintConflicts",
+      "elapsed_seconds": 0.299,
+      "passed": true
+    },
+    {
+      "name": "simultaneousAcceptanceExpiryCancellationRaces",
+      "elapsed_seconds": 0.567,
+      "passed": true
+    },
+    {
+      "name": "expiryLateAcceptanceNextRiderAndCapacityOne",
+      "elapsed_seconds": 0.083,
+      "passed": true
+    },
+    {
+      "name": "nearestOfflineAndHeartbeatRestoration",
+      "elapsed_seconds": 0.045,
+      "passed": true
+    },
+    {
+      "name": "webhookUsesOriginalUtf8BytesOverHttp",
+      "elapsed_seconds": 0.029,
+      "passed": true
+    },
+    {
+      "name": "expiredForgedAndWrongRoleJwtsAreRejected",
+      "elapsed_seconds": 0.029,
+      "passed": true
+    },
+    {
+      "name": "surgeChangesRadiusAndExpiredHeartbeatIsCleaned",
+      "elapsed_seconds": 0.061,
+      "passed": true
+    },
+    {
+      "name": "allOperationalDelayClassesUseLiveEvidence",
+      "elapsed_seconds": 0.073,
+      "passed": true
+    },
+    {
+      "name": "exactContractsAuthenticationOwnershipAndEvaluationGate",
+      "elapsed_seconds": 0.233,
+      "passed": true
+    },
+    {
+      "name": "sseInitialMovementStatusAndEta",
+      "elapsed_seconds": 0.09,
+      "passed": true
+    },
+    {
+      "name": "oversizedChunkedBodiesAreRejected",
+      "elapsed_seconds": 0.021,
+      "passed": true
+    }
+  ]
+}
