@@ -1,0 +1,60 @@
+# Free web service only. Apply after isolated provider + 512 MB preflight passes.
+services:
+  - type: web
+    name: tomato-backend
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeployTrigger: "off"
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health/readiness
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: render-free
+      - key: JAVA_TOOL_OPTIONS
+        value: -Xms64m -Xmx256m -Xss512k -XX:ActiveProcessorCount=2 -XX:MaxDirectMemorySize=32m -XX:ReservedCodeCacheSize=48m -XX:+ExitOnOutOfMemoryError
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_USER
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: REDIS_HOST
+        sync: false
+      - key: REDIS_PORT
+        value: "6379"
+      - key: REDIS_PASSWORD
+        sync: false
+      - key: SPRING_DATA_REDIS_USERNAME
+        value: default
+      - key: SPRING_DATA_REDIS_SSL_ENABLED
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: EVAL_MODE_ENABLED
+        value: "true"
+      - key: PAYMENT_WEBHOOK_SECRET
+        value: whsec_aiopen_r2_test
+      - key: RATE_LIMIT_API
+        value: "6000"
+      - key: RATE_LIMIT_LOCATION
+        value: "120"
+      - key: AUTH_RATE_LIMIT
+        value: "30"
+      - key: OFFER_TIMEOUT_SECONDS
+        value: "30"
+      - key: RIDER_OFFLINE_SECONDS
+        value: "60"
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: AI_MODEL
+        value: openai/gpt-oss-120b
+      - key: ADMIN_BOOTSTRAP_ENABLED
+        value: "true"
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        generateValue: true

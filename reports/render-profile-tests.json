@@ -1,0 +1,10 @@
+{
+  "tests": "29",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "111.016",
+  "profile": "render-free",
+  "mysql_pool_max": 3,
+  "note": "Local actual MySQL/Redis Testcontainers; not external provider verification."
+}

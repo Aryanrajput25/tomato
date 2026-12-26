@@ -108,6 +108,7 @@ class BackendTest {
     redis.command("FLUSHDB");
     dispatch.groupReady = false;
     dispatch.claimCursor = "0-0";
+    dispatch.nextStreamPollNanos = 0;
   }
 
   @AfterEach
@@ -1158,6 +1159,53 @@ class BackendTest {
                 Map.of("lat", 12.97, "lng", 77.59),
                 Map.of())
             .statusCode());
+  }
+
+  @Test
+  void readinessProbeDoesNotConsumeRedisCommands() throws Exception {
+    long before = redisPingCalls();
+    var response = request("GET", "/actuator/health/readiness", null, null, Map.of());
+    assertEquals(200, response.statusCode());
+    assertTrue(response.body().contains("UP"));
+    assertEquals(before, redisPingCalls());
+  }
+
+  long redisPingCalls() {
+    try (var connection = redis.template.getConnectionFactory().getConnection()) {
+      String stats =
+          connection.serverCommands().info("commandstats").getProperty("cmdstat_ping", "calls=0");
+      return Long.parseLong(stats.substring("calls=".length()).split(",")[0]);
+    }
+  }
+
+  @Test
+  void idleStreamPollingIsBoundedAndOutboxWakesItImmediately() {
+    overrides.put("STREAM_IDLE_POLL_MS", "30000");
+    dispatch.ensureGroup();
+    long before = streamReadCalls();
+    for (int i = 0; i < 20; i++) dispatch.pollStream();
+    assertEquals(1, streamReadCalls() - before);
+    assertTrue(dispatch.nextStreamPollNanos - System.nanoTime() > 0);
+    var f = fixture(1, 1);
+    String id = ready(f);
+    dispatch.publish();
+    assertEquals(0, dispatch.nextStreamPollNanos);
+    dispatch.pollStream();
+    assertEquals(
+        1, db.count("SELECT COUNT(*) FROM offers WHERE order_id=? AND state='PENDING'", id));
+    assertEquals(0, dispatch.nextStreamPollNanos);
+    assertEquals(2, streamReadCalls() - before);
+  }
+
+  long streamReadCalls() {
+    try (var connection = redis.template.getConnectionFactory().getConnection()) {
+      String stats =
+          connection
+              .serverCommands()
+              .info("commandstats")
+              .getProperty("cmdstat_xreadgroup", "calls=0");
+      return Long.parseLong(stats.substring("calls=".length()).split(",")[0]);
+    }
   }
 
   @Test

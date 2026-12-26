@@ -1,0 +1,23 @@
+{
+  "workspace_confirmed": "Aryan's workspace",
+  "render_mcp_read_access": true,
+  "existing_render_services": 0,
+  "blueprint_public_schema_valid": true,
+  "blueprint_cli_validation": "requires separate CLI login",
+  "provider_credentials_ready": false,
+  "provider_compatibility_verified": false,
+  "memory_only_300_orders": "passed; 512 MiB/no swap; peak 379.27 MiB; CPU not capped",
+  "full_free_cpu_test": "NOT_READY: C1-only trial timed out at actor hook twice; no orders created. Normal tiered JVM retained; real Render CPU behavior still unverified.",
+  "public_deployment_verified": false,
+  "upstash_database_created": "TomatoEval, explicit Free plan",
+  "upstash_auto_upgrade": false,
+  "upstash_command_probe": "passed via MCP; TCP/PubSub listener pending",
+  "render_workspace_confirmed": true,
+  "cpu_capped_cold_start_seconds": 597.398,
+  "cpu_capped_jvm_process_to_start_seconds": 618.594,
+  "source_changes_pushed": false,
+  "render_resources_created": false,
+  "cloud_resources_created": [
+    "Upstash TomatoEval (Free, auto-upgrade disabled)"
+  ]
+}

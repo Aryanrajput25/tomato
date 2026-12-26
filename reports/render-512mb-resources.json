@@ -1,0 +1,14 @@
+{
+  "memory_limit_bytes": 536870912,
+  "memory_swap_limit_bytes": 536870912,
+  "jvm_max_heap_mb": 256,
+  "mysql_pool_max_verified": 3.0,
+  "container_peak_bytes": 397692928,
+  "container_peak_mib": 379.27,
+  "oom_killed": false,
+  "restart_count": 0,
+  "scenario": "300 orders / 100 riders; local isolated MySQL/Redis, not external providers",
+  "ai_provider_calls_during_load": 0,
+  "cpu_limit": null,
+  "limitation": "This successful sizing run enforced memory/no-swap and pool size, not the later confirmed 0.1 CPU limit."
+}

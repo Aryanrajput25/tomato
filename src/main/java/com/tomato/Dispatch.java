@@ -15,6 +15,7 @@ class Dispatch {
   final MeterRegistry metrics;
   final String consumer = Db.id();
   volatile boolean groupReady = false;
+  volatile long nextStreamPollNanos;
   String claimCursor = "0-0";
   static final String STREAM = "tomato:dispatch", GROUP = "dispatchers";
 
@@ -254,9 +255,11 @@ class Dispatch {
                       if (rows.isEmpty()) return false;
                       var event = rows.get(0);
                       String order = Db.str(event, "order_id");
-                      if ("DISPATCH".equals(event.get("kind")))
+                      if ("DISPATCH".equals(event.get("kind"))) {
                         redis.command("XADD", STREAM, "*", "order_id", order);
-                      else redis.template.convertAndSend("tomato:tracking", order);
+                        // Wake this instance immediately; MySQL maintenance also reconciles READY.
+                        nextStreamPollNanos = 0;
+                      } else redis.template.convertAndSend("tomato:tracking", order);
                       db.update(
                           "UPDATE outbox_events SET published=TRUE WHERE id=?", event.get("id"));
                       return true;
@@ -281,7 +284,16 @@ class Dispatch {
 
   @Scheduled(fixedDelay = 100)
   void scheduledConsume() {
-    if (enabled()) consume();
+    if (enabled()) pollStream();
+  }
+
+  void pollStream() {
+    long now = System.nanoTime();
+    if (nextStreamPollNanos != 0 && now - nextStreamPollNanos < 0) return;
+    // Set the deadline before reading, so a concurrent publisher's wakeup cannot be lost.
+    int idleMillis = Math.max(100, Math.min(30000, settings.number("STREAM_IDLE_POLL_MS", 100)));
+    nextStreamPollNanos = now + java.util.concurrent.TimeUnit.MILLISECONDS.toNanos(idleMillis);
+    consume();
   }
 
   void consume() {
@@ -302,7 +314,8 @@ class Dispatch {
                           STREAM,
                           org.springframework.data.redis.connection.stream.ReadOffset
                               .lastConsumed()));
-          if (records != null)
+          if (records != null && !records.isEmpty()) {
+            nextStreamPollNanos = 0;
             for (var record : records) {
               Object order = record.getValue().get("order_id");
               if (order == null) throw new IllegalStateException("Missing stream order_id");
@@ -310,10 +323,11 @@ class Dispatch {
               redis.template.opsForStream().acknowledge(STREAM, GROUP, record.getId());
               redis.template.opsForStream().delete(STREAM, record.getId());
             }
+          }
         });
   }
 
-  @Scheduled(fixedDelay = 2000)
+  @Scheduled(fixedDelayString = "${DISPATCH_RECOVERY_INTERVAL_MS:2000}")
   void scheduledRecover() {
     if (enabled()) recover();
   }

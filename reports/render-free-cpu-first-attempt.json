@@ -1,0 +1,12 @@
+{
+  "cpu_limit": 0.1,
+  "memory_limit_bytes": 536870912,
+  "memory_swap_limit_bytes": 536870912,
+  "mysql_pool_max": 3,
+  "stage": "evaluator_actor_creation",
+  "result": "FAIL_TIMEOUT",
+  "orders_created": 0,
+  "load_completed": false,
+  "concurrency_invariants_verified": false,
+  "note": "Unmodified simulator timed out during its initial actor hook. No 300-order success is claimed; one separately recorded attempt after initialization is planned."
+}
