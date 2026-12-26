@@ -1,20 +1,13 @@
-# Implementation progress
+# Implementation and final audit progress
 
-All implementation work is in tomato. The original tomato-backend folder remains read-only.
+Core Java/Spring/MySQL/Redis implementation retained. The supplied reference remains read-only.
 
-| Phase | Status | Evidence |
-|---|---|---|
-| 0 Preflight and reference inspection | Complete | Both paths, clean Git/remote, Java 17, Maven, Docker verified; public remote verified with GitHub API |
-| 1 MySQL/Redis/auth/evaluator hooks | Complete | Flyway, Security, Evaluation; ownership/JWT/evaluator tests |
-| 2 Orders/state/idempotency/payments | Complete | Concurrent HTTP idempotency, state guards, raw UTF-8 signatures, replay and duplicate payment tests |
-| 3 Locations/offline handling | Complete | GEOSEARCH, Lua heartbeat/cleanup, restoration tests, five-second simulator pings |
-| 4 Durable dispatch/concurrency/recovery | Complete | Outbox, Streams consumer group/XAUTOCLAIM, row locks, DB invariants, capacity/race/recovery tests |
-| 5 SSE and ETA | Complete locally | Initial/status/movement SSE tests and both simulator runs |
-| 6 AI support | Complete; external provider verification pending credentials | Actual tool protocol and evidence validation tested via local HTTP provider; explicit fallback |
-| 7 Integration tests and simulator | Complete | 19 real-service tests pass; 200/100 and 300/100 complete with zero invariant violations |
-| 8 Bonus features | Complete locally | Route-compatible batching, bounded surge radius, atomic actor rate limits; tests pass |
-| 9 Audit/deployment configuration/docs | Complete locally | Docker build/startup/smoke, Wrapper, CI, Railway configuration, README/WALKTHROUGH/evidence ledger |
+- Applied the provided dispatch patch after forward check; preserved a local copy and excluded it from publication. Added freshness verification to the batched lookup.
+- Added BCrypt customer accounts, compatible JWT login, explicit safe admin bootstrap, ADMIN-only keyset-paginated operational delays, typed API schemas and correct HTTP errors.
+- Optimized normal location ingestion to one current authorization/existence query without caching roles or assignments. Surge uses two aggregate SQL queries with 100 riders.
+- Verified real Groq tool calling from the configured private environment; latest rider coordinates and provider response IDs are returned without credentials.
+- Verified 27 real-service integration tests and independent scattered load scenarios. Corrected 300-order run: 551 ms p50, 301 dispatch events, every order delivered, zero invariant violations.
+- Verified final Docker build, health, paid lifecycle, live AI, admin login and delay access controls. Sanitized public notes and retained honest reuse provenance/history.
+- GitHub and Railway access connected. Existing base-commit CI is green; corrected-commit CI and public deployment require push/deployment approval. A separate Tomato project is planned in `deployment/RAILWAY.md`.
 
-Reference reuse: snake_case contracts, Haversine formula, state/cancellation rules, signed webhook shape and test scenarios. SQLite locks, polling queue and simulated tool-call claims were replaced. No reference simulator existed; a new API-driven simulator was written.
-
-Known external limits: no live AI key, no hosted deployment, no push, CI not run on GitHub. See EVALUATION_CHECKLIST.md for criterion-specific evidence and limitations. No score is guaranteed.
+Detailed evidence and limitations: EVALUATION_CHECKLIST.md, AUDIT_REPORT.md and reports/*.json. No evaluation score is guaranteed.

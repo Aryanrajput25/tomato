@@ -1,50 +1,54 @@
 # Evaluation evidence
 
-Target: 100 mandatory + 30 bonus points. No guaranteed score is claimed. VERIFIED below means the cited local evidence passed, not independent production certification.
+Target: all mandatory and bonus criteria; no guaranteed mark. VERIFIED means the stated local evidence was executed, not production certification.
 
-## Preflight
+| Criterion | Local evidence | Status |
+|---|---|---|
+| M1 auth/roles/validation/errors | Registration/login BCrypt tests, duplicate/escalation checks, JWT expiry/missing-expiry/forgery, ownership, 400/401/403/409/415/422, typed OpenAPI | VERIFIED |
+| M2 state/idempotency/money | Simultaneous HTTP idempotency, conflicting fingerprints, paid acceptance, assignment-required pickup, cancellation rules, MySQL DECIMAL/uniqueness | VERIFIED |
+| M3 GEO/online state | GEOSEARCH + batched heartbeat multiGet, timestamp/TTL checks and cleanup, five-second scattered movement; normal ingestion one fresh SQL read, no SQL writes | VERIFIED |
+| M4 async dispatch/concurrency/recovery | READY + outbox transaction, Streams groups/ack/recovery, order/rider/offer locks, generated unique pending offers, assignment PK, capacity CHECK; races/expiry/late rejection/capacity restoration tests | VERIFIED |
+| M5 SSE/ETA | Authenticated initial snapshot, movement/status updates, heartbeat, ownership and stale-state tests; local Docker lifecycle and simulator events | VERIFIED locally; public proxy pending |
+| M6 payments | Raw UTF-8 bytes, constant-time HMAC, ±300 s timestamps, amount/event checks, replay/conflict and concurrent payment tests; signed simulator payments | VERIFIED |
+| M7 grounded AI | Live Groq tool exchange, real assigned location/ETA/status and payment-pending facts; six provider response IDs; unauthorized access 403; stub factual-rejection/failure tests | VERIFIED locally with real provider |
+| Engineering | Real MySQL 8.4 + Redis 7.4 Testcontainers, Flyway/Hibernate validation, Wrapper, formatting, Docker build/health, CI command, docs | VERIFIED locally; new-commit remote CI pending |
+| Route-aware batching | Compatible/incompatible pickup routes, detour, capacity-two concurrency and release, ETA allowances | VERIFIED locally |
+| Surge | Bounded radius, disablement, 100-rider calculation uses two SQL queries rather than N+1 | VERIFIED locally |
+| Redis rate limiting | Atomic actor counters, separate location bucket, 429 + Retry-After under genuine configured exhaustion; evaluation API limit 6000 | VERIFIED locally |
+| Admin operations | Bootstrap safeguards, bounded keyset delay pagination, shared classifier, admin 200/customer 403/unauthenticated 401 | VERIFIED |
 
-- Final writable project: `/Users/aryanrajput/Desktop/tomato`, initially an empty, clean Git repository, remote `https://github.com/Aryanrajput25/tomato.git`.
-- Read-only reference: `/Users/aryanrajput/Documents/Codex/2026-12-26/overview-tomato-does-50-000-orders/outputs/tomato-backend`. Inspected once; never modified. Compatible contracts, state rules, Haversine and test scenarios translated; no simulator was present.
-- Java 17.0.19 and Maven 3.9.14 verified before implementation. Generated Wrapper pins Maven 3.9.9.
-- Docker 29.8.1 installed; daemon initially stopped. Started Docker Desktop, verified server 29.8.1, then used real MySQL 8.4 and Redis 7.4 containers.
-- GitHub API confirms public visibility and creation `2026-12-26T10:14:54Z` (15:44:54 IST). Brief unlock time cannot be independently established. See `reports/repository.json`. No commits/push or Railway deployment were performed.
+## Regression
 
-## Criterion audit
+`./mvnw spotless:apply`, followed by `./mvnw spotless:check verify`: **27 tests; 0 failures; 0 errors; 0 skipped**. Suite time 52.05 seconds on this run. See `reports/tests.json` and generated `target/surefire-reports/`.
 
-| Area | Points | Local status | Evidence |
-|---|---:|---|---|
-| M1 API, JWT roles, expiry, ownership, validation, errors, docs | 10 | VERIFIED | `exactContractsAuthenticationOwnershipAndEvaluationGate`, `expiredForgedAndWrongRoleJwtsAreRejected` (including missing expiration), `oversizedChunkedBodiesAreRejected`; Docker OpenAPI has all 10 required route paths |
-| M2 state graph, unpaid acceptance/pickup guards, decimal money, cancellation, concurrent customer-scoped idempotency | 15 | VERIFIED | `simultaneousHttpIdempotencyAndFingerprintConflicts` (16 simultaneous HTTP creations), `paymentsRawSignatureReplayValidationAndPaidStateMachine`; MySQL unique/DECIMAL constraints |
-| M3 GEOSEARCH, five-second pings, TTL/offline exclusion, restoration and cleanup, no per-ping SQL writes | 10 | VERIFIED | `nearestOfflineAndHeartbeatRestoration`, `surgeChangesRadiusAndExpiredHeartbeatIsCleaned`; simulator movement; `Locations.ping` Redis-only mutation |
-| M4 outbox/Streams, row locking, unique active offers/assignments, capacity, late acceptance, races, recovery | 20 | VERIFIED locally | `concurrentDispatchAndDuplicateAcceptanceCapacityTwo`, `capacityOneCompetingOrdersAndDuplicatePaymentConcurrency`, `simultaneousAcceptanceExpiryCancellationRaces` (12 rounds, six simultaneous operations), `expiryLateAcceptanceNextRiderAndCapacityOne`, `databaseConstraintsRejectOverloadAndDuplicatePending`, `outboxStreamDuplicatesAbandonedRecoveryAndReconciliation`; both simulator invariant audits |
-| M5 authenticated SSE snapshot/movement/status, stale state, ETA, Pub/Sub | 15 | VERIFIED locally | `sseInitialMovementStatusAndEta`; both simulator SSE counts; `TrackingRedis` shared channels and subscription cleanup; Docker lifecycle smoke |
-| M6 raw-byte HMAC, timestamp/type/amount validation, transactionally unique events/effects | 10 | VERIFIED | `paymentsRawSignatureReplayValidationAndPaidStateMachine`, `webhookUsesOriginalUtf8BytesOverHttp`, simultaneous duplicate payment test; simulator signed payments |
-| M7 actual tool protocol, scoped reads, factual validation, delay classes, fallback | 10 | VERIFIED with HTTP protocol stub; live provider UNVERIFIED | `realAiToolProtocolAndInvalidFactsRejected` executes two real HTTP exchanges and tool results; `supportGroundingClassificationOwnershipAndProviderFailure`, `allOperationalDelayClassesUseLiveEvidence`; no external AI credentials supplied |
-| Engineering: Flyway/MySQL constraints, Java 17/Maven, real-service tests, Docker, config, health/metrics/logs, docs/CI/Railway config | 10 | VERIFIED locally; hosted deployment UNVERIFIED | `./mvnw spotless:apply verify` execution; production image build; all Compose services healthy; `reports/docker-smoke.json`; `.github/workflows/ci.yml`, `railway.toml`, README and WALKTHROUGH |
-| Route-aware batching | +10 | VERIFIED locally | `batchingCompatibilitySurgeBoundsAndAtomicRateLimit` checks compatible and incompatible pickup routes; capacity-two/acceptance/release tests; ETA stop allowance |
-| Surge-aware dispatch | +10 | VERIFIED locally | `surgeChangesRadiusAndExpiredHeartbeatIsCleaned` checks 5 → 10 km expansion, bound and feature disablement |
-| Atomic Redis actor rate limits | +10 | VERIFIED locally | `batchingCompatibilitySurgeBoundsAndAtomicRateLimit` synchronizes 12 requests against limit 5 and checks 429/Retry-After; default limits pass both simulations |
+Additional JDBC-spy evidence verifies one fresh authentication/rider query and zero writes for own-rider ingestion without local SSE subscribers; changing the persisted actor role immediately rejects an old-role token. With subscribers, assignment and ETA reads remain intentionally fresh. The surge regression verifies two aggregate queries with 100 online riders. Capacity-restoration testing runs ten initially stranded orders all the way to DELIVERED and zero load.
 
-## Executed results — 26 December 2026
+## Independently measured scattered load
 
-The final regression suite has **19 tests, zero failures, zero errors, zero skips**, using MySQL 8.4 and Redis 7.4 Testcontainers. Final test duration: 14.89 seconds, with clean resource teardown. Generated source/test formatting passes Google Java Format through Spotless. Machine-readable test evidence is in `reports/tests.json`; local detailed reports are generated under `target/surefire-reports/`.
+Five concurrent creation flows; ten restaurant sites spanning approximately 5 km; scattered customer destinations; 100 riders moving every five seconds. Each run deliberately withholds one offer, attempts late acceptance (409), verifies expiry and reassignment, and completes pickup/delivery.
 
-| Scenario | Created / assigned / delivered | Actual MySQL creation span | Failed requests | Capacity / duplicate / counter violations | Client dispatch p50 / p95 / p99 | SSE events |
-|---|---|---:|---:|---|---|---:|
-| 200 orders, 100 moving riders, paced over 30 s | 200 / 200 / 200 | 29.8369 s | 0 | 0 / 0 / 0 | 3174 / 4979 / 5251 ms | 97 |
-| 300 orders, 100 moving riders, paced over 120 s | 300 / 300 / 300 | 119.5922 s | 0 | 0 / 0 / 0 | 556 / 870 / 924 ms | 171 |
+| Run | Created / assigned / delivered | Actual creation span | p50 / p95 / p99 dispatch | Dispatch events | SSE events |
+|---|---|---:|---|---:|---:|
+| Original commit, 300 orders / 120 s | 300 / 300 / 300 | 117.845 s | 933 / 3451 / 4494 ms | 515 | 168 |
+| Corrected, 300 orders / 120 s | 300 / 300 / 300 | 118.004 s | 551 / 884 / 1007 ms | 301 | 172 |
+| Corrected, 200 orders / 30 s | 200 / 200 / 200 | 29.204 s | 531 / 919 / 986 ms | 201 | 119 |
 
-Full durations including actor setup and delivery drain: 39.496 s and 124.824 s. Creation spans above were independently measured from persisted MySQL created_at values in the two isolated sequential cohorts. Both scenarios completed delivery and released capacity. Both simulator processes exited successfully. Reports: `reports/simulator-200.json`, `reports/simulator-300.json`.
+All three runs: zero failed requests, double assignments, capacity violations, counter mismatches, or successful late acceptances. Each has one expected expired offer and one rejected late request, followed by assignment to another rider. Corrected event counts are exactly one initial event per order plus the deliberate expiry retry. Final corrected runtimes including setup/drain were 124.730 and 36.205 seconds.
 
-Docker image build succeeded. Compose app, MySQL and Redis health checks passed. A separate HTTP smoke test exercised evaluator creation, signed payment, ACCEPTED/READY, real offer acceptance, movement, PICKED_UP/DELIVERED, GET order and grounded support. `/v3/api-docs` exposes all 10 exact contract paths. See `reports/docker-smoke.json`.
+The reviewer's 79-second/3,733-event baseline was **not reproduced**. These are independent local single-run observations, not controlled production benchmarking. An overlapping corrected-client attempt was discarded; the reported runs use separate MySQL databases and Redis namespaces. Historical earlier concentrated results remain labeled in their original reports and are not substituted for this audit.
 
-Initial verification exposed Redis decoder, batching and consumer-group startup defects. They were fixed and tests rerun before the successful results above. One earlier simulator attempt was stopped during diagnosis; its output is not represented as a passing run.
+Evidence: `reports/baseline-scattered-300.json`, `reports/corrected-scattered-300.json`, `reports/corrected-scattered-200.json`, `reports/dispatch-comparison.json`.
 
-## Remaining verification and explicit limits
+## AI and container verification
 
-- No live paid AI provider call: requires AI_API_KEY and a compatible model. The actual HTTP tool protocol and factual rejection are tested against a local provider stub, and the missing-provider response explicitly says grounded_fallback.
-- No Railway deployment, DNS/TLS verification or GitHub push; approval is required before either external publication action. CI is configured but has not executed remotely.
-- Tests cover abandoned stream consumers and stranded READY/outbox recovery; they do not exhaustively inject host crashes at every instruction or a multi-node infrastructure partition. Pub/Sub implementation is cross-instance; SSE tests run one application instance.
-- SSE reconnects with current state rather than durable missed-event replay. Travel ETA uses geometric routing with configurable bounds, not traffic data or a mapping provider. Delay classification is operational evidence, not a proven external root cause.
-- Production identity enrollment, automatic refunds and operational data-retention policy are external/future integrations. No benchmark establishes 50,000 orders/day production capacity.
+`reports/live-ai.json`: actual Groq `openai/gpt-oss-120b` exchange through `/api/support/ask`, three questions/six successful provider responses and authorized tool execution. Latest rider coordinates are present in the answer and structured result. Real-provider facts are checked before rendering; invalid/provider-unavailable behavior remains covered by the stub suite. No key or actor JWT is included in public reports.
+
+`reports/docker-smoke.json`: final image health UP, all 13 API paths (ten evaluator contracts plus auth and ops), paid order lifecycle to DELIVERED and actual AI tool mode. `reports/docker-ops.json`: real bootstrap admin login, public customer registration, PAYMENT_PENDING classification, admin 200 / customer 403 / unauthenticated 401. App/MySQL/Redis Compose health checks passed; evaluation API limit/timeouts checked as 6000/30/60.
+
+## CI, deployment and provenance limits
+
+The existing base-commit GitHub Actions run is verified successful at `reports/ci.json`; it does not verify these unpushed corrections. The final configured CI command passes locally. GitHub and Railway are connected; final push, new-commit CI and a separate Tomato deployment await the user's explicitly required approval. Deployment steps, secret references and remaining public health/docs/SSE/AI/bonus checks are in `deployment/RAILWAY.md`. No public Tomato backend URL is claimed.
+
+The earlier Node.js reference supplied compatible contracts, state rules, Haversine logic and test scenarios; its persistence/dispatch were replaced. Confirm assignment rules permit reference reuse and AI assistance. Brief-unlock timing is not independently established. Current public documentation is sanitized; originals/patch are preserved in ignored local storage. Commit history, including initial documentation, is retained rather than rewritten.
+
+Other limits: geometric travel ETA (not traffic), fresh-snapshot SSE reconnection rather than historical replay, no automatic refunds, trusted restaurant/rider onboarding, operational retention policy still needed. Host-crash/partition injection is not exhaustive; no evidence establishes 50,000 daily orders in production.

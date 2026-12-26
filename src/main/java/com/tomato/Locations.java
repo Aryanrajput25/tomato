@@ -16,7 +16,10 @@ class Locations {
   }
 
   static final String PING =
-      "redis.call('GEOADD',KEYS[1],ARGV[2],ARGV[1],ARGV[3]); redis.call('SET',KEYS[2],ARGV[1]..','..ARGV[2]..','..ARGV[4],'EX',ARGV[5]); redis.call('ZADD',KEYS[3],ARGV[4],ARGV[3]); redis.call('PUBLISH','tomato:movement',ARGV[3]); return 1";
+      "redis.call('GEOADD',KEYS[1],ARGV[2],ARGV[1],ARGV[3]);"
+          + " redis.call('SET',KEYS[2],ARGV[1]..','..ARGV[2]..','..ARGV[4],'EX',ARGV[5]);"
+          + " redis.call('ZADD',KEYS[3],ARGV[4],ARGV[3]);"
+          + " redis.call('PUBLISH','tomato:movement',ARGV[3]); return 1";
 
   Map<String, Object> ping(String id, Contracts.Point point) {
     // Redis GEO supports latitudes up to 85.05112878. Keep full valid coordinates in the heartbeat;
@@ -64,22 +67,39 @@ class Locations {
   }
 
   List<String> nearest(double lat, double lng, double radius) {
-    return Redis.array(
-            redis.command(
-                "GEOSEARCH",
-                "tomato:geo",
-                "FROMLONLAT",
-                Double.toString(lng),
-                Double.toString(Math.max(-85.05112878, Math.min(85.05112878, lat))),
-                "BYRADIUS",
-                Double.toString(radius),
-                "km",
-                "ASC",
-                "COUNT",
-                "500"))
-        .stream()
-        .map(Redis::text)
-        .filter(id -> get(id) != null)
+    var ids =
+        Redis.array(
+                redis.command(
+                    "GEOSEARCH",
+                    "tomato:geo",
+                    "FROMLONLAT",
+                    Double.toString(lng),
+                    Double.toString(Math.max(-85.05112878, Math.min(85.05112878, lat))),
+                    "BYRADIUS",
+                    Double.toString(radius),
+                    "km",
+                    "ASC",
+                    "COUNT",
+                    "500"))
+            .stream()
+            .map(Redis::text)
+            .toList();
+    if (ids.isEmpty()) return ids;
+    var values =
+        redis
+            .template
+            .opsForValue()
+            .multiGet(ids.stream().map(i -> "tomato:location:" + i).toList());
+    return java.util.stream.IntStream.range(0, ids.size())
+        .filter(
+            i ->
+                values != null
+                    && values.get(i) != null
+                    && Long.parseLong(values.get(i).split(",")[2])
+                        > Instant.now()
+                            .minusSeconds(settings.number("RIDER_OFFLINE_SECONDS", 60))
+                            .toEpochMilli())
+        .mapToObj(ids::get)
         .toList();
   }
 
@@ -87,7 +107,9 @@ class Locations {
   void cleanup() {
     try {
       redis.lua(
-          "local ids=redis.call('ZRANGEBYSCORE',KEYS[2],'-inf',ARGV[1],'LIMIT',0,1000); for _,id in ipairs(ids) do redis.call('ZREM',KEYS[1],id); redis.call('ZREM',KEYS[2],id); end; return #ids",
+          "local ids=redis.call('ZRANGEBYSCORE',KEYS[2],'-inf',ARGV[1],'LIMIT',0,1000); for _,id in"
+              + " ipairs(ids) do redis.call('ZREM',KEYS[1],id); redis.call('ZREM',KEYS[2],id); end;"
+              + " return #ids",
           List.of("tomato:geo", "tomato:last_seen"),
           Long.toString(
               Instant.now()

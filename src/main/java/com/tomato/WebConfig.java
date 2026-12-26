@@ -38,15 +38,35 @@ class WebConfig implements WebMvcConfigurer {
                   return false;
                 }
                 var auth = SecurityContextHolder.getContext().getAuthentication();
+                if (request.getRequestURI().startsWith("/api/auth/")) {
+                  String key =
+                      "tomato:auth-limit:"
+                          + request.getRemoteAddr()
+                          + ":"
+                          + Instant.now().getEpochSecond() / 60;
+                  Long attempts =
+                      redis.lua(
+                          "local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],120) end; return n",
+                          List.of(key));
+                  if (attempts != null && attempts > settings.number("AUTH_RATE_LIMIT", 30)) {
+                    response.setHeader(
+                        "Retry-After", Long.toString(60 - Instant.now().getEpochSecond() % 60));
+                    Security.error(response, 429, "RATE_LIMITED");
+                    return false;
+                  }
+                }
                 if (auth == null || !(auth.getPrincipal() instanceof Jwt jwt)) return true;
-                if (db.count(
-                        "SELECT COUNT(*) FROM users WHERE id=? AND role=?",
-                        jwt.getSubject(),
-                        jwt.getClaimAsString("role"))
-                    != 1) {
+                var users =
+                    db.list(
+                        "SELECT u.role,r.id AS rider_exists FROM users u LEFT JOIN riders r ON r.id=u.id WHERE u.id=?",
+                        jwt.getSubject());
+                if (users.isEmpty()
+                    || !Objects.equals(users.get(0).get("role"), jwt.getClaimAsString("role"))) {
                   Security.error(response, 401, "UNAUTHORIZED");
                   return false;
                 }
+                request.setAttribute(
+                    "tomato.rider_exists", users.get(0).get("rider_exists") != null);
                 if (!settings.flag("RATE_LIMIT_ENABLED", true)) return true;
                 String type = request.getRequestURI().endsWith("/location") ? "location" : "api";
                 int limit =
@@ -56,7 +76,8 @@ class WebConfig implements WebMvcConfigurer {
                 long minute = Instant.now().getEpochSecond() / 60;
                 Long count =
                     redis.lua(
-                        "local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],120) end; return n",
+                        "local n=redis.call('INCR',KEYS[1]); if n==1 then"
+                            + " redis.call('EXPIRE',KEYS[1],120) end; return n",
                         List.of("tomato:limit:" + jwt.getSubject() + ":" + type + ":" + minute));
                 if (count != null && count > limit) {
                   response.setHeader(
@@ -78,7 +99,9 @@ class WebConfig implements WebMvcConfigurer {
                 .title("Tomato delivery backend")
                 .version("1.0.0")
                 .description(
-                    "Customer-scoped idempotency, signed raw webhooks, transactional asynchronous dispatch. Cancellation is allowed only before pickup. All money uses decimal values in the same currency unit."))
+                    "Customer-scoped idempotency, signed raw webhooks, transactional asynchronous"
+                        + " dispatch. Cancellation is allowed only before pickup. All money uses"
+                        + " decimal values in the same currency unit."))
         .components(
             new Components()
                 .addSecuritySchemes(

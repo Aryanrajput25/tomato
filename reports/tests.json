@@ -1,111 +1,149 @@
 {
-  "command": "./mvnw -q spotless:apply verify",
-  "java": "17.0.19",
-  "maven_wrapper": "3.9.9",
+  "command": "./mvnw spotless:apply && ./mvnw spotless:check verify",
+  "java": "17",
   "services": [
     "mysql:8.4",
     "redis:7.4-alpine"
   ],
-  "tests": 19,
+  "tests": 27,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
-  "elapsed_seconds": 14.894,
-  "timestamp": null,
+  "elapsed_seconds": 52.053,
   "test_cases": [
     {
       "name": "realAiToolProtocolAndInvalidFactsRejected",
-      "elapsed_seconds": 0.413,
+      "elapsed_seconds": 0.444,
+      "passed": true
+    },
+    {
+      "name": "registrationLoginDuplicateAndEscalation",
+      "elapsed_seconds": 2.172,
       "passed": true
     },
     {
       "name": "concurrentDispatchAndDuplicateAcceptanceCapacityTwo",
-      "elapsed_seconds": 0.601,
+      "elapsed_seconds": 1.117,
       "passed": true
     },
     {
       "name": "databaseConstraintsRejectOverloadAndDuplicatePending",
-      "elapsed_seconds": 0.066,
+      "elapsed_seconds": 0.115,
       "passed": true
     },
     {
       "name": "batchingCompatibilitySurgeBoundsAndAtomicRateLimit",
-      "elapsed_seconds": 0.236,
+      "elapsed_seconds": 0.339,
       "passed": true
     },
     {
       "name": "paymentsRawSignatureReplayValidationAndPaidStateMachine",
-      "elapsed_seconds": 0.052,
+      "elapsed_seconds": 0.105,
       "passed": true
     },
     {
       "name": "capacityOneCompetingOrdersAndDuplicatePaymentConcurrency",
-      "elapsed_seconds": 0.239,
+      "elapsed_seconds": 0.52,
       "passed": true
     },
     {
       "name": "supportGroundingClassificationOwnershipAndProviderFailure",
-      "elapsed_seconds": 0.055,
+      "elapsed_seconds": 0.143,
+      "passed": true
+    },
+    {
+      "name": "boundedAdminDelaysAndPagination",
+      "elapsed_seconds": 0.148,
       "passed": true
     },
     {
       "name": "outboxStreamDuplicatesAbandonedRecoveryAndReconciliation",
-      "elapsed_seconds": 0.185,
+      "elapsed_seconds": 0.224,
       "passed": true
     },
     {
       "name": "simultaneousHttpIdempotencyAndFingerprintConflicts",
-      "elapsed_seconds": 0.299,
+      "elapsed_seconds": 0.114,
       "passed": true
     },
     {
       "name": "simultaneousAcceptanceExpiryCancellationRaces",
-      "elapsed_seconds": 0.567,
+      "elapsed_seconds": 0.839,
       "passed": true
     },
     {
       "name": "expiryLateAcceptanceNextRiderAndCapacityOne",
-      "elapsed_seconds": 0.083,
+      "elapsed_seconds": 0.102,
+      "passed": true
+    },
+    {
+      "name": "supportAnswerContainsOnlyActualLatestRiderLocation",
+      "elapsed_seconds": 0.07,
       "passed": true
     },
     {
       "name": "nearestOfflineAndHeartbeatRestoration",
-      "elapsed_seconds": 0.045,
+      "elapsed_seconds": 0.062,
       "passed": true
     },
     {
       "name": "webhookUsesOriginalUtf8BytesOverHttp",
-      "elapsed_seconds": 0.029,
+      "elapsed_seconds": 0.038,
+      "passed": true
+    },
+    {
+      "name": "httpErrorsAndOpenApiSchemas",
+      "elapsed_seconds": 0.382,
       "passed": true
     },
     {
       "name": "expiredForgedAndWrongRoleJwtsAreRejected",
-      "elapsed_seconds": 0.029,
+      "elapsed_seconds": 0.04,
+      "passed": true
+    },
+    {
+      "name": "retriesDoNotFloodStreamsAndCapacityRestorationProgresses",
+      "elapsed_seconds": 1.992,
       "passed": true
     },
     {
       "name": "surgeChangesRadiusAndExpiredHeartbeatIsCleaned",
-      "elapsed_seconds": 0.061,
+      "elapsed_seconds": 0.086,
       "passed": true
     },
     {
       "name": "allOperationalDelayClassesUseLiveEvidence",
-      "elapsed_seconds": 0.073,
-      "passed": true
-    },
-    {
-      "name": "exactContractsAuthenticationOwnershipAndEvaluationGate",
-      "elapsed_seconds": 0.233,
-      "passed": true
-    },
-    {
-      "name": "sseInitialMovementStatusAndEta",
       "elapsed_seconds": 0.09,
       "passed": true
     },
     {
+      "name": "exactContractsAuthenticationOwnershipAndEvaluationGate",
+      "elapsed_seconds": 0.13,
+      "passed": true
+    },
+    {
+      "name": "locationIngestionOneFreshQueryAndNoSqlWrites",
+      "elapsed_seconds": 0.037,
+      "passed": true
+    },
+    {
+      "name": "surgeUsesTwoQueriesRegardlessOfRiderCountAndBatchLocationsStayFresh",
+      "elapsed_seconds": 0.216,
+      "passed": true
+    },
+    {
+      "name": "adminBootstrapIsExplicitIdempotentAndCannotUpgradeCustomers",
+      "elapsed_seconds": 1.61,
+      "passed": true
+    },
+    {
+      "name": "sseInitialMovementStatusAndEta",
+      "elapsed_seconds": 0.145,
+      "passed": true
+    },
+    {
       "name": "oversizedChunkedBodiesAreRejected",
-      "elapsed_seconds": 0.021,
+      "elapsed_seconds": 0.03,
       "passed": true
     }
   ]

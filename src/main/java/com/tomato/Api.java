@@ -21,6 +21,8 @@ class Api {
   final Tracking tracking;
   final Support support;
   final Db db;
+  final Accounts accounts;
+  final Ops ops;
 
   Api(
       Evaluation evaluation,
@@ -29,7 +31,11 @@ class Api {
       Locations locations,
       Tracking tracking,
       Support support,
-      Db db) {
+      Db db,
+      Accounts accounts,
+      Ops ops) {
+    this.accounts = accounts;
+    this.ops = ops;
     this.evaluation = evaluation;
     this.orders = orders;
     this.payments = payments;
@@ -39,12 +45,31 @@ class Api {
     this.db = db;
   }
 
-  @PostMapping("/api/eval/actors")
+  @PostMapping(value = "/api/auth/register", consumes = MediaType.APPLICATION_JSON_VALUE)
+  @org.springframework.web.bind.annotation.ResponseStatus(HttpStatus.CREATED)
+  Accounts.Session register(@Valid @RequestBody Accounts.Register body) {
+    return accounts.register(body);
+  }
+
+  @PostMapping(value = "/api/auth/login", consumes = MediaType.APPLICATION_JSON_VALUE)
+  Accounts.Session login(@Valid @RequestBody Accounts.Login body) {
+    return accounts.login(body);
+  }
+
+  @GetMapping("/api/ops/delays")
+  Ops.Page delays(
+      @AuthenticationPrincipal Jwt jwt,
+      @RequestParam(defaultValue = "50") int limit,
+      @RequestParam(defaultValue = "") String cursor) {
+    return ops.delays(Actor.of(jwt), limit, cursor);
+  }
+
+  @PostMapping(value = "/api/eval/actors", consumes = MediaType.APPLICATION_JSON_VALUE)
   ResponseEntity<?> actors(@Valid @RequestBody Contracts.Eval body) {
     return ResponseEntity.status(201).body(evaluation.create(body));
   }
 
-  @PostMapping("/api/orders")
+  @PostMapping(value = "/api/orders", consumes = MediaType.APPLICATION_JSON_VALUE)
   ResponseEntity<?> create(
       @AuthenticationPrincipal Jwt jwt,
       @RequestHeader("Idempotency-Key") String key,
@@ -58,7 +83,7 @@ class Api {
     return tracking.snapshot(id, Actor.of(jwt));
   }
 
-  @PostMapping("/api/orders/{id}/status")
+  @PostMapping(value = "/api/orders/{id}/status", consumes = MediaType.APPLICATION_JSON_VALUE)
   Object status(
       @AuthenticationPrincipal Jwt jwt,
       @PathVariable String id,
@@ -71,13 +96,20 @@ class Api {
     return tracking.subscribe(id, Actor.of(jwt));
   }
 
-  @PostMapping("/api/riders/{id}/location")
+  @PostMapping(value = "/api/riders/{id}/location", consumes = MediaType.APPLICATION_JSON_VALUE)
   Object location(
       @AuthenticationPrincipal Jwt jwt,
       @PathVariable String id,
-      @Valid @RequestBody Contracts.Point body) {
+      @Valid @RequestBody Contracts.Point body,
+      jakarta.servlet.http.HttpServletRequest request) {
     Actor.of(jwt).rider(id);
-    db.one("SELECT id FROM riders WHERE id=?", id);
+    if (Objects.equals(jwt.getSubject(), id))
+      ApiException.check(
+          Boolean.TRUE.equals(request.getAttribute("tomato.rider_exists")),
+          404,
+          "NOT_FOUND",
+          "Rider not found");
+    else db.one("SELECT id FROM riders WHERE id=?", id);
     return locations.ping(id, body);
   }
 
@@ -92,14 +124,14 @@ class Api {
     return orders.accept(Actor.of(jwt), id, offerId);
   }
 
-  @PostMapping("/api/payments/webhook")
+  @PostMapping(value = "/api/payments/webhook", consumes = MediaType.APPLICATION_JSON_VALUE)
   Object payment(
       @RequestHeader(value = "X-Signature", required = false) String signature,
       @RequestBody byte[] body) {
     return payments.webhook(body, signature);
   }
 
-  @PostMapping("/api/support/ask")
+  @PostMapping(value = "/api/support/ask", consumes = MediaType.APPLICATION_JSON_VALUE)
   Object ask(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody Contracts.Ask body) {
     return support.ask(Actor.of(jwt), body);
   }

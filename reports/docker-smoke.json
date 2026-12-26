@@ -1,7 +1,7 @@
 {
   "health": "UP",
-  "openapi_paths": 10,
+  "openapi_paths": 13,
   "order_lifecycle": "DELIVERED",
-  "ai_mode": "grounded_fallback",
-  "timestamp": "2026-12-26T11:12:44.203Z"
+  "ai_mode": "ai_tool_call",
+  "timestamp": "2026-12-26T12:51:07.442Z"
 }

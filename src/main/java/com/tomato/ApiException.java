@@ -29,12 +29,17 @@ class Errors {
   @ExceptionHandler({
     org.springframework.web.bind.MethodArgumentNotValidException.class,
     jakarta.validation.ConstraintViolationException.class,
-    org.springframework.http.converter.HttpMessageNotReadableException.class,
+    org.springframework.web.method.annotation.MethodArgumentTypeMismatchException.class,
     org.springframework.web.bind.MissingRequestHeaderException.class,
     org.springframework.web.method.annotation.HandlerMethodValidationException.class
   })
   ResponseEntity<?> validation(Exception e) {
     return response(422, "VALIDATION_ERROR", "Invalid or missing request field");
+  }
+
+  @ExceptionHandler(org.springframework.http.converter.HttpMessageNotReadableException.class)
+  ResponseEntity<?> malformed(Exception e) {
+    return response(400, "INVALID_JSON", "Malformed JSON request");
   }
 
   @ExceptionHandler(org.springframework.dao.DataIntegrityViolationException.class)
@@ -59,6 +64,11 @@ class Errors {
   @ExceptionHandler(org.springframework.web.HttpRequestMethodNotSupportedException.class)
   ResponseEntity<?> method(Exception e) {
     return response(405, "METHOD_NOT_ALLOWED", "Method not allowed");
+  }
+
+  @ExceptionHandler(org.springframework.web.HttpMediaTypeNotSupportedException.class)
+  ResponseEntity<?> mediaType(Exception e) {
+    return response(415, "UNSUPPORTED_MEDIA_TYPE", "Content-Type must be application/json");
   }
 
   @ExceptionHandler(Exception.class)

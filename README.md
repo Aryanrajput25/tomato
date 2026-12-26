@@ -49,6 +49,8 @@ Tables: `users`, `restaurants`, `riders`, `orders`, `status_history`, `idempoten
 
 ## Authentication and API
 
+Public customers can register with `POST /api/auth/register` using `{"email":"customer@example.test","password":"a-long-unique-passphrase"}` and log in at `POST /api/auth/login` with the same fields. Passwords use BCrypt cost 12 and must be at least 12 characters and no more than 72 UTF-8 bytes. Email comparison is case-insensitive; duplicates return 409 and incorrect credentials 401. Public role escalation is rejected with 403: registration only creates CUSTOMER accounts. Restaurant and rider onboarding remains trusted administration or evaluator provisioning. Authentication attempts have a Redis-backed per-IP limit of 30/minute, configurable with AUTH_RATE_LIMIT.
+
 JWTs use HS256 with issuer `tomato`, expiration and a persistent matching actor role. Supported roles: CUSTOMER, RESTAURANT, RIDER, ADMIN. Resource ownership is checked in services, including AI tools. The evaluator endpoint is disabled by default. Enable only for evaluation; it grants real actor credentials.
 
 ```sh
@@ -78,6 +80,9 @@ Money is a decimal amount in one consistent currency unit; webhook amount must m
 
 | Method | Route | Access |
 |---|---|---|
+| POST | `/api/auth/register` | Public CUSTOMER registration; BCrypt password |
+| POST | `/api/auth/login` | Public credential verification; JWT response |
+| GET | `/api/ops/delays` | ADMIN; bounded keyset pagination |
 | POST | `/api/orders` | Customer; required Idempotency-Key |
 | POST | `/api/orders/{id}/status` | Owning restaurant/rider/customer as appropriate; admin still obeys invariants |
 | GET | `/api/orders/{id}` | Owning customer/restaurant/assigned rider; admin |
@@ -104,9 +109,9 @@ curl -X POST http://localhost:8080/api/riders/$RIDER_ID/offers/$OFFER_ID/accept 
   -H "Authorization: Bearer $RIDER_TOKEN"
 ```
 
-Pings belong every five seconds. Silence for 60 seconds removes eligibility; a new ping restores it. No ping writes to MySQL. Offers reserve capacity for 30 seconds. Acceptance at or after the database expiry timestamp returns 409 even if cleanup has not run. Duplicate acceptance consumes no additional capacity.
+Pings belong every five seconds. Silence for 60 seconds removes eligibility; a new ping restores it. Normal own-rider ingestion performs one fresh MySQL users/riders join for current authentication and rider existence, then a Redis Lua write. There is no authorization cache and no per-ping MySQL write. When this instance has SSE subscribers, the movement listener additionally queries active assignments and affected snapshots/ETA; with no local subscribers it performs no movement SQL. Admin updates to another rider add an existence query. Offers reserve capacity for 30 seconds. Acceptance at or after the database expiry timestamp returns 409 even if cleanup has not run. Duplicate acceptance consumes no additional capacity.
 
-Errors are JSON `{error:{code,message,request_id}}`; validation uses 422, authentication 401, ownership/role 403, conflict 409, and rate limits 429 with Retry-After. Request bodies are capped at 64 KiB. Transient database failures exhausted after fresh-transaction retries return 503.
+Errors are JSON `{error:{code,message,request_id}}`; malformed JSON uses 400, field validation 422, unsupported Content-Type 415, authentication 401, ownership/role 403, conflict 409, and rate limits 429 with Retry-After. Request bodies are capped at 64 KiB. Transient database failures exhausted after fresh-transaction retries return 503.
 
 ## Signed webhook
 
@@ -140,7 +145,7 @@ SSE sends an initial snapshot, location/status/assignment snapshots via Pub/Sub,
 
 ETA uses Haversine distance, 20 km/h, a 1.3 road-distance factor and a preparation/pickup allowance. Before pickup it includes restaurant travel; after pickup it uses remaining customer travel, plus bounded batched-stop allowances. An unavailable/stale location yields a null ETA, never a fabricated position.
 
-Set `AI_API_KEY`, `AI_MODEL`, `AI_BASE_URL` for an OpenAI-compatible chat-completions provider. `Support` executes a real restricted tool call, returns current order/timeline/dispatch/location/ETA facts to the provider, and validates the provider's factual fields against that evidence. The displayed answer is rendered from those facts. Invalid/unavailable provider output returns explicitly labeled `grounded_fallback`; no provider credentials also use this mode. `tool_calls` lists only calls actually executed. External live-provider behavior remains unverified without credentials; an HTTP protocol stub tests the full two-request exchange and rejection of invented facts.
+Set `AI_API_KEY`, `AI_MODEL`, `AI_BASE_URL` (Groq was tested with `https://api.groq.com/openai/v1` and `openai/gpt-oss-120b`) for an OpenAI-compatible chat-completions provider. `Support` executes a real restricted tool call, returns current order/timeline/dispatch/location/ETA facts to the provider, and validates the provider's factual fields against that evidence. The displayed answer is rendered from those facts. Invalid/unavailable provider output returns explicitly labeled `grounded_fallback`; no provider credentials also use this mode. `tool_calls` lists only calls actually executed. Live Groq tool calling was verified with `openai/gpt-oss-120b`: three questions, six genuine provider responses, real assigned coordinates/ETA/status and payment-pending evidence, with cross-customer access denied. See `reports/live-ai.json` and [Groq tool-use documentation](https://console.groq.com/docs/tool-use/overview). The HTTP protocol stub additionally verifies rejection of invented facts. Provider request IDs identify successful upstream exchanges without exposing credentials.
 
 Delay classes: PAYMENT_PENDING, PREPARATION_DELAY, UNAVAILABLE_RIDERS, OFFER_TIMEOUT, OFFLINE_RIDER, PICKUP_DELAY, DELIVERY_DELAY, ON_TIME, UNKNOWN. These describe observed operational stages/thresholds, not unobserved causes.
 
@@ -159,9 +164,11 @@ Delay classes: PAYMENT_PENDING, PREPARATION_DELAY, UNAVAILABLE_RIDERS, OFFER_TIM
 | DISPATCH_RADIUS_KM / DISPATCH_MAX_RADIUS_KM | `5` / `10` |
 | BATCHING_ENABLED / SURGE_ENABLED / RATE_LIMIT_ENABLED | `true` |
 | BATCH_PICKUP_KM / BATCH_MAX_DETOUR_KM / BATCH_MAX_ROUTE_RATIO | `1` / `2` / `1.5` |
-| RATE_LIMIT_API / RATE_LIMIT_LOCATION | `1200` / `120` per actor per minute, separate buckets |
+| RATE_LIMIT_API / RATE_LIMIT_LOCATION | `1200` / `120` application defaults; evaluation Compose/environment sets API to `6000`; separate buckets |
 | RIDER_SPEED_KMH / ROAD_DISTANCE_FACTOR | `20` / `1.3` |
 | PREPARATION_DELAY_SECONDS / PICKUP_DELAY_SECONDS / DELIVERY_DELAY_SECONDS | `900` / `600` / `1800` |
+| ADMIN_BOOTSTRAP_ENABLED / ADMIN_EMAIL / ADMIN_PASSWORD | `false` / empty / empty; explicit secure first-admin provisioning |
+| AUTH_RATE_LIMIT | `30` attempts per IP per minute for registration/login |
 | WORKERS_ENABLED | `true`; disable only to isolate API processes/tests |
 | AI_API_KEY / AI_MODEL / AI_BASE_URL | optional / `gpt-4.1-mini` / `https://api.openai.com/v1` |
 
@@ -172,15 +179,15 @@ Batching permits two route-compatible orders if capacity permits, pickup proximi
 ```sh
 ./mvnw verify
 ./mvnw spotless:check
-PAYMENT_WEBHOOK_SECRET=whsec_aiopen_r2_test node scripts/simulate.mjs --orders=200 --duration=30 --audit-compose=true
-PAYMENT_WEBHOOK_SECRET=whsec_aiopen_r2_test node scripts/simulate.mjs --orders=300 --duration=120 --audit-compose=true
+PAYMENT_WEBHOOK_SECRET=whsec_aiopen_r2_test node scripts/simulate.mjs --orders=200 --duration=30 --audit-compose=true --exercise-expiry=true
+PAYMENT_WEBHOOK_SECRET=whsec_aiopen_r2_test node scripts/simulate.mjs --orders=300 --duration=120 --audit-compose=true --exercise-expiry=true
 ```
 
 Tests require a working Docker daemon and use actual MySQL 8.4 + Redis 7.4 Testcontainers. The simulator records the observed creation window from returned timestamps and fails if it exceeds the requested pacing window. The simulator requires a running evaluator-enabled API and Node; `--url=...` selects a deployment. `--audit-compose=true` additionally audits this Compose database through the container's existing environment credentials. Use an isolated evaluation database. Allow previous riders' heartbeats to expire before an independent scenario. JSON results are written to `reports/`; tokens and secrets are not included.
 
-Each run creates 100 riders, performs five-second movement pings, signs payments, polls/accepts real offers, completes pickup/delivery, and subscribes to ten SSE feeds. It exits nonzero on invariant failures, incomplete delivery, failed requests or missing tracking events. Client latency includes dispatch scheduling and offer polling. Final database audits check counters against pending offers/unreleased assignments, capacity bounds, unique assignments, and delivery counts.
+Each run uses five genuinely concurrent creation flows, ten restaurant sites across approximately five kilometers and scattered customer destinations. Use a separate MySQL database and Redis logical database or separate containers for each run; overlapping clients cannot share evaluation actors safely. `--audit-database=NAME` selects the matching Compose database for invariant queries, and `--label=NAME` preserves before/after reports. `--exercise-expiry=true` withholds one offer until expiry, verifies late acceptance is rejected and the order is reassigned. Each run creates 100 riders, performs five-second movement pings, signs payments, polls/accepts real offers, completes pickup/delivery, and subscribes to ten SSE feeds. It exits nonzero on invariant failures, incomplete delivery, failed requests or missing tracking events. Client latency includes dispatch scheduling and offer polling. Final database audits check counters against pending offers/unreleased assignments, capacity bounds, unique assignments, and delivery counts.
 
-Local execution passed 19 Testcontainers tests. The 200- and 300-order scenarios delivered every order with zero failed requests or invariant violations; MySQL measured creation spans of 29.8369 and 119.5922 seconds. Actual execution evidence is recorded in [EVALUATION_CHECKLIST.md](EVALUATION_CHECKLIST.md), [reports/simulator-200.json](reports/simulator-200.json) and [reports/simulator-300.json](reports/simulator-300.json). Initial tests exposed Redis decoder, batching and worker-startup defects that were corrected before the successful recorded runs. No test results or evaluation score are fabricated.
+Final correction verification passed **27 Testcontainers tests**. The scattered 200- and 300-order runs delivered every order with zero failed requests or invariant violations. The 300-order run created all orders within 118.004 seconds, measured 551/884/1007 ms p50/p95/p99 dispatch latency and generated 301 dispatch events (300 initial plus one deliberate expiry retry); the original-commit comparison measured 933/3451/4494 ms and 515 events. The 200-order run measured 531/919/986 ms and 201 events. These are actual local observations, not the reviewer's reported numbers. See [EVALUATION_CHECKLIST.md](EVALUATION_CHECKLIST.md), [comparison](reports/dispatch-comparison.json), [200-order report](reports/corrected-scattered-200.json), and [300-order report](reports/corrected-scattered-300.json). Historical earlier reports remain separate.
 
 ## Deployment and operation
 
@@ -188,8 +195,15 @@ Local execution passed 19 Testcontainers tests. The 200- and 300-order scenarios
 
 `/actuator/health` is public for probes; `/actuator/metrics` requires authentication. Metrics include dispatch offer/expiry counts, no-capacity retries, worker failures, chosen search radius and dispatch latency. Logs use structured key/value fields and never intentionally include credentials. Monitor READY age, outbox backlog and Redis stream pending entries. Database retries are bounded; the queue and reconciliation provide subsequent retries. CI runs the container-backed tests with Java 17.
 
-This repository does not expose production signup/password administration. Provision the required `users` and restaurant/rider rows through a trusted identity/admin process. For local administration only, `JWT_SECRET=... node scripts/token.mjs USER_ID ADMIN` issues a token for an existing matching actor. Token output is sensitive and belongs only in the terminal/session.
+For administrator provisioning, set ADMIN_BOOTSTRAP_ENABLED=true with ADMIN_EMAIL and a strong ADMIN_PASSWORD supplied as secrets. Startup creates the first ADMIN account transactionally; it is idempotent and fails if the chosen email belongs to an ordinary account. Existing passwords are never reset automatically. Disable the bootstrap flag after provisioning. Login normally to obtain the ADMIN JWT. `GET /api/ops/delays?limit=50&cursor=...` scans at most 100 active orders plus a lookahead row and returns grounded delayed orders; follow next_cursor while has_more, including empty pages. It shares the support classifier. No password hashes are exposed by APIs. Local `scripts/token.mjs` remains a trusted administration utility for pre-existing actors.
 
-Limitations: no actual Railway deployment or push was performed; external AI credentials are absent; estimates are geometric rather than traffic-aware; SSE resumes from a fresh snapshot rather than replaying missed historical events; refunds and production identity enrollment are external integrations; load evidence is local and does not establish 50,000 orders/day capacity. Published outbox/event data needs an operational retention policy. The target is complete criterion coverage, not a guaranteed 130/130.
+Limitations: no actual Railway deployment or push was performed; live AI has been verified locally; estimates are geometric rather than traffic-aware; SSE resumes from a fresh snapshot rather than replaying missed historical events; refunds and trusted restaurant/rider enrollment are external integrations; load evidence is local and does not establish 50,000 orders/day capacity. Published outbox/event data needs an operational retention policy. Corrected retries use the persisted due time and a background worker without producing a fresh Stream event on each capacity retry; READY still persists its initial outbox event atomically, and expiry creates one intentional new event. The target is complete criterion coverage, not a guaranteed 130/130.
 
 Dependency baseline: [Spring Boot 3.5.9 release](https://spring.io/blog/2025/12/18/spring-boot-3-5-9-available-now/). Redis behavior follows [GEOSEARCH](https://redis.io/docs/latest/commands/geosearch/) and [XAUTOCLAIM](https://redis.io/docs/latest/commands/xautoclaim/).
+
+
+## Final correction audit
+
+See [AUDIT_REPORT.md](AUDIT_REPORT.md) for issue-by-issue resolutions, measured before/after results, changed files, CI and deployment status. The original Node.js reference informed API contracts, state rules, Haversine distance and test scenarios; persistence/dispatch were replaced. Confirm that assignment rules permit reference reuse and AI assistance. No commit history was rewritten. Original local absolute paths existed in the initial documentation commit; the current public tree is sanitized, while original development notes and the patch are preserved in ignored local storage.
+
+Railway is connected; a separate Tomato project is proposed rather than changes to the existing unrelated project. [Deployment plan and remaining verification](deployment/RAILWAY.md). No cloud deployment or push of these corrections has been authorized yet.

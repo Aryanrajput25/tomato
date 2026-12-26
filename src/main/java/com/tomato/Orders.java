@@ -73,7 +73,8 @@ class Orders {
                   "Unknown restaurant_id");
               String id = Db.id();
               db.update(
-                  "INSERT INTO orders(id,customer_id,restaurant_id,total,units,lat,lng) VALUES(?,?,?,?,?,?,?)",
+                  "INSERT INTO orders(id,customer_id,restaurant_id,total,units,lat,lng)"
+                      + " VALUES(?,?,?,?,?,?,?)",
                   id,
                   actor.id(),
                   input.restaurantId(),
@@ -136,7 +137,9 @@ class Orders {
               }
               if (Set.of("CANCELLED", "DELIVERED").contains(target)) release(o);
               db.update(
-                  "UPDATE orders SET status=?,updated_at=CURRENT_TIMESTAMP(6),next_dispatch_at=CURRENT_TIMESTAMP(6) WHERE id=?",
+                  "UPDATE orders SET"
+                      + " status=?,updated_at=CURRENT_TIMESTAMP(6),next_dispatch_at=CURRENT_TIMESTAMP(6)"
+                      + " WHERE id=?",
                   target,
                   id);
               db.history(id, target);
@@ -178,7 +181,8 @@ class Orders {
                 return order;
               boolean unexpired =
                   db.count(
-                          "SELECT COUNT(*) FROM offers WHERE id=? AND expires_at>CURRENT_TIMESTAMP(6)",
+                          "SELECT COUNT(*) FROM offers WHERE id=? AND"
+                              + " expires_at>CURRENT_TIMESTAMP(6)",
                           offerId)
                       == 1;
               ApiException.check(
@@ -217,7 +221,9 @@ class Orders {
     actor.rider(rider);
     if (locations.get(rider) == null) return List.of();
     return db.list(
-        "SELECT f.id AS offer_id,f.order_id,f.expires_at FROM offers f JOIN orders o ON o.id=f.order_id WHERE f.rider_id=? AND f.state='PENDING' AND f.expires_at>CURRENT_TIMESTAMP(6) AND o.status='READY' AND o.rider_id IS NULL",
+        "SELECT f.id AS offer_id,f.order_id,f.expires_at FROM offers f JOIN orders o ON"
+            + " o.id=f.order_id WHERE f.rider_id=? AND f.state='PENDING' AND"
+            + " f.expires_at>CURRENT_TIMESTAMP(6) AND o.status='READY' AND o.rider_id IS NULL",
         rider);
   }
 }

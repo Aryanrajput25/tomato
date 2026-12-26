@@ -49,7 +49,8 @@ class Dispatch {
             var position = locations.get(rider);
             if (position == null || Tracking.distance(position, restaurant) > radius) continue;
             if (db.count(
-                    "SELECT COUNT(*) FROM offers WHERE order_id=? AND rider_id=? AND created_at>DATE_SUB(CURRENT_TIMESTAMP(6),INTERVAL 60 SECOND)",
+                    "SELECT COUNT(*) FROM offers WHERE order_id=? AND rider_id=? AND"
+                        + " created_at>DATE_SUB(CURRENT_TIMESTAMP(6),INTERVAL 60 SECOND)",
                     id,
                     rider)
                 > 0) continue;
@@ -60,13 +61,15 @@ class Dispatch {
             int units = Db.num(o, "units");
             String offer = Db.id();
             if (db.update(
-                    "UPDATE riders SET reserved=reserved+? WHERE id=? AND reserved+active+?<=capacity",
+                    "UPDATE riders SET reserved=reserved+? WHERE id=? AND"
+                        + " reserved+active+?<=capacity",
                     units,
                     rider,
                     units)
                 != 1) continue;
             db.update(
-                "INSERT INTO offers(id,order_id,rider_id,units,expires_at) VALUES(?,?,?,?,TIMESTAMPADD(SECOND,?,CURRENT_TIMESTAMP(6)))",
+                "INSERT INTO offers(id,order_id,rider_id,units,expires_at)"
+                    + " VALUES(?,?,?,?,TIMESTAMPADD(SECOND,?,CURRENT_TIMESTAMP(6)))",
                 offer,
                 id,
                 rider,
@@ -82,7 +85,8 @@ class Dispatch {
             return null;
           }
           db.update(
-              "UPDATE orders SET next_dispatch_at=TIMESTAMPADD(SECOND,2,CURRENT_TIMESTAMP(6)) WHERE id=?",
+              "UPDATE orders SET next_dispatch_at=TIMESTAMPADD(SECOND,2,CURRENT_TIMESTAMP(6)) WHERE"
+                  + " id=?",
               id);
           metrics.counter("tomato.dispatch.no_capacity").increment();
           return null;
@@ -96,14 +100,20 @@ class Dispatch {
     double lat = ((Number) restaurant.get("lat")).doubleValue(),
         lng = ((Number) restaurant.get("lng")).doubleValue();
     var ids = locations.nearest(lat, lng, base);
-    long capacity = 0;
-    for (String id : ids)
-      capacity +=
-          db.count("SELECT COALESCE(SUM(capacity-reserved-active),0) FROM riders WHERE id=?", id);
+    long capacity =
+        ids.isEmpty()
+            ? 0
+            : db.count(
+                "SELECT COALESCE(SUM(capacity-reserved-active),0) FROM riders WHERE id IN ("
+                    + String.join(",", Collections.nCopies(ids.size(), "?"))
+                    + ")",
+                ids.toArray());
     double delta = base / 111;
     long demand =
         db.count(
-            "SELECT COUNT(*) FROM orders o JOIN restaurants r ON r.id=o.restaurant_id WHERE o.status='READY' AND o.rider_id IS NULL AND r.lat BETWEEN ? AND ? AND r.lng BETWEEN ? AND ?",
+            "SELECT COUNT(*) FROM orders o JOIN restaurants r ON r.id=o.restaurant_id WHERE"
+                + " o.status='READY' AND o.rider_id IS NULL AND r.lat BETWEEN ? AND ? AND r.lng"
+                + " BETWEEN ? AND ?",
             lat - delta,
             lat + delta,
             lng - delta / Math.max(.01, Math.cos(Math.toRadians(lat))),
@@ -130,7 +140,8 @@ class Dispatch {
               order.get("units"))
           == 0) continue;
       if (db.count(
-              "SELECT COUNT(*) FROM offers WHERE order_id=? AND rider_id=? AND created_at>DATE_SUB(CURRENT_TIMESTAMP(6),INTERVAL 60 SECOND)",
+              "SELECT COUNT(*) FROM offers WHERE order_id=? AND rider_id=? AND"
+                  + " created_at>DATE_SUB(CURRENT_TIMESTAMP(6),INTERVAL 60 SECOND)",
               order.get("id"),
               rider)
           > 0) continue;
@@ -142,7 +153,10 @@ class Dispatch {
   boolean compatible(Map<String, Object> order, Map<String, Object> restaurant, String rider) {
     var stops =
         db.list(
-            "SELECT o.*,r.lat AS pickup_lat,r.lng AS pickup_lng FROM orders o JOIN restaurants r ON r.id=o.restaurant_id WHERE o.id<>? AND (o.rider_id=? AND o.status IN ('READY','PICKED_UP') OR EXISTS(SELECT 1 FROM offers f WHERE f.order_id=o.id AND f.rider_id=? AND f.state='PENDING'))",
+            "SELECT o.*,r.lat AS pickup_lat,r.lng AS pickup_lng FROM orders o JOIN restaurants r ON"
+                + " r.id=o.restaurant_id WHERE o.id<>? AND (o.rider_id=? AND o.status IN"
+                + " ('READY','PICKED_UP') OR EXISTS(SELECT 1 FROM offers f WHERE f.order_id=o.id"
+                + " AND f.rider_id=? AND f.state='PENDING'))",
             order.get("id"),
             rider,
             rider);
@@ -177,7 +191,8 @@ class Dispatch {
           db.one("SELECT id FROM riders WHERE id=? FOR UPDATE", prior.get("rider_id"));
           var offer = db.one("SELECT * FROM offers WHERE id=? FOR UPDATE", offerId);
           if (db.update(
-                  "UPDATE offers SET state='EXPIRED' WHERE id=? AND state='PENDING' AND expires_at<=CURRENT_TIMESTAMP(6)",
+                  "UPDATE offers SET state='EXPIRED' WHERE id=? AND state='PENDING' AND"
+                      + " expires_at<=CURRENT_TIMESTAMP(6)",
                   offerId)
               == 1) {
             db.update(
@@ -208,27 +223,14 @@ class Dispatch {
         () -> {
           for (var row :
               db.list(
-                  "SELECT id FROM offers WHERE state='PENDING' AND expires_at<=CURRENT_TIMESTAMP(6) LIMIT 200"))
-            expire(Db.str(row, "id"));
+                  "SELECT id FROM offers WHERE state='PENDING' AND expires_at<=CURRENT_TIMESTAMP(6)"
+                      + " LIMIT 200")) expire(Db.str(row, "id"));
           for (var row :
               db.list(
-                  "SELECT id FROM orders WHERE status='READY' AND rider_id IS NULL AND next_dispatch_at<=CURRENT_TIMESTAMP(6) ORDER BY created_at LIMIT 200"))
-            db.transaction(
-                () -> {
-                  var o = db.order(Db.str(row, "id"), true);
-                  if ("READY".equals(o.get("status"))
-                      && o.get("rider_id") == null
-                      && db.count(
-                              "SELECT COUNT(*) FROM offers WHERE order_id=? AND state='PENDING'",
-                              o.get("id"))
-                          == 0) {
-                    db.event(Db.str(o, "id"), "DISPATCH");
-                  }
-                  db.update(
-                      "UPDATE orders SET next_dispatch_at=TIMESTAMPADD(SECOND,5,CURRENT_TIMESTAMP(6)) WHERE id=?",
-                      o.get("id"));
-                  return null;
-                });
+                  "SELECT id FROM orders WHERE status='READY' AND rider_id IS NULL AND"
+                      + " next_dispatch_at<=CURRENT_TIMESTAMP(6) AND NOT EXISTS(SELECT 1 FROM"
+                      + " offers f WHERE f.order_id=orders.id AND f.state='PENDING') ORDER BY"
+                      + " created_at LIMIT 200")) dispatch(Db.str(row, "id"));
         });
   }
 
@@ -247,7 +249,8 @@ class Dispatch {
                     () -> {
                       var rows =
                           db.list(
-                              "SELECT * FROM outbox_events WHERE published=FALSE ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED");
+                              "SELECT * FROM outbox_events WHERE published=FALSE ORDER BY id LIMIT"
+                                  + " 1 FOR UPDATE SKIP LOCKED");
                       if (rows.isEmpty()) return false;
                       var event = rows.get(0);
                       String order = Db.str(event, "order_id");

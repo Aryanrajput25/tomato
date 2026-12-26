@@ -52,6 +52,12 @@ class BackendTest {
   }
 
   @Autowired Db db;
+  @Autowired Accounts accounts;
+  @Autowired Ops ops;
+
+  @org.springframework.boot.test.mock.mockito.SpyBean
+  org.springframework.jdbc.core.JdbcTemplate querySpy;
+
   @Autowired Orders orders;
   @Autowired Evaluation evaluation;
   @Autowired Locations locations;
@@ -177,8 +183,8 @@ class BackendTest {
             .timeout(Duration.ofSeconds(15));
     if (actor != null)
       b.header("Authorization", "Bearer " + tokens.issue(actor.id(), actor.role()));
-    for (var h : headers.entrySet()) b.header(h.getKey(), h.getValue());
-    b.header("Content-Type", "application/json");
+    for (var h : headers.entrySet()) b.setHeader(h.getKey(), h.getValue());
+    if (!headers.containsKey("Content-Type")) b.header("Content-Type", "application/json");
     b.method(
         method,
         body == null
@@ -223,11 +229,13 @@ class BackendTest {
     assertEquals(
         0,
         db.count(
-            "SELECT COUNT(*) FROM riders WHERE reserved<0 OR active<0 OR reserved+active>capacity"));
+            "SELECT COUNT(*) FROM riders WHERE reserved<0 OR active<0 OR"
+                + " reserved+active>capacity"));
     assertEquals(
         0,
         db.count(
-            "SELECT COUNT(*) FROM (SELECT order_id FROM assignments GROUP BY order_id HAVING COUNT(*)>1) x"));
+            "SELECT COUNT(*) FROM (SELECT order_id FROM assignments GROUP BY order_id HAVING"
+                + " COUNT(*)>1) x"));
     for (var rider : db.list("SELECT * FROM riders")) {
       String id = Db.str(rider, "id");
       assertEquals(
@@ -557,7 +565,8 @@ class BackendTest {
         org.springframework.dao.DataIntegrityViolationException.class,
         () ->
             db.update(
-                "INSERT INTO offers(id,order_id,rider_id,units,expires_at) VALUES(?,?,?,?,CURRENT_TIMESTAMP(6))",
+                "INSERT INTO offers(id,order_id,rider_id,units,expires_at)"
+                    + " VALUES(?,?,?,?,CURRENT_TIMESTAMP(6))",
                 Db.id(),
                 id,
                 f.riders.get(0).id(),
@@ -909,7 +918,8 @@ class BackendTest {
     var f = fixture(0, 1);
     String id = create(f);
     String raw =
-        "{ \"id\": \"utf8-event\", \"type\": \"payment.succeeded\", \"note\": \"café\", \"data\": {\"order_id\":\""
+        "{ \"id\": \"utf8-event\", \"type\": \"payment.succeeded\", \"note\": \"café\", \"data\":"
+            + " {\"order_id\":\""
             + id
             + "\",\"amount\":250}}";
     assertEquals(
@@ -940,5 +950,286 @@ class BackendTest {
                 .build(),
             HttpResponse.BodyHandlers.ofString());
     assertEquals(413, r.statusCode());
+  }
+
+  @Test
+  void registrationLoginDuplicateAndEscalation() throws Exception {
+    String email = "Customer@example.test", password = "correct-passphrase-123";
+    var created =
+        request(
+            "POST",
+            "/api/auth/register",
+            null,
+            Map.of("email", email, "password", password),
+            Map.of());
+    assertEquals(201, created.statusCode(), created.body());
+    var result = json.readTree(created.body());
+    assertEquals("CUSTOMER", result.path("role").asText());
+    assertFalse(result.path("token").asText().isBlank());
+    assertEquals(86400, result.path("expires_in").asInt());
+    var stored = db.one("SELECT * FROM users WHERE email=?", email);
+    assertTrue(stored.get("password_hash").toString().startsWith("$2a$12$"));
+    assertFalse(stored.get("password_hash").equals(password));
+    assertEquals(
+        200,
+        request(
+                "POST",
+                "/api/auth/login",
+                null,
+                Map.of("email", email.toLowerCase(Locale.ROOT), "password", password),
+                Map.of())
+            .statusCode());
+    assertEquals(
+        401,
+        request(
+                "POST",
+                "/api/auth/login",
+                null,
+                Map.of("email", email, "password", "wrong-passphrase"),
+                Map.of())
+            .statusCode());
+    assertEquals(
+        401,
+        request(
+                "POST",
+                "/api/auth/login",
+                null,
+                Map.of("email", "absent@example.test", "password", password),
+                Map.of())
+            .statusCode());
+    assertEquals(
+        409,
+        request(
+                "POST",
+                "/api/auth/register",
+                null,
+                Map.of("email", email.toLowerCase(Locale.ROOT), "password", password),
+                Map.of())
+            .statusCode());
+    for (String role : List.of("ADMIN", "RIDER", "RESTAURANT"))
+      assertEquals(
+          403,
+          request(
+                  "POST",
+                  "/api/auth/register",
+                  null,
+                  Map.of("email", "attacker@example.test", "password", password, "role", role),
+                  Map.of())
+              .statusCode());
+    assertEquals(
+        422,
+        request(
+                "POST",
+                "/api/auth/register",
+                null,
+                Map.of("email", "invalid", "password", "short"),
+                Map.of())
+            .statusCode());
+  }
+
+  @Test
+  void adminBootstrapIsExplicitIdempotentAndCannotUpgradeCustomers() {
+    accounts.bootstrap();
+    assertEquals(0, db.count("SELECT COUNT(*) FROM users WHERE role='ADMIN'"));
+    overrides.put("ADMIN_BOOTSTRAP_ENABLED", true);
+    overrides.put("ADMIN_EMAIL", "admin@example.test");
+    overrides.put("ADMIN_PASSWORD", "admin-test-passphrase");
+    accounts.bootstrap();
+    accounts.bootstrap();
+    assertEquals(1, db.count("SELECT COUNT(*) FROM users WHERE role='ADMIN'"));
+    assertEquals(
+        "ADMIN",
+        accounts.login(new Accounts.Login("admin@example.test", "admin-test-passphrase")).role());
+    accounts.register(new Accounts.Register("customer@example.test", "customer-passphrase", null));
+    overrides.put("ADMIN_EMAIL", "customer@example.test");
+    assertThrows(IllegalStateException.class, () -> accounts.bootstrap());
+    assertEquals(
+        "CUSTOMER",
+        db.one("SELECT role FROM users WHERE email='customer@example.test'").get("role"));
+  }
+
+  @Test
+  void boundedAdminDelaysAndPagination() throws Exception {
+    var f = fixture(1, 1);
+    for (int i = 0; i < 5; i++) create(f);
+    String ready = ready(f);
+    String admin = Db.id();
+    db.update("INSERT INTO users(id,role) VALUES(?,'ADMIN')", admin);
+    Actor actor = new Actor(admin, "ADMIN", Instant.now().plusSeconds(600));
+    assertEquals(401, request("GET", "/api/ops/delays", null, null, Map.of()).statusCode());
+    assertEquals(403, request("GET", "/api/ops/delays", f.customer, null, Map.of()).statusCode());
+    String cursor = "";
+    int count = 0;
+    boolean more = true;
+    while (more) {
+      var r = request("GET", "/api/ops/delays?limit=2&cursor=" + cursor, actor, null, Map.of());
+      assertEquals(200, r.statusCode(), r.body());
+      var page = json.readTree(r.body());
+      assertTrue(page.path("orders").size() <= 2);
+      for (var row : page.path("orders")) {
+        assertEquals("PAYMENT_PENDING", row.path("delay_reason").asText());
+        assertTrue(row.has("updated_at"));
+        assertNotEquals(ready, row.path("id").asText());
+        count++;
+      }
+      cursor = page.path("next_cursor").asText();
+      more = page.path("has_more").asBoolean();
+    }
+    assertEquals(5, count);
+    assertEquals(
+        422, request("GET", "/api/ops/delays?limit=101", actor, null, Map.of()).statusCode());
+  }
+
+  @Test
+  void httpErrorsAndOpenApiSchemas() throws Exception {
+    var f = fixture(0, 1);
+    String id = create(f);
+    var unsupported =
+        request(
+            "POST",
+            "/api/orders",
+            f.customer,
+            "{}",
+            Map.of("Content-Type", "text/plain", "Idempotency-Key", "content-type"));
+    assertEquals(415, unsupported.statusCode(), unsupported.body());
+    assertEquals(
+        "UNSUPPORTED_MEDIA_TYPE",
+        json.readTree(unsupported.body()).path("error").path("code").asText());
+    assertEquals(
+        400,
+        request("POST", "/api/orders", f.customer, "{", Map.of("Idempotency-Key", "malformed"))
+            .statusCode());
+    assertEquals(
+        422,
+        request("POST", "/api/orders", f.customer, Map.of(), Map.of("Idempotency-Key", "invalid"))
+            .statusCode());
+    assertEquals(
+        409,
+        request(
+                "POST",
+                "/api/orders/" + id + "/status",
+                f.restaurant,
+                Map.of("status", "READY"),
+                Map.of())
+            .statusCode());
+    var spec = json.readTree(request("GET", "/v3/api-docs", null, null, Map.of()).body());
+    var schemas = spec.path("components").path("schemas");
+    assertTrue(schemas.path("Webhook").path("properties").has("data"));
+    assertTrue(schemas.path("PaymentData").path("properties").has("order_id"));
+    assertTrue(schemas.path("Offer").path("properties").has("offer_id"));
+    assertTrue(schemas.path("EvalResult").path("properties").has("riders"));
+    assertTrue(
+        spec.path("paths")
+            .path("/api/orders/{id}/track")
+            .path("get")
+            .path("responses")
+            .path("200")
+            .path("content")
+            .has("text/event-stream"));
+    assertEquals(
+        0, spec.path("paths").path("/api/auth/login").path("post").path("security").size());
+  }
+
+  @Test
+  void locationIngestionOneFreshQueryAndNoSqlWrites() throws Exception {
+    var f = fixture(1, 1);
+    var rider = f.riders.get(0);
+    org.mockito.Mockito.clearInvocations(querySpy);
+    assertEquals(
+        200,
+        request(
+                "POST",
+                "/api/riders/" + rider.id() + "/location",
+                rider,
+                Map.of("lat", 12.97, "lng", 77.59),
+                Map.of())
+            .statusCode());
+    var calls = org.mockito.Mockito.mockingDetails(querySpy).getInvocations();
+    assertEquals(
+        1, calls.stream().filter(i -> i.getMethod().getName().equals("queryForList")).count());
+    assertEquals(0, calls.stream().filter(i -> i.getMethod().getName().equals("update")).count());
+    db.update("UPDATE users SET role='CUSTOMER' WHERE id=?", rider.id());
+    assertEquals(
+        401,
+        request(
+                "POST",
+                "/api/riders/" + rider.id() + "/location",
+                rider,
+                Map.of("lat", 12.97, "lng", 77.59),
+                Map.of())
+            .statusCode());
+  }
+
+  @Test
+  void retriesDoNotFloodStreamsAndCapacityRestorationProgresses() {
+    var f = fixture(0, 2);
+    List<String> ids = new ArrayList<>();
+    for (int i = 0; i < 10; i++) ids.add(ready(f));
+    dispatch.publish();
+    dispatch.consume();
+    long messages = db.count("SELECT COUNT(*) FROM outbox_events WHERE kind='DISPATCH'");
+    for (int i = 0; i < 20; i++) {
+      db.update("UPDATE orders SET next_dispatch_at=CURRENT_TIMESTAMP(6) WHERE status='READY'");
+      dispatch.maintenance();
+      dispatch.publish();
+      dispatch.consume();
+    }
+    assertEquals(10, messages);
+    assertEquals(messages, db.count("SELECT COUNT(*) FROM outbox_events WHERE kind='DISPATCH'"));
+    var riders = fixture(5, 2).riders;
+    db.update("UPDATE orders SET next_dispatch_at=CURRENT_TIMESTAMP(6) WHERE status='READY'");
+    dispatch.maintenance();
+    assertEquals(10, db.count("SELECT COUNT(*) FROM offers WHERE state='PENDING'"));
+    for (var offer : db.list("SELECT * FROM offers WHERE state='PENDING'")) {
+      Actor rider =
+          riders.stream()
+              .filter(r -> r.id().equals(offer.get("rider_id")))
+              .findFirst()
+              .orElseThrow();
+      orders.accept(rider, rider.id(), Db.str(offer, "id"));
+      orders.transition(rider, Db.str(offer, "order_id"), "PICKED_UP");
+      orders.transition(rider, Db.str(offer, "order_id"), "DELIVERED");
+    }
+    assertEquals(10, db.count("SELECT COUNT(*) FROM orders WHERE status='DELIVERED'"));
+    assertEquals(0, db.count("SELECT SUM(reserved+active) FROM riders"));
+    assertInvariants();
+  }
+
+  @Test
+  void supportAnswerContainsOnlyActualLatestRiderLocation() {
+    var f = fixture(1, 1);
+    String id = ready(f);
+    dispatch.dispatch(id);
+    orders.accept(f.riders.get(0), f.riders.get(0).id(), Db.str(offer(id), "id"));
+    locations.ping(f.riders.get(0).id(), new Contracts.Point(12.9731, 77.5962));
+    var result = support.ask(f.customer, new Contracts.Ask(id, "Where is my order?"));
+    assertTrue(result.get("answer").toString().contains("12.9731"));
+    assertTrue(result.get("answer").toString().contains("77.5962"));
+    assertEquals("READY", result.get("status"));
+    assertNotNull(result.get("eta_seconds"));
+  }
+
+  @Test
+  void surgeUsesTwoQueriesRegardlessOfRiderCountAndBatchLocationsStayFresh() {
+    var f = fixture(100, 1);
+    var restaurant = db.one("SELECT * FROM restaurants WHERE id=?", f.restaurant.id());
+    org.mockito.Mockito.clearInvocations(querySpy);
+    dispatch.radius(restaurant);
+    long queries =
+        org.mockito.Mockito.mockingDetails(querySpy).getInvocations().stream()
+            .filter(
+                i ->
+                    i.getMethod().getName().equals("queryForObject")
+                        && i.getMethod().getParameterTypes()[1] == Class.class)
+            .count();
+    assertEquals(2, queries, "One aggregated capacity query and one local demand query");
+    String old = f.riders.get(0).id();
+    redis
+        .template
+        .opsForValue()
+        .set(
+            "tomato:location:" + old,
+            "12.9716,77.5946," + Instant.now().minusSeconds(61).toEpochMilli());
+    assertEquals(99, locations.nearest(12.9716, 77.5946, 5).size());
   }
 }

@@ -71,7 +71,9 @@ class Tracking {
       int stopSeconds = 0;
       for (var other :
           db.list(
-              "SELECT o.*,r.lat AS pickup_lat,r.lng AS pickup_lng FROM orders o JOIN restaurants r ON r.id=o.restaurant_id WHERE o.rider_id=? AND o.id<>? AND o.status IN ('READY','PICKED_UP')",
+              "SELECT o.*,r.lat AS pickup_lat,r.lng AS pickup_lng FROM orders o JOIN restaurants r"
+                  + " ON r.id=o.restaurant_id WHERE o.rider_id=? AND o.id<>? AND o.status IN"
+                  + " ('READY','PICKED_UP')",
               rider,
               order.get("id"))) {
         // Conservative bounded detour for another batched stop, rather than pretending a routing
@@ -136,6 +138,7 @@ class Tracking {
   }
 
   void movement(String rider) {
+    if (subscribers.isEmpty()) return;
     for (var o :
         db.list(
             "SELECT id FROM orders WHERE rider_id=? AND status IN ('READY','PICKED_UP')", rider))

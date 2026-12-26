@@ -5,3 +5,9 @@ target/
 .idea/
 .vscode/
 __pycache__/
+.env
+
+.local/
+.env.*
+!.env.example
+*.patch

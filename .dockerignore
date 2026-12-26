@@ -2,3 +2,8 @@
 target
 .env
 *.log
+
+.local
+.env.*
+*.patch
+reports

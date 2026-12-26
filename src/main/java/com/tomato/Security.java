@@ -51,6 +51,8 @@ class Security {
                         "/v3/api-docs/**",
                         "/actuator/health/**",
                         "/api/eval/actors",
+                        "/api/auth/register",
+                        "/api/auth/login",
                         "/api/payments/webhook")
                     .permitAll()
                     .anyRequest()

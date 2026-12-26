@@ -1,6 +1,6 @@
 # Engineering rules
-Implement only in this repository. The Documents/.../tomato-backend reference is read-only.
-Java 17, Spring Boot 3, MySQL 8.4, Redis. Preserve snake_case API contracts.
-Lock order: order, rider, offer; never acquire another order while holding a rider lock.
-Use fresh transactions for retries. MySQL constraints are the last line of defense.
-Never claim verification without execution evidence. No push or deployment without approval.
+Keep the supplied reference read-only. Preserve Java 17, Spring Boot, MySQL, Redis and snake_case API contracts.
+Lock order: order, rider, offer. Never lock another order while holding a rider lock. Retry conflicts in fresh transactions.
+Keep evaluator access disabled by default. Never hardcode credentials or log passwords/tokens.
+Run Spotless and actual MySQL/Redis Testcontainers checks after behavioral changes. Record only executed evidence.
+Ask before GitHub push or external deployment. Preserve honest provenance and commit history.
