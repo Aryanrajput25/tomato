@@ -19,7 +19,7 @@ import org.springframework.core.env.*;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.containers.GenericContainer;
-import org.testcontainers.containers.MySQLContainer;
+import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.*;
 
 @SpringBootTest(
@@ -36,7 +36,8 @@ import org.testcontainers.junit.jupiter.*;
 @org.springframework.test.annotation.DirtiesContext(
     classMode = org.springframework.test.annotation.DirtiesContext.ClassMode.AFTER_CLASS)
 class BackendTest {
-  @Container static MySQLContainer<?> mysql = new MySQLContainer<>("mysql:8.4");
+  @Container
+  static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:17-alpine");
 
   @Container
   static GenericContainer<?> redisContainer =
@@ -44,9 +45,9 @@ class BackendTest {
 
   @DynamicPropertySource
   static void config(DynamicPropertyRegistry r) {
-    r.add("spring.datasource.url", mysql::getJdbcUrl);
-    r.add("spring.datasource.username", mysql::getUsername);
-    r.add("spring.datasource.password", mysql::getPassword);
+    r.add("spring.datasource.url", postgres::getJdbcUrl);
+    r.add("spring.datasource.username", postgres::getUsername);
+    r.add("spring.datasource.password", postgres::getPassword);
     r.add("spring.data.redis.host", redisContainer::getHost);
     r.add("spring.data.redis.port", () -> redisContainer.getMappedPort(6379));
   }
@@ -108,6 +109,7 @@ class BackendTest {
     redis.command("FLUSHDB");
     dispatch.groupReady = false;
     dispatch.claimCursor = "0-0";
+    dispatch.nextStreamPollNanos = 0;
   }
 
   @AfterEach
@@ -454,7 +456,7 @@ class BackendTest {
     dispatch.dispatch(order);
     var old = offer(order);
     String rider = Db.str(old, "rider_id");
-    db.update("UPDATE offers SET expires_at=CURRENT_TIMESTAMP(6) WHERE id=?", old.get("id"));
+    db.update("UPDATE offers SET expires_at=clock_timestamp() WHERE id=?", old.get("id"));
     Actor actor = f.riders.stream().filter(a -> a.id().equals(rider)).findFirst().orElseThrow();
     assertEquals(
         "OFFER_EXPIRED",
@@ -476,7 +478,7 @@ class BackendTest {
       dispatch.dispatch(id);
       var offer = offer(id);
       if (round % 2 == 0)
-        db.update("UPDATE offers SET expires_at=CURRENT_TIMESTAMP(6) WHERE id=?", offer.get("id"));
+        db.update("UPDATE offers SET expires_at=clock_timestamp() WHERE id=?", offer.get("id"));
       parallel(
           6,
           i ->
@@ -566,7 +568,7 @@ class BackendTest {
         () ->
             db.update(
                 "INSERT INTO offers(id,order_id,rider_id,units,expires_at)"
-                    + " VALUES(?,?,?,?,CURRENT_TIMESTAMP(6))",
+                    + " VALUES(?,?,?,?,clock_timestamp())",
                 Db.id(),
                 id,
                 f.riders.get(0).id(),
@@ -631,8 +633,7 @@ class BackendTest {
     pay(id, "paid", "250", 0);
     orders.transition(f.restaurant, id, "ACCEPTED");
     db.update(
-        "UPDATE orders SET updated_at=DATE_SUB(CURRENT_TIMESTAMP(6),INTERVAL 1 HOUR) WHERE id=?",
-        id);
+        "UPDATE orders SET updated_at=(clock_timestamp() - INTERVAL '1 hour') WHERE id=?", id);
     assertEquals("PREPARATION_DELAY", support.ask(f.customer, request).get("delay_reason"));
     orders.transition(f.restaurant, id, "READY");
     assertEquals("UNKNOWN", support.ask(f.customer, request).get("delay_reason"));
@@ -786,11 +787,11 @@ class BackendTest {
     dispatch.dispatch(id);
     assertEquals("ON_TIME", support.ask(f.customer, ask).get("delay_reason"));
     var offer = offer(id);
-    db.update("UPDATE offers SET expires_at=CURRENT_TIMESTAMP(6) WHERE id=?", offer.get("id"));
+    db.update("UPDATE offers SET expires_at=clock_timestamp() WHERE id=?", offer.get("id"));
     assertEquals("OFFER_TIMEOUT", support.ask(f.customer, ask).get("delay_reason"));
     dispatch.expire(Db.str(offer, "id"));
     db.update(
-        "UPDATE offers SET created_at=DATE_SUB(CURRENT_TIMESTAMP(6),INTERVAL 61 SECOND) WHERE id=?",
+        "UPDATE offers SET created_at=(clock_timestamp() - INTERVAL '61 seconds') WHERE id=?",
         offer.get("id"));
     dispatch.dispatch(id);
     orders.accept(f.riders.get(0), f.riders.get(0).id(), Db.str(offer(id), "id"));
@@ -798,13 +799,11 @@ class BackendTest {
     assertEquals("OFFLINE_RIDER", support.ask(f.customer, ask).get("delay_reason"));
     locations.ping(f.riders.get(0).id(), new Contracts.Point(12.9716, 77.5946));
     db.update(
-        "UPDATE orders SET updated_at=DATE_SUB(CURRENT_TIMESTAMP(6),INTERVAL 1 HOUR) WHERE id=?",
-        id);
+        "UPDATE orders SET updated_at=(clock_timestamp() - INTERVAL '1 hour') WHERE id=?", id);
     assertEquals("PICKUP_DELAY", support.ask(f.customer, ask).get("delay_reason"));
     orders.transition(f.riders.get(0), id, "PICKED_UP");
     db.update(
-        "UPDATE orders SET updated_at=DATE_SUB(CURRENT_TIMESTAMP(6),INTERVAL 1 HOUR) WHERE id=?",
-        id);
+        "UPDATE orders SET updated_at=(clock_timestamp() - INTERVAL '1 hour') WHERE id=?", id);
     assertEquals("DELIVERY_DELAY", support.ask(f.customer, ask).get("delay_reason"));
     orders.transition(f.riders.get(0), id, "DELIVERED");
     assertEquals("ON_TIME", support.ask(f.customer, ask).get("delay_reason"));
@@ -967,7 +966,7 @@ class BackendTest {
     assertEquals("CUSTOMER", result.path("role").asText());
     assertFalse(result.path("token").asText().isBlank());
     assertEquals(86400, result.path("expires_in").asInt());
-    var stored = db.one("SELECT * FROM users WHERE email=?", email);
+    var stored = db.one("SELECT * FROM users WHERE lower(email)=?", Accounts.normalize(email));
     assertTrue(stored.get("password_hash").toString().startsWith("$2a$12$"));
     assertFalse(stored.get("password_hash").equals(password));
     assertEquals(
@@ -1161,6 +1160,53 @@ class BackendTest {
   }
 
   @Test
+  void readinessProbeDoesNotConsumeRedisCommands() throws Exception {
+    long before = redisPingCalls();
+    var response = request("GET", "/actuator/health/readiness", null, null, Map.of());
+    assertEquals(200, response.statusCode());
+    assertTrue(response.body().contains("UP"));
+    assertEquals(before, redisPingCalls());
+  }
+
+  long redisPingCalls() {
+    try (var connection = redis.template.getConnectionFactory().getConnection()) {
+      String stats =
+          connection.serverCommands().info("commandstats").getProperty("cmdstat_ping", "calls=0");
+      return Long.parseLong(stats.substring("calls=".length()).split(",")[0]);
+    }
+  }
+
+  @Test
+  void idleStreamPollingIsBoundedAndOutboxWakesItImmediately() {
+    overrides.put("STREAM_IDLE_POLL_MS", "30000");
+    dispatch.ensureGroup();
+    long before = streamReadCalls();
+    for (int i = 0; i < 20; i++) dispatch.pollStream();
+    assertEquals(1, streamReadCalls() - before);
+    assertTrue(dispatch.nextStreamPollNanos - System.nanoTime() > 0);
+    var f = fixture(1, 1);
+    String id = ready(f);
+    dispatch.publish();
+    assertEquals(0, dispatch.nextStreamPollNanos);
+    dispatch.pollStream();
+    assertEquals(
+        1, db.count("SELECT COUNT(*) FROM offers WHERE order_id=? AND state='PENDING'", id));
+    assertEquals(0, dispatch.nextStreamPollNanos);
+    assertEquals(2, streamReadCalls() - before);
+  }
+
+  long streamReadCalls() {
+    try (var connection = redis.template.getConnectionFactory().getConnection()) {
+      String stats =
+          connection
+              .serverCommands()
+              .info("commandstats")
+              .getProperty("cmdstat_xreadgroup", "calls=0");
+      return Long.parseLong(stats.substring("calls=".length()).split(",")[0]);
+    }
+  }
+
+  @Test
   void retriesDoNotFloodStreamsAndCapacityRestorationProgresses() {
     var f = fixture(0, 2);
     List<String> ids = new ArrayList<>();
@@ -1169,7 +1215,7 @@ class BackendTest {
     dispatch.consume();
     long messages = db.count("SELECT COUNT(*) FROM outbox_events WHERE kind='DISPATCH'");
     for (int i = 0; i < 20; i++) {
-      db.update("UPDATE orders SET next_dispatch_at=CURRENT_TIMESTAMP(6) WHERE status='READY'");
+      db.update("UPDATE orders SET next_dispatch_at=clock_timestamp() WHERE status='READY'");
       dispatch.maintenance();
       dispatch.publish();
       dispatch.consume();
@@ -1177,7 +1223,7 @@ class BackendTest {
     assertEquals(10, messages);
     assertEquals(messages, db.count("SELECT COUNT(*) FROM outbox_events WHERE kind='DISPATCH'"));
     var riders = fixture(5, 2).riders;
-    db.update("UPDATE orders SET next_dispatch_at=CURRENT_TIMESTAMP(6) WHERE status='READY'");
+    db.update("UPDATE orders SET next_dispatch_at=clock_timestamp() WHERE status='READY'");
     dispatch.maintenance();
     assertEquals(10, db.count("SELECT COUNT(*) FROM offers WHERE state='PENDING'"));
     for (var offer : db.list("SELECT * FROM offers WHERE state='PENDING'")) {
@@ -1231,5 +1277,99 @@ class BackendTest {
             "tomato:location:" + old,
             "12.9716,77.5946," + Instant.now().minusSeconds(61).toEpochMilli());
     assertEquals(99, locations.nearest(12.9716, 77.5946, 5).size());
+  }
+
+  @Test
+  void postgresClockExpirySurvivesWaitingForOrderLock() throws Exception {
+    var f = fixture(1, 1);
+    String id = ready(f);
+    dispatch.dispatch(id);
+    var offer = offer(id);
+    db.update(
+        "UPDATE offers SET expires_at=clock_timestamp()+INTERVAL '2 seconds' WHERE id=?",
+        offer.get("id"));
+    var locked = new CountDownLatch(1);
+    var release = new CountDownLatch(1);
+    var executor = Executors.newFixedThreadPool(2);
+    try {
+      var holder =
+          executor.submit(
+              () ->
+                  db.transaction(
+                      () -> {
+                        db.order(id, true);
+                        locked.countDown();
+                        try {
+                          release.await(10, TimeUnit.SECONDS);
+                        } catch (InterruptedException e) {
+                          throw new RuntimeException(e);
+                        }
+                        return null;
+                      }));
+      assertTrue(locked.await(5, TimeUnit.SECONDS));
+      var accept =
+          executor.submit(
+              () -> orders.accept(f.riders.get(0), f.riders.get(0).id(), Db.str(offer, "id")));
+      Thread.sleep(2200);
+      assertFalse(accept.isDone(), "Acceptance must wait for the real row lock");
+      release.countDown();
+      holder.get(5, TimeUnit.SECONDS);
+      var failure = assertThrows(ExecutionException.class, () -> accept.get(5, TimeUnit.SECONDS));
+      assertInstanceOf(ApiException.class, failure.getCause());
+      assertEquals(0, db.count("SELECT COUNT(*) FROM assignments"));
+    } finally {
+      release.countDown();
+      executor.shutdownNow();
+    }
+  }
+
+  @Test
+  void postgresSchemaConstraintsIsolationUtcAndSkipLocked() throws Exception {
+    var f = fixture(1, 1);
+    String id = ready(f);
+    assertEquals(
+        "read committed", db.one("SHOW transaction_isolation").get("transaction_isolation"));
+    assertEquals("UTC", db.one("SHOW TIME ZONE").get("TimeZone"));
+    assertThrows(
+        org.springframework.dao.DataIntegrityViolationException.class,
+        () -> db.update("UPDATE orders SET customer_id='missing' WHERE id=?", id));
+    db.update(
+        "INSERT INTO assignments(order_id,rider_id,units) VALUES(?,?,1)", id, f.riders.get(0).id());
+    assertThrows(
+        org.springframework.dao.DuplicateKeyException.class,
+        () ->
+            db.update(
+                "INSERT INTO assignments(order_id,rider_id,units) VALUES(?,?,1)",
+                id,
+                f.riders.get(0).id()));
+    db.update("DELETE FROM assignments WHERE order_id=?", id);
+    try (var first = db.sql.getDataSource().getConnection();
+        var second = db.sql.getDataSource().getConnection()) {
+      first.setAutoCommit(false);
+      second.setAutoCommit(false);
+      try (var a = first.prepareStatement("SELECT id FROM orders WHERE id=? FOR NO KEY UPDATE");
+          var b =
+              second.prepareStatement("SELECT id FROM orders WHERE id=? FOR UPDATE SKIP LOCKED")) {
+        a.setString(1, id);
+        b.setString(1, id);
+        b.setQueryTimeout(3);
+        try (var r = a.executeQuery()) {
+          assertTrue(r.next());
+        }
+        try (var r = b.executeQuery()) {
+          assertFalse(r.next());
+        }
+      } finally {
+        first.rollback();
+        second.rollback();
+      }
+    }
+    db.update("INSERT INTO users(id,role,email) VALUES(?,'CUSTOMER','Case@example.test')", Db.id());
+    assertThrows(
+        org.springframework.dao.DuplicateKeyException.class,
+        () ->
+            db.update(
+                "INSERT INTO users(id,role,email) VALUES(?,'CUSTOMER','case@example.test')",
+                Db.id()));
   }
 }

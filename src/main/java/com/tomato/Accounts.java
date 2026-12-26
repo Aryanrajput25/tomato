@@ -70,7 +70,9 @@ class Accounts implements ApplicationRunner {
         "VALIDATION_ERROR",
         "Password exceeds BCrypt's 72-byte limit");
     var rows =
-        db.list("SELECT id,role,password_hash FROM users WHERE email=?", normalize(input.email()));
+        db.list(
+            "SELECT id,role,password_hash FROM users WHERE lower(email)=?",
+            normalize(input.email()));
     String hash = rows.isEmpty() ? dummy : Db.str(rows.get(0), "password_hash");
     boolean matches = passwords.matches(input.password(), hash == null ? dummy : hash);
     ApiException.check(
@@ -110,11 +112,12 @@ class Accounts implements ApplicationRunner {
     db.transaction(
         () -> {
           db.update(
-              "INSERT INTO users(id,role,email,password_hash) VALUES(?,'ADMIN',?,?) ON DUPLICATE KEY UPDATE id=id",
+              "INSERT INTO users(id,role,email,password_hash) VALUES(?,'ADMIN',?,?) ON CONFLICT DO NOTHING",
               Db.id(),
               email,
               hash);
-          var existing = db.one("SELECT role FROM users WHERE email=? FOR UPDATE", email);
+          var existing =
+              db.one("SELECT role FROM users WHERE lower(email)=? FOR NO KEY UPDATE", email);
           if (!"ADMIN".equals(existing.get("role")))
             throw new IllegalStateException("Admin bootstrap email belongs to a non-admin account");
           return null;

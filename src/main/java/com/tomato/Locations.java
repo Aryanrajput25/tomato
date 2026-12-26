@@ -103,7 +103,7 @@ class Locations {
         .toList();
   }
 
-  @Scheduled(fixedDelay = 5000)
+  @Scheduled(fixedDelayString = "${LOCATION_CLEANUP_INTERVAL_MS:5000}")
   void cleanup() {
     try {
       redis.lua(

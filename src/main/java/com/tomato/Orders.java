@@ -50,7 +50,9 @@ class Orders {
     var created =
         db.transaction(
             () -> {
-              db.one("SELECT id FROM users WHERE id=? AND role='CUSTOMER' FOR UPDATE", actor.id());
+              db.one(
+                  "SELECT id FROM users WHERE id=? AND role='CUSTOMER' FOR NO KEY UPDATE",
+                  actor.id());
               var prior =
                   db.list(
                       "SELECT * FROM idempotency WHERE customer_id=? AND request_key=?",
@@ -138,7 +140,7 @@ class Orders {
               if (Set.of("CANCELLED", "DELIVERED").contains(target)) release(o);
               db.update(
                   "UPDATE orders SET"
-                      + " status=?,updated_at=CURRENT_TIMESTAMP(6),next_dispatch_at=CURRENT_TIMESTAMP(6)"
+                      + " status=?,updated_at=clock_timestamp(),next_dispatch_at=clock_timestamp()"
                       + " WHERE id=?",
                   target,
                   id);
@@ -153,9 +155,10 @@ class Orders {
     var pending = db.list("SELECT * FROM offers WHERE order_id=? AND state='PENDING'", id);
     if (rider == null && !pending.isEmpty()) rider = Db.str(pending.get(0), "rider_id");
     if (rider == null) return;
-    db.one("SELECT id FROM riders WHERE id=? FOR UPDATE", rider);
+    db.one("SELECT id FROM riders WHERE id=? FOR NO KEY UPDATE", rider);
     if (!pending.isEmpty()) {
-      var offer = db.one("SELECT * FROM offers WHERE id=? FOR UPDATE", pending.get(0).get("id"));
+      var offer =
+          db.one("SELECT * FROM offers WHERE id=? FOR NO KEY UPDATE", pending.get(0).get("id"));
       if (db.update(
               "UPDATE offers SET state='CANCELLED' WHERE id=? AND state='PENDING'", offer.get("id"))
           == 1)
@@ -173,16 +176,18 @@ class Orders {
         db.transaction(
             () -> {
               var order = db.order(Db.str(preliminary, "order_id"), true);
-              db.one("SELECT * FROM riders WHERE id=? FOR UPDATE", rider);
+              db.one("SELECT * FROM riders WHERE id=? FOR NO KEY UPDATE", rider);
               var offer =
                   db.one(
-                      "SELECT * FROM offers WHERE id=? AND rider_id=? FOR UPDATE", offerId, rider);
+                      "SELECT * FROM offers WHERE id=? AND rider_id=? FOR NO KEY UPDATE",
+                      offerId,
+                      rider);
               if ("ACCEPTED".equals(offer.get("state")) && rider.equals(order.get("rider_id")))
                 return order;
               boolean unexpired =
                   db.count(
                           "SELECT COUNT(*) FROM offers WHERE id=? AND"
-                              + " expires_at>CURRENT_TIMESTAMP(6)",
+                              + " expires_at>clock_timestamp()",
                           offerId)
                       == 1;
               ApiException.check(
@@ -209,7 +214,7 @@ class Orders {
                   order.get("units"),
                   rider);
               db.update(
-                  "UPDATE orders SET rider_id=?,updated_at=CURRENT_TIMESTAMP(6) WHERE id=?",
+                  "UPDATE orders SET rider_id=?,updated_at=clock_timestamp() WHERE id=?",
                   rider,
                   order.get("id"));
               db.event(Db.str(order, "id"), "TRACK");
@@ -223,7 +228,7 @@ class Orders {
     return db.list(
         "SELECT f.id AS offer_id,f.order_id,f.expires_at FROM offers f JOIN orders o ON"
             + " o.id=f.order_id WHERE f.rider_id=? AND f.state='PENDING' AND"
-            + " f.expires_at>CURRENT_TIMESTAMP(6) AND o.status='READY' AND o.rider_id IS NULL",
+            + " f.expires_at>clock_timestamp() AND o.status='READY' AND o.rider_id IS NULL",
         rider);
   }
 }

@@ -1,10 +1,10 @@
 # Tomato
 
-Java 17 / Spring Boot 3 modular food-delivery backend. MySQL 8.4 is authoritative; Redis provides GEO search, expiring heartbeats, Streams, Pub/Sub and atomic rate limits. No frontend.
+Java 17 / Spring Boot 3 modular food-delivery backend. PostgreSQL 17 is authoritative; Redis provides GEO search, expiring heartbeats, Streams, Pub/Sub and atomic rate limits. No frontend.
 
 ## Run locally
 
-Requires Docker Compose, or Java 17 + Maven and reachable MySQL/Redis. The Maven Wrapper downloads Maven 3.9.9. Node 20+ runs the dependency-free simulator.
+Requires Docker Compose, or Java 17 + Maven and reachable PostgreSQL/Redis. The Maven Wrapper downloads Maven 3.9.9. Node 20+ runs the dependency-free simulator.
 
 ```sh
 cp .env.example .env
@@ -18,26 +18,26 @@ Swagger UI: [http://localhost:8080/docs](http://localhost:8080/docs). OpenAPI JS
 For host development, start only infrastructure, export the variables in `.env`, then:
 
 ```sh
-docker compose up -d mysql redis
+docker compose up -d postgres redis
 set -a
 . ./.env
 set +a
 ./mvnw spring-boot:run
 ```
 
-Default host infrastructure ports: MySQL `3307`, Redis `6380`. Containers use `3306` and `6379`. Local infrastructure passwords in the example are development values. Production credentials must come from environment secrets.
+Default host infrastructure ports: PostgreSQL `5433`, Redis `6380`. Containers use `5432` and `6379`. Local infrastructure passwords in the example are development values. Production credentials must come from environment secrets.
 
 ## Architecture and persistence
 
 ```mermaid
 flowchart LR
   Client --> API[Spring Security / REST / SSE]
-  API --> MySQL[(MySQL / InnoDB)]
+  API --> PostgreSQL[(PostgreSQL)]
   API --> GEO[Redis GEO + heartbeat TTL]
-  MySQL --> Outbox[Transactional outbox publisher]
+  PostgreSQL --> Outbox[Transactional outbox publisher]
   Outbox --> Stream[Redis Stream / consumer group]
   Stream --> Worker[Dispatch / expiry / reconciliation]
-  Worker --> MySQL
+  Worker --> PostgreSQL
   Outbox --> PubSub[Redis Pub/Sub]
   GEO --> PubSub
   PubSub --> API
@@ -45,7 +45,7 @@ flowchart LR
 
 `Api` routes requests to `Orders`, `Payments`, `Locations`, `Tracking` and `Support`. `Dispatch` runs asynchronously in each application instance. Spring Data JPA provides the mapped order repository and Hibernate validation; explicit JdbcTemplate SQL inside Spring-managed transactions makes critical lock acquisition and counter updates visible. Flyway owns the schema. No H2 or SQLite is used.
 
-Tables: `users`, `restaurants`, `riders`, `orders`, `status_history`, `idempotency`, `offers`, `assignments`, `payments`, `webhook_events`, `outbox_events`. Foreign keys, DECIMAL money, a generated unique pending-order column, a unique assignment order key, and capacity CHECK constraints enforce the core invariants. Sessions use UTC and READ COMMITTED. See [WALKTHROUGH.md](WALKTHROUGH.md) for transactions and recovery.
+Tables: `users`, `restaurants`, `riders`, `orders`, `status_history`, `idempotency`, `offers`, `assignments`, `payments`, `webhook_events`, `outbox_events`. Foreign keys, DECIMAL money, a stored generated unique pending-order column, a unique assignment order key, and capacity CHECK constraints enforce the core invariants. Sessions use UTC and READ COMMITTED. Non-key row locks serialize mutations while allowing PostgreSQL foreign-key checks; expiry checks use the live database clock after acquiring locks. See [WALKTHROUGH.md](WALKTHROUGH.md) for transactions and recovery.
 
 ## Authentication and API
 
@@ -109,7 +109,7 @@ curl -X POST http://localhost:8080/api/riders/$RIDER_ID/offers/$OFFER_ID/accept 
   -H "Authorization: Bearer $RIDER_TOKEN"
 ```
 
-Pings belong every five seconds. Silence for 60 seconds removes eligibility; a new ping restores it. Normal own-rider ingestion performs one fresh MySQL users/riders join for current authentication and rider existence, then a Redis Lua write. There is no authorization cache and no per-ping MySQL write. When this instance has SSE subscribers, the movement listener additionally queries active assignments and affected snapshots/ETA; with no local subscribers it performs no movement SQL. Admin updates to another rider add an existence query. Offers reserve capacity for 30 seconds. Acceptance at or after the database expiry timestamp returns 409 even if cleanup has not run. Duplicate acceptance consumes no additional capacity.
+Pings belong every five seconds. Silence for 60 seconds removes eligibility; a new ping restores it. Normal own-rider ingestion performs one fresh PostgreSQL users/riders join for current authentication and rider existence, then a Redis Lua write. There is no authorization cache and no per-ping PostgreSQL write. When this instance has SSE subscribers, the movement listener additionally queries active assignments and affected snapshots/ETA; with no local subscribers it performs no movement SQL. Admin updates to another rider add an existence query. Offers reserve capacity for 30 seconds. Acceptance at or after the database expiry timestamp returns 409 even if cleanup has not run. Duplicate acceptance consumes no additional capacity.
 
 Errors are JSON `{error:{code,message,request_id}}`; malformed JSON uses 400, field validation 422, unsupported Content-Type 415, authentication 401, ownership/role 403, conflict 409, and rate limits 429 with Retry-After. Request bodies are capped at 64 KiB. Transient database failures exhausted after fresh-transaction retries return 503.
 
@@ -145,7 +145,7 @@ SSE sends an initial snapshot, location/status/assignment snapshots via Pub/Sub,
 
 ETA uses Haversine distance, 20 km/h, a 1.3 road-distance factor and a preparation/pickup allowance. Before pickup it includes restaurant travel; after pickup it uses remaining customer travel, plus bounded batched-stop allowances. An unavailable/stale location yields a null ETA, never a fabricated position.
 
-Set `AI_API_KEY`, `AI_MODEL`, `AI_BASE_URL` (Groq was tested with `https://api.groq.com/openai/v1` and `openai/gpt-oss-120b`) for an OpenAI-compatible chat-completions provider. `Support` executes a real restricted tool call, returns current order/timeline/dispatch/location/ETA facts to the provider, and validates the provider's factual fields against that evidence. The displayed answer is rendered from those facts. Invalid/unavailable provider output returns explicitly labeled `grounded_fallback`; no provider credentials also use this mode. `tool_calls` lists only calls actually executed. Live Groq tool calling was verified with `openai/gpt-oss-120b`: three questions, six genuine provider responses, real assigned coordinates/ETA/status and payment-pending evidence, with cross-customer access denied. See `reports/live-ai.json` and [Groq tool-use documentation](https://console.groq.com/docs/tool-use/overview). The HTTP protocol stub additionally verifies rejection of invented facts. Provider request IDs identify successful upstream exchanges without exposing credentials.
+Set `AI_API_KEY`, `AI_MODEL`, `AI_BASE_URL` (Groq was tested with `https://api.groq.com/openai/v1` and `openai/gpt-oss-120b`) for an OpenAI-compatible chat-completions provider. `Support` executes a real restricted tool call, returns current order/timeline/dispatch/location/ETA facts to the provider, and validates the provider's factual fields against that evidence. The displayed answer is rendered from those facts. Invalid/unavailable provider output returns explicitly labeled `grounded_fallback`; no provider credentials also use this mode. `tool_calls` lists only calls actually executed. Live Groq tool calling was verified with `openai/gpt-oss-120b`: three questions, six genuine provider responses, real assigned coordinates/ETA/status and payment-pending evidence, with cross-customer access denied. See `reports/postgres-live-ai.json` and [Groq tool-use documentation](https://console.groq.com/docs/tool-use/overview). The HTTP protocol stub additionally verifies rejection of invented facts. Provider request IDs identify successful upstream exchanges without exposing credentials.
 
 Delay classes: PAYMENT_PENDING, PREPARATION_DELAY, UNAVAILABLE_RIDERS, OFFER_TIMEOUT, OFFLINE_RIDER, PICKUP_DELAY, DELIVERY_DELAY, ON_TIME, UNKNOWN. These describe observed operational stages/thresholds, not unobserved causes.
 
@@ -156,10 +156,11 @@ Delay classes: PAYMENT_PENDING, PREPARATION_DELAY, UNAVAILABLE_RIDERS, OFFER_TIM
 | JWT_SECRET | Required, minimum 32 bytes |
 | PAYMENT_WEBHOOK_SECRET | Required for payment verification; evaluation value `whsec_aiopen_r2_test` |
 | EVAL_MODE_ENABLED | `false`; set `true` only for evaluation |
-| DATABASE_URL | JDBC MySQL URL; host default port 3307 |
+| DATABASE_URL | Optional JDBC PostgreSQL URL; local default localhost:5433/tomato. On Render, omit and use DATABASE_HOST/PORT/NAME references |
+| DATABASE_HOST / DATABASE_PORT / DATABASE_NAME | PostgreSQL host, port and database; defaults localhost / 5433 / tomato |
 | DATABASE_USER / DATABASE_PASSWORD | `tomato` / `tomato` for local infrastructure |
 | REDIS_HOST / REDIS_PORT / REDIS_PASSWORD | `localhost` / `6380` / empty |
-| PORT | `8080`; Railway injects PORT |
+| PORT | `8080`; Render injects PORT |
 | OFFER_TIMEOUT_SECONDS / RIDER_OFFLINE_SECONDS | `30` / `60` |
 | DISPATCH_RADIUS_KM / DISPATCH_MAX_RADIUS_KM | `5` / `10` |
 | BATCHING_ENABLED / SURGE_ENABLED / RATE_LIMIT_ENABLED | `true` |
@@ -183,27 +184,25 @@ PAYMENT_WEBHOOK_SECRET=whsec_aiopen_r2_test node scripts/simulate.mjs --orders=2
 PAYMENT_WEBHOOK_SECRET=whsec_aiopen_r2_test node scripts/simulate.mjs --orders=300 --duration=120 --audit-compose=true --exercise-expiry=true
 ```
 
-Tests require a working Docker daemon and use actual MySQL 8.4 + Redis 7.4 Testcontainers. The simulator records the observed creation window from returned timestamps and fails if it exceeds the requested pacing window. The simulator requires a running evaluator-enabled API and Node; `--url=...` selects a deployment. `--audit-compose=true` additionally audits this Compose database through the container's existing environment credentials. Use an isolated evaluation database. Allow previous riders' heartbeats to expire before an independent scenario. JSON results are written to `reports/`; tokens and secrets are not included.
+Tests require a working Docker daemon and use actual PostgreSQL 17 + Redis 7.4 Testcontainers. The simulator records the observed creation window from returned timestamps and fails if it exceeds the requested pacing window. The simulator requires a running evaluator-enabled API and Node; `--url=...` selects a deployment. `--audit-compose=true` additionally audits this Compose database through the container's existing environment credentials. Use an isolated evaluation database. Allow previous riders' heartbeats to expire before an independent scenario. JSON results are written to `reports/`; tokens and secrets are not included.
 
-Each run uses five genuinely concurrent creation flows, ten restaurant sites across approximately five kilometers and scattered customer destinations. Use a separate MySQL database and Redis logical database or separate containers for each run; overlapping clients cannot share evaluation actors safely. `--audit-database=NAME` selects the matching Compose database for invariant queries, and `--label=NAME` preserves before/after reports. `--exercise-expiry=true` withholds one offer until expiry, verifies late acceptance is rejected and the order is reassigned. Each run creates 100 riders, performs five-second movement pings, signs payments, polls/accepts real offers, completes pickup/delivery, and subscribes to ten SSE feeds. It exits nonzero on invariant failures, incomplete delivery, failed requests or missing tracking events. Client latency includes dispatch scheduling and offer polling. Final database audits check counters against pending offers/unreleased assignments, capacity bounds, unique assignments, and delivery counts.
+Each run uses five genuinely concurrent creation flows, ten restaurant sites across approximately five kilometers and scattered customer destinations. Use a separate PostgreSQL database and Redis logical database or separate containers for each run; overlapping clients cannot share evaluation actors safely. `--audit-database=NAME` selects the matching Compose database for invariant queries, and `--label=NAME` preserves before/after reports. `--exercise-expiry=true` withholds one offer until expiry, verifies late acceptance is rejected and the order is reassigned. Each run creates 100 riders, performs five-second movement pings, signs payments, polls/accepts real offers, completes pickup/delivery, and subscribes to ten SSE feeds. It exits nonzero on invariant failures, incomplete delivery, failed requests or missing tracking events. Client latency includes dispatch scheduling and offer polling. Final database audits check counters against pending offers/unreleased assignments, capacity bounds, unique assignments, and delivery counts.
 
-Final correction verification passed **27 Testcontainers tests**. The scattered 200- and 300-order runs delivered every order with zero failed requests or invariant violations. The 300-order run created all orders within 118.004 seconds, measured 551/884/1007 ms p50/p95/p99 dispatch latency and generated 301 dispatch events (300 initial plus one deliberate expiry retry); the original-commit comparison measured 933/3451/4494 ms and 515 events. The 200-order run measured 531/919/986 ms and 201 events. These are actual local observations, not the reviewer's reported numbers. See [EVALUATION_CHECKLIST.md](EVALUATION_CHECKLIST.md), [comparison](reports/dispatch-comparison.json), [200-order report](reports/corrected-scattered-200.json), and [300-order report](reports/corrected-scattered-300.json). Historical earlier reports remain separate.
+Historical MySQL audit results are retained in `reports/` and on `codex/backup-mysql-before-postgres`; they are not evidence for this PostgreSQL migration. Current PostgreSQL verification is recorded in [POSTGRESQL_MIGRATION.md](deployment/POSTGRESQL_MIGRATION.md) after execution.
 
 ## Deployment and operation
 
-`Dockerfile` builds with Java 17 and runs a non-root JRE image. Compose supplies persistent InnoDB and Redis AOF volumes and health dependencies. `railway.toml` configures Docker builds and the health endpoint. On Railway, provision MySQL 8.4 and Redis, map their internal connection information into the variables above, and set a JDBC-form `DATABASE_URL` (not an unconverted `mysql://` URI). Set evaluation variables from the brief, including the payment secret and 30/60-second timeouts. Add AI credentials if live AI evaluation is required. Use TLS at the platform proxy, trusted network connections for MySQL/Redis, and one stable JWT secret shared across instances.
+`Dockerfile` builds with Java 17 and runs a non-root JRE image. Compose supplies separate PostgreSQL and Redis AOF volumes and health dependencies. The current reviewed target is Render Free web + native Free PostgreSQL, existing Upstash TomatoEval and the existing Groq configuration. No new Redis database is needed. [Render setup](deployment/RENDER_FREE_SETUP.md) documents the explicit approval gates and Free database expiration. Legacy Railway/OCI/Filess plans are retired.
 
 `/actuator/health` is public for probes; `/actuator/metrics` requires authentication. Metrics include dispatch offer/expiry counts, no-capacity retries, worker failures, chosen search radius and dispatch latency. Logs use structured key/value fields and never intentionally include credentials. Monitor READY age, outbox backlog and Redis stream pending entries. Database retries are bounded; the queue and reconciliation provide subsequent retries. CI runs the container-backed tests with Java 17.
 
 For administrator provisioning, set ADMIN_BOOTSTRAP_ENABLED=true with ADMIN_EMAIL and a strong ADMIN_PASSWORD supplied as secrets. Startup creates the first ADMIN account transactionally; it is idempotent and fails if the chosen email belongs to an ordinary account. Existing passwords are never reset automatically. Disable the bootstrap flag after provisioning. Login normally to obtain the ADMIN JWT. `GET /api/ops/delays?limit=50&cursor=...` scans at most 100 active orders plus a lookahead row and returns grounded delayed orders; follow next_cursor while has_more, including empty pages. It shares the support classifier. No password hashes are exposed by APIs. Local `scripts/token.mjs` remains a trusted administration utility for pre-existing actors.
 
-Limitations: no actual Railway deployment or push was performed; live AI has been verified locally; estimates are geometric rather than traffic-aware; SSE resumes from a fresh snapshot rather than replaying missed historical events; refunds and trusted restaurant/rider enrollment are external integrations; load evidence is local and does not establish 50,000 orders/day capacity. Published outbox/event data needs an operational retention policy. Corrected retries use the persisted due time and a background worker without producing a fresh Stream event on each capacity retry; READY still persists its initial outbox event atomically, and expiry creates one intentional new event. The target is complete criterion coverage, not a guaranteed 130/130.
+Limitations: PostgreSQL migration is local and unpushed; remote CI and deployment are pending approval. Strict 0.1-CPU startup and warm actor provisioning failed; Render Free evaluation readiness remains unresolved. ETA is geometric, SSE reconnects from a fresh snapshot, refunds/trusted rider enrollment are external integrations, and published events need retention. Local results do not establish50,000-orders/day capacity.
 
 Dependency baseline: [Spring Boot 3.5.9 release](https://spring.io/blog/2025/12/18/spring-boot-3-5-9-available-now/). Redis behavior follows [GEOSEARCH](https://redis.io/docs/latest/commands/geosearch/) and [XAUTOCLAIM](https://redis.io/docs/latest/commands/xautoclaim/).
 
 
-## Final correction audit
+## Provenance
 
-See [AUDIT_REPORT.md](AUDIT_REPORT.md) for issue-by-issue resolutions, measured before/after results, changed files, CI and deployment status. The original Node.js reference informed API contracts, state rules, Haversine distance and test scenarios; persistence/dispatch were replaced. Confirm that assignment rules permit reference reuse and AI assistance. No commit history was rewritten. Original local absolute paths existed in the initial documentation commit; the current public tree is sanitized, while original development notes and the patch are preserved in ignored local storage.
-
-Railway is connected; a separate Tomato project is proposed rather than changes to the existing unrelated project. [Deployment plan and remaining verification](deployment/RAILWAY.md). No cloud deployment or push of these corrections has been authorized yet.
+The original Node.js reference informed API contracts, state rules, Haversine distance and test scenarios; persistence/dispatch were replaced. Confirm that assignment rules permit reference reuse and AI assistance. No commit history was rewritten. Original local absolute paths existed in the initial documentation commit; the current public tree is sanitized, while original development notes and the patch are preserved in ignored local storage.

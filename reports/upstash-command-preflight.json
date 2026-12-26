@@ -1,0 +1,29 @@
+{
+  "provider": "Upstash",
+  "database_id": "0c11cc60-be52-492d-b827-6f9e3b0e3de0",
+  "database_name": "TomatoEval",
+  "plan": "free",
+  "primary_region": "eu-west-1",
+  "tls_enabled": true,
+  "auto_upgrade": false,
+  "eviction": false,
+  "transport_tested": "Upstash MCP REST command execution, not the application Lettuce TCP connection",
+  "passed": [
+    "multi-key Lua writes",
+    "GEOADD/GEOSEARCH",
+    "MGET",
+    "TTL",
+    "XGROUP",
+    "XADD",
+    "XREADGROUP",
+    "XAUTOCLAIM",
+    "XACK",
+    "XDEL",
+    "PUBLISH command accepted"
+  ],
+  "scratch_keys_deleted": 4,
+  "publish_subscriber_count": 0,
+  "pubsub_delivery_verified": false,
+  "application_tcp_tls_verified": false,
+  "note": "Actual command results passed; listener delivery and client TLS remain gated on the private TCP credentials."
+}

@@ -31,25 +31,28 @@ class Evaluation {
                       default -> request.customers();
                     };
                 List<Map<String, Object>> rows = new ArrayList<>();
+                List<Object[]> users = new ArrayList<>(), details = new ArrayList<>();
                 for (int i = 0; i < n; i++) {
                   String id = Db.id();
-                  db.update("INSERT INTO users(id,role) VALUES(?,?)", id, type);
-                  if (type.equals("RIDER"))
-                    db.update(
-                        "INSERT INTO riders(id,capacity) VALUES(?,?)", id, request.capacity());
+                  users.add(new Object[] {id, type});
+                  if (type.equals("RIDER")) details.add(new Object[] {id, request.capacity()});
                   if (type.equals("RESTAURANT"))
-                    db.update(
-                        "INSERT INTO restaurants VALUES(?,?,?)",
-                        id,
-                        request.near().lat(),
-                        request.near().lng());
+                    details.add(new Object[] {id, request.near().lat(), request.near().lng()});
                   Map<String, Object> row = new LinkedHashMap<>();
                   row.put("id", id);
                   row.put("token", tokens.issue(id, type));
                   if (type.equals("RIDER")) row.put("capacity", request.capacity());
                   rows.add(row);
                 }
-                out.put(type.toLowerCase() + "s", rows);
+                if (!users.isEmpty())
+                  db.sql.batchUpdate("INSERT INTO users(id,role) VALUES(?,?)", users);
+                if (!details.isEmpty())
+                  db.sql.batchUpdate(
+                      type.equals("RIDER")
+                          ? "INSERT INTO riders(id,capacity) VALUES(?,?)"
+                          : "INSERT INTO restaurants(id,lat,lng) VALUES(?,?,?)",
+                      details);
+                out.put(type.toLowerCase(Locale.ROOT) + "s", rows);
               }
               return out;
             });

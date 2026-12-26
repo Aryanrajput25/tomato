@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-12-26T16:57:15.748857+00:00",
+  "cpu_cold_probe_ready": false,
+  "cold_cpu_limit": 0.1,
+  "cold_started_at": "2026-12-26T16:48:27.195317262Z",
+  "cold_probe_ended_at": "2026-12-26T16:57:15.749682+00:00",
+  "warmup_cpu_limit": 1.0,
+  "load_cpu_limit": 0.1,
+  "scope": "Cold trial stopped without readiness. Temporary local CPU boost for warm startup; unchanged simulator then runs at strict 0.1 CPU. Mixed-phase readiness is not a capped cold-start pass.",
+  "boosted_warmup_seconds": 9.668,
+  "cold_probe_seconds": 528.554365
+}

@@ -1,0 +1,10 @@
+# Local isolated proof of Render sizing; no external provisioning.
+services:
+  app:
+    mem_limit: 512m
+    memswap_limit: 512m
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health/readiness"]
+    environment:
+      SPRING_PROFILES_ACTIVE: render-free
+      JAVA_TOOL_OPTIONS: -Xms64m -Xmx256m -Xss512k -XX:ActiveProcessorCount=2 -XX:MaxDirectMemorySize=32m -XX:ReservedCodeCacheSize=48m -XX:+ExitOnOutOfMemoryError

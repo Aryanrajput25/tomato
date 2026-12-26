@@ -1,16 +1,15 @@
 name: tomato
 services:
-  mysql:
-    image: mysql:8.4
+  postgres:
+    image: postgres:17-alpine
     environment:
-      MYSQL_DATABASE: tomato
-      MYSQL_USER: tomato
-      MYSQL_PASSWORD: ${DATABASE_PASSWORD:-tomato}
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-local-root-only}
-    ports: ["127.0.0.1:3307:3306"]
-    volumes: ["mysql-data:/var/lib/mysql"]
+      POSTGRES_DB: tomato
+      POSTGRES_USER: tomato
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-tomato}
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
       timeout: 3s
       retries: 40
@@ -29,7 +28,7 @@ services:
     ports: ["${PORT:-8080}:8080"]
     environment:
       PORT: 8080
-      DATABASE_URL: jdbc:mysql://mysql:3306/tomato?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true
+      DATABASE_URL: jdbc:postgresql://postgres:5432/tomato?reWriteBatchedInserts=true
       DATABASE_USER: tomato
       DATABASE_PASSWORD: ${DATABASE_PASSWORD:-tomato}
       REDIS_HOST: redis
@@ -49,7 +48,7 @@ services:
       AI_MODEL: ${AI_MODEL:-gpt-4.1-mini}
       AI_BASE_URL: ${AI_BASE_URL:-https://api.openai.com/v1}
     depends_on:
-      mysql: {condition: service_healthy}
+      postgres: {condition: service_healthy}
       redis: {condition: service_healthy}
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
@@ -58,5 +57,5 @@ services:
       start_period: 60s
       retries: 10
 volumes:
-  mysql-data:
+  postgres-data:
   redis-data:

@@ -1,0 +1,30 @@
+# Opt-in; evaluator contracts, transactions and constraints remain unchanged.
+server:
+  tomcat:
+    threads:
+      max: 32
+      min-spare: 2
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: 3
+      minimum-idle: 1
+  data:
+    redis:
+      connect-timeout: 10s
+      timeout: 10s
+  jpa:
+    properties:
+      hibernate:
+        query:
+          plan_cache_max_size: 128
+STREAM_IDLE_POLL_MS: 30000
+DISPATCH_RECOVERY_INTERVAL_MS: 30000
+LOCATION_CLEANUP_INTERVAL_MS: 30000
+# Frequent platform probes must not spend one remote Redis command per probe.
+management:
+  endpoint:
+    health:
+      group:
+        readiness:
+          include: readinessState

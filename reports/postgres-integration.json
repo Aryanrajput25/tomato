@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-12-26T16:41:55.956057+00:00",
+  "engine": "PostgreSQL 17 + Redis 7.4 Testcontainers",
+  "original_tests_preserved": 29,
+  "postgres_specific_added": 2,
+  "profiles": {
+    "render-free": {
+      "tests": 31,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite_seconds": 29.52,
+      "maven_build_success": true
+    },
+    "default": {
+      "tests": 31,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite_seconds": 36.67,
+      "maven_build_success": true
+    }
+  },
+  "pushed": false,
+  "remote_ci_verified": false
+}
