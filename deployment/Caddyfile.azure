@@ -1,0 +1,13 @@
+tomato-aryan.indiasouthcentral.cloudapp.azure.com {
+    # Caddy manages the certificate and HTTP-to-HTTPS redirects automatically.
+    # Spring only sees this private, trusted proxy. Never trust client forwarding headers.
+    reverse_proxy 127.0.0.1:8080 {
+        header_up -Forwarded
+        header_up -X-Forwarded-Prefix
+        header_up -X-Forwarded-Ssl
+        header_up X-Forwarded-Proto {scheme}
+        header_up X-Forwarded-Host {host}
+        header_up X-Forwarded-Port 443
+        header_up X-Forwarded-For {remote_host}
+    }
+}

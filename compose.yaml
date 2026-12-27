@@ -28,6 +28,8 @@ services:
     ports: ["${PORT:-8080}:8080"]
     environment:
       PORT: 8080
+      # Enable only behind a trusted proxy that replaces incoming forwarding headers.
+      SERVER_FORWARD_HEADERS_STRATEGY: ${SERVER_FORWARD_HEADERS_STRATEGY:-none}
       DATABASE_URL: jdbc:postgresql://postgres:5432/tomato?reWriteBatchedInserts=true
       DATABASE_USER: tomato
       DATABASE_PASSWORD: ${DATABASE_PASSWORD:-tomato}

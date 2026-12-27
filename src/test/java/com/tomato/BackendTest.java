@@ -30,12 +30,38 @@ import org.testcontainers.junit.jupiter.*;
       "EVAL_MODE_ENABLED=true",
       "WORKERS_ENABLED=false",
       "RATE_LIMIT_ENABLED=false",
+      "server.forward-headers-strategy=framework",
       "server.shutdown=immediate"
     })
 @Testcontainers
 @org.springframework.test.annotation.DirtiesContext(
     classMode = org.springframework.test.annotation.DirtiesContext.ClassMode.AFTER_CLASS)
 class BackendTest {
+  @Test
+  void openApiUsesHttpsForwardedByTheTrustedProxy() throws Exception {
+    var response =
+        request(
+            "GET",
+            "/v3/api-docs",
+            null,
+            null,
+            Map.of(
+                "X-Forwarded-Proto",
+                "https",
+                "X-Forwarded-Host",
+                "proxy.example.test",
+                "X-Forwarded-Port",
+                "443"));
+    assertEquals(200, response.statusCode());
+    assertEquals(
+        "https://proxy.example.test",
+        json.readTree(response.body()).get("servers").get(0).get("url").asText());
+    var direct = request("GET", "/v3/api-docs", null, null, Map.of());
+    assertEquals(
+        "http://localhost:" + port,
+        json.readTree(direct.body()).get("servers").get(0).get("url").asText());
+  }
+
   @Container
   static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:17-alpine");
 

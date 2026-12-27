@@ -1,0 +1,31 @@
+# Existing Azure VM + host-installed Caddy. No new cloud resources.
+# docker compose -f compose.yaml -f deployment/compose.azure.yaml up -d --build
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+services:
+  postgres:
+    ports: !override []
+    restart: unless-stopped
+    mem_limit: 2g
+    logging: *logging
+  redis:
+    ports: !override []
+    restart: unless-stopped
+    mem_limit: 512m
+    logging: *logging
+  app:
+    ports: !override ["127.0.0.1:8080:8080"]
+    restart: unless-stopped
+    mem_limit: 3g
+    environment:
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      JAVA_TOOL_OPTIONS: -Xms128m -Xmx1024m -XX:MaxDirectMemorySize=128m -XX:+ExitOnOutOfMemoryError
+      # Keep normal SQL/Tomcat capacity; the restrictive Render-free profile is not used.
+      STREAM_IDLE_POLL_MS: 30000
+      OUTBOX_IDLE_POLL_MS: 1000
+      DISPATCH_RECOVERY_INTERVAL_MS: 2000
+      LOCATION_CLEANUP_INTERVAL_MS: 30000
+    logging: *logging
