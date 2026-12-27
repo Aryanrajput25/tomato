@@ -1,5 +1,16 @@
 {
   "scope": "Single local 0.5 CPU thread dump during constrained diagnostic; cumulative thread CPU, not exclusive application bottleneck",
-  "compiler_threads": [],
-  "compiler_cpu_ms_total": 0
+  "compiler_threads": [
+    {
+      "thread": "C2 CompilerThread0",
+      "cpu_ms": 11717.2,
+      "elapsed_seconds": 103.2
+    },
+    {
+      "thread": "C1 CompilerThread0",
+      "cpu_ms": 5556.06,
+      "elapsed_seconds": 103.2
+    }
+  ],
+  "compiler_cpu_ms_total": 17273.260000000002
 }
