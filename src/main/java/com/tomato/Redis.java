@@ -9,12 +9,18 @@ import org.springframework.stereotype.Component;
 @Component
 class Redis {
   final StringRedisTemplate template;
+  final Performance performance;
 
-  Redis(StringRedisTemplate template) {
+  Redis(StringRedisTemplate template, Performance performance) {
     this.template = template;
+    this.performance = performance;
   }
 
   Object command(String name, String... args) {
+    return performance.measure("redis.command", () -> execute(name, args));
+  }
+
+  private Object execute(String name, String... args) {
     try (var connection = template.getConnectionFactory().getConnection()) {
       return ((org.springframework.data.redis.connection.lettuce.LettuceConnection) connection)
           .execute(
@@ -46,6 +52,9 @@ class Redis {
   }
 
   Long lua(String script, List<String> keys, String... args) {
-    return template.execute(new DefaultRedisScript<>(script, Long.class), keys, (Object[]) args);
+    return performance.measure(
+        "redis.lua",
+        () ->
+            template.execute(new DefaultRedisScript<>(script, Long.class), keys, (Object[]) args));
   }
 }

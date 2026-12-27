@@ -11,9 +11,17 @@ import org.springframework.transaction.support.TransactionTemplate;
 class Db {
   final JdbcTemplate sql;
   final TransactionTemplate tx;
+  final Performance performance;
+  final org.springframework.context.ApplicationEventPublisher events;
 
-  Db(JdbcTemplate sql, PlatformTransactionManager manager) {
+  Db(
+      JdbcTemplate sql,
+      PlatformTransactionManager manager,
+      Performance performance,
+      org.springframework.context.ApplicationEventPublisher events) {
     this.sql = sql;
+    this.performance = performance;
+    this.events = events;
     this.tx = new TransactionTemplate(manager);
     tx.setIsolationLevel(
         org.springframework.transaction.TransactionDefinition.ISOLATION_READ_COMMITTED);
@@ -32,7 +40,7 @@ class Db {
   }
 
   Map<String, Object> one(String query, Object... args) {
-    var rows = sql.queryForList(query, args);
+    var rows = list(query, args);
     if (rows.isEmpty()) throw new ApiException(404, "NOT_FOUND", "Resource not found");
     return rows.get(0);
   }
@@ -42,19 +50,20 @@ class Db {
   }
 
   int update(String query, Object... args) {
-    return sql.update(query, args);
+    return performance.measure("sql.update", () -> sql.update(query, args));
   }
 
   List<Map<String, Object>> list(String query, Object... args) {
-    return sql.queryForList(query, args);
+    return performance.measure("sql.query", () -> sql.queryForList(query, args));
   }
 
   long count(String query, Object... args) {
-    return sql.queryForObject(query, Long.class, args);
+    return performance.measure("sql.count", () -> sql.queryForObject(query, Long.class, args));
   }
 
   void event(String order, String kind) {
     update("INSERT INTO outbox_events(order_id,kind) VALUES(?,?)", order, kind);
+    events.publishEvent(new OutboxReady());
   }
 
   void history(String order, String status) {
@@ -85,3 +94,5 @@ class Db {
     return (java.time.Instant) value;
   }
 }
+
+record OutboxReady() {}

@@ -18,6 +18,10 @@ class Evaluation {
   }
 
   Map<String, Object> create(Contracts.Eval request) {
+    return db.performance.measure("actors.total", () -> provision(request));
+  }
+
+  private Map<String, Object> provision(Contracts.Eval request) {
     ApiException.check(settings.flag("EVAL_MODE_ENABLED", false), 404, "NOT_FOUND", "Not found");
     Map<String, Object> result =
         db.transaction(
@@ -58,7 +62,13 @@ class Evaluation {
             });
     @SuppressWarnings("unchecked")
     var riders = (List<Map<String, Object>>) result.get("riders");
-    for (var rider : riders) locations.ping(rider.get("id").toString(), request.near());
+    db.performance.measure(
+        "actors.redis",
+        () -> {
+          locations.pingBatch(
+              riders.stream().map(rider -> rider.get("id").toString()).toList(), request.near());
+          return null;
+        });
     return result;
   }
 }

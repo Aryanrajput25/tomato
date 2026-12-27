@@ -16,6 +16,7 @@ class Dispatch {
   final String consumer = Db.id();
   volatile boolean groupReady = false;
   volatile long nextStreamPollNanos;
+  volatile long nextOutboxPollNanos;
   String claimCursor = "0-0";
   static final String STREAM = "tomato:dispatch", GROUP = "dispatchers";
 
@@ -236,35 +237,54 @@ class Dispatch {
 
   @Scheduled(fixedDelay = 100)
   void scheduledPublish() {
-    if (enabled()) publish();
+    if (!enabled()) return;
+    long now = System.nanoTime();
+    if (nextOutboxPollNanos != 0 && now - nextOutboxPollNanos < 0) return;
+    // Set before querying: a concurrent commit must be able to wake the next poll.
+    nextOutboxPollNanos =
+        now
+            + java.util.concurrent.TimeUnit.MILLISECONDS.toNanos(
+                Math.max(100, Math.min(2000, settings.number("OUTBOX_IDLE_POLL_MS", 100))));
+    publish();
+  }
+
+  @org.springframework.transaction.event.TransactionalEventListener
+  void outboxCommitted(OutboxReady event) {
+    nextOutboxPollNanos = 0;
   }
 
   void publish() {
     safe(
         "outbox",
         () -> {
-          for (int n = 0; n < 200; n++) {
+          for (int n = 0; n < 4; n++) {
             Boolean found =
                 db.transaction(
                     () -> {
                       var rows =
                           db.list(
                               "SELECT * FROM outbox_events WHERE published=FALSE ORDER BY id LIMIT"
-                                  + " 1 FOR UPDATE SKIP LOCKED");
+                                  + " 50 FOR UPDATE SKIP LOCKED");
                       if (rows.isEmpty()) return false;
-                      var event = rows.get(0);
-                      String order = Db.str(event, "order_id");
-                      if ("DISPATCH".equals(event.get("kind"))) {
-                        redis.command("XADD", STREAM, "*", "order_id", order);
-                        // Wake this instance immediately; PostgreSQL maintenance also reconciles
-                        // READY.
-                        nextStreamPollNanos = 0;
-                      } else redis.template.convertAndSend("tomato:tracking", order);
+                      for (var event : rows) {
+                        String order = Db.str(event, "order_id");
+                        if ("DISPATCH".equals(event.get("kind"))) {
+                          redis.command("XADD", STREAM, "*", "order_id", order);
+                          // Wake this instance immediately; PostgreSQL maintenance also reconciles
+                          // READY.
+                          nextStreamPollNanos = 0;
+                        } else redis.template.convertAndSend("tomato:tracking", order);
+                      }
                       db.update(
-                          "UPDATE outbox_events SET published=TRUE WHERE id=?", event.get("id"));
-                      return true;
+                          "UPDATE outbox_events SET published=TRUE WHERE id IN ("
+                              + String.join(",", Collections.nCopies(rows.size(), "?"))
+                              + ")",
+                          rows.stream().map(row -> row.get("id")).toArray());
+                      return rows.size() == 50;
                     });
             if (!found) break;
+            // Full batches imply possible backlog: retain the active 100 ms cadence.
+            nextOutboxPollNanos = 0;
           }
         });
   }
@@ -365,7 +385,12 @@ class Dispatch {
 
   void safe(String job, Runnable task) {
     try {
-      task.run();
+      db.performance.measure(
+          "worker." + job,
+          () -> {
+            task.run();
+            return null;
+          });
     } catch (RuntimeException e) {
       groupReady = false;
       metrics.counter("tomato.worker.failures", "job", job).increment();

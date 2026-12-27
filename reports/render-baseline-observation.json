@@ -1,0 +1,6 @@
+{
+  "scope": "Warm baseline diagnostic, not completed evaluation",
+  "cold_actor_timeout_report": "render-baseline-trace.json",
+  "warmup_seconds": 102.843,
+  "bounded_observation_seconds": 90
+}

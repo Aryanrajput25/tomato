@@ -153,11 +153,42 @@ class Tracking {
 
 @Configuration
 class TrackingRedis {
+  @Bean(destroyMethod = "shutdown")
+  java.util.concurrent.ExecutorService trackingSubscriptionExecutor() {
+    return Executors.newSingleThreadExecutor(
+        task -> {
+          Thread thread = new Thread(task, "tracking-subscription");
+          thread.setDaemon(true);
+          return thread;
+        });
+  }
+
+  @Bean
+  org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor trackingExecutor() {
+    var executor = new org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor();
+    executor.setCorePoolSize(2);
+    executor.setMaxPoolSize(2);
+    executor.setQueueCapacity(1000);
+    executor.setThreadNamePrefix("tracking-");
+    // Backpressure instead of unbounded thread creation or dropping an event.
+    executor.setRejectedExecutionHandler(new ThreadPoolExecutor.CallerRunsPolicy());
+    executor.setWaitForTasksToCompleteOnShutdown(true);
+    executor.setAwaitTerminationSeconds(5);
+    return executor;
+  }
+
   @Bean
   RedisMessageListenerContainer trackingContainer(
-      org.springframework.data.redis.connection.RedisConnectionFactory factory, Tracking tracking) {
+      org.springframework.data.redis.connection.RedisConnectionFactory factory,
+      Tracking tracking,
+      @org.springframework.beans.factory.annotation.Qualifier("trackingExecutor")
+          java.util.concurrent.Executor executor,
+      @org.springframework.beans.factory.annotation.Qualifier("trackingSubscriptionExecutor")
+          java.util.concurrent.Executor subscriptionExecutor) {
     var c = new RedisMessageListenerContainer();
     c.setConnectionFactory(factory);
+    c.setTaskExecutor(executor);
+    c.setSubscriptionExecutor(subscriptionExecutor);
     c.addMessageListener(
         (message, pattern) -> tracking.orderEvent(Redis.text(message.getBody())),
         new ChannelTopic("tomato:tracking"));

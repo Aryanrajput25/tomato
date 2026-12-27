@@ -24,14 +24,14 @@ class Security {
   }
 
   @Bean
-  JwtDecoder decoder(SecretKeySpec key) {
+  JwtDecoder decoder(SecretKeySpec key, Performance performance) {
     var d = NimbusJwtDecoder.withSecretKey(key).macAlgorithm(MacAlgorithm.HS256).build();
     d.setJwtValidator(
         new org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator<>(
             new JwtTimestampValidator(java.time.Duration.ZERO),
             new JwtIssuerValidator("tomato"),
             new JwtClaimValidator<java.time.Instant>("exp", java.util.Objects::nonNull)));
-    return d;
+    return token -> performance.measure("jwt.verify", () -> d.decode(token));
   }
 
   @Bean
@@ -46,6 +46,7 @@ class Security {
         .authorizeHttpRequests(
             a ->
                 a.requestMatchers(
+                        "/",
                         "/docs",
                         "/swagger-ui/**",
                         "/v3/api-docs/**",
@@ -83,12 +84,18 @@ class Security {
 @Component
 class Tokens {
   private final JwtEncoder encoder;
+  private final Performance performance;
 
-  Tokens(JwtEncoder encoder) {
+  Tokens(JwtEncoder encoder, Performance performance) {
     this.encoder = encoder;
+    this.performance = performance;
   }
 
   String issue(String id, String role) {
+    return performance.measure("jwt.issue", () -> encode(id, role));
+  }
+
+  private String encode(String id, String role) {
     var now = Instant.now();
     return encoder
         .encode(

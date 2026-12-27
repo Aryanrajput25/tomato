@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-12-27T03:39:35.807Z",
+  "elapsed_seconds": 20.069,
+  "groups": {
+    "POST /api/eval/actors": {
+      "started": 10,
+      "completed": 1,
+      "failures": 1,
+      "statuses": {},
+      "p50_ms": 20047,
+      "p95_ms": 20047,
+      "max_ms": 20047
+    }
+  },
+  "pending": [
+    {
+      "route": "POST /api/eval/actors",
+      "age_ms": 20027
+    },
+    {
+      "route": "POST /api/eval/actors",
+      "age_ms": 20026
+    },
+    {
+      "route": "POST /api/eval/actors",
+      "age_ms": 20026
+    },
+    {
+      "route": "POST /api/eval/actors",
+      "age_ms": 20026
+    },
+    {
+      "route": "POST /api/eval/actors",
+      "age_ms": 20026
+    },
+    {
+      "route": "POST /api/eval/actors",
+      "age_ms": 20026
+    },
+    {
+      "route": "POST /api/eval/actors",
+      "age_ms": 20025
+    },
+    {
+      "route": "POST /api/eval/actors",
+      "age_ms": 20025
+    },
+    {
+      "route": "POST /api/eval/actors",
+      "age_ms": 20025
+    }
+  ]
+}

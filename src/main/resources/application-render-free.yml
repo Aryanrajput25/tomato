@@ -21,6 +21,8 @@ spring:
 STREAM_IDLE_POLL_MS: 30000
 DISPATCH_RECOVERY_INTERVAL_MS: 30000
 LOCATION_CLEANUP_INTERVAL_MS: 30000
+PERFORMANCE_LOG_ENABLED: true
+OUTBOX_IDLE_POLL_MS: 1000
 # Frequent platform probes must not spend one remote Redis command per probe.
 management:
   endpoint:

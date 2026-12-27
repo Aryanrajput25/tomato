@@ -45,7 +45,34 @@ class Locations {
         "online", true, "lat", point.lat(), "lng", point.lng(), "received_at", Instant.now());
   }
 
+  void pingBatch(List<String> ids, Contracts.Point point) {
+    if (ids.isEmpty()) return;
+    List<String> args =
+        new ArrayList<>(
+            List.of(
+                Double.toString(Math.max(-85.05112878, Math.min(85.05112878, point.lat()))),
+                point.lng().toString(),
+                point.lat().toString(),
+                Long.toString(Instant.now().toEpochMilli()),
+                Integer.toString(settings.number("RIDER_OFFLINE_SECONDS", 60))));
+    args.addAll(ids);
+    List<String> keys = new ArrayList<>(List.of("tomato:geo", "tomato:last_seen"));
+    ids.forEach(id -> keys.add("tomato:location:" + id));
+    redis.lua(
+        "for i=6,#ARGV do local id=ARGV[i]; "
+            + "redis.call('GEOADD',KEYS[1],ARGV[2],ARGV[1],id); "
+            + "redis.call('SET',KEYS[i-3],ARGV[3]..','..ARGV[2]..','..ARGV[4],'EX',ARGV[5]); "
+            + "redis.call('ZADD',KEYS[2],ARGV[4],id); "
+            + "redis.call('PUBLISH','tomato:movement',id); end; return #ARGV-5",
+        keys,
+        args.toArray(String[]::new));
+  }
+
   Map<String, Object> get(String id) {
+    return redis.performance.measure("location.get", () -> read(id));
+  }
+
+  private Map<String, Object> read(String id) {
     if (id == null) return null;
     String value = redis.template.opsForValue().get("tomato:location:" + id);
     if (value == null) return null;
@@ -67,6 +94,10 @@ class Locations {
   }
 
   List<String> nearest(double lat, double lng, double radius) {
+    return redis.performance.measure("location.nearest", () -> search(lat, lng, radius));
+  }
+
+  private List<String> search(double lat, double lng, double radius) {
     var ids =
         Redis.array(
                 redis.command(

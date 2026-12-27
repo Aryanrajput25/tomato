@@ -35,7 +35,9 @@ class Accounts implements ApplicationRunner {
     this.tokens = tokens;
     this.settings = settings;
     this.passwords = passwords;
-    dummy = passwords.encode(UUID.randomUUID().toString());
+    dummy =
+        db.performance.measure(
+            "bcrypt.dummy", () -> passwords.encode(UUID.randomUUID().toString()));
   }
 
   Session register(Register input) {
@@ -45,7 +47,8 @@ class Accounts implements ApplicationRunner {
         "FORBIDDEN",
         "Public registration creates CUSTOMER accounts only");
     validPassword(input.password());
-    String hash = passwords.encode(input.password());
+    String hash =
+        db.performance.measure("bcrypt.register", () -> passwords.encode(input.password()));
     String id = Db.id();
     try {
       db.transaction(
@@ -74,7 +77,9 @@ class Accounts implements ApplicationRunner {
             "SELECT id,role,password_hash FROM users WHERE lower(email)=?",
             normalize(input.email()));
     String hash = rows.isEmpty() ? dummy : Db.str(rows.get(0), "password_hash");
-    boolean matches = passwords.matches(input.password(), hash == null ? dummy : hash);
+    boolean matches =
+        db.performance.measure(
+            "bcrypt.login", () -> passwords.matches(input.password(), hash == null ? dummy : hash));
     ApiException.check(
         matches && !rows.isEmpty() && hash != null,
         401,
@@ -108,7 +113,7 @@ class Accounts implements ApplicationRunner {
     if (!email.matches("[^\\s@]+@[^\\s@]+\\.[^\\s@]+") || email.length() > 254)
       throw new IllegalStateException("A valid ADMIN_EMAIL is required for admin bootstrap");
     validPassword(password);
-    String hash = passwords.encode(password);
+    String hash = db.performance.measure("bcrypt.bootstrap", () -> passwords.encode(password));
     db.transaction(
         () -> {
           db.update(

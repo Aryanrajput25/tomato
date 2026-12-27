@@ -1372,4 +1372,67 @@ class BackendTest {
                 "INSERT INTO users(id,role,email) VALUES(?,'CUSTOMER','case@example.test')",
                 Db.id()));
   }
+
+  @Test
+  void publicLandingExposesOnlyDocumentationAndHealth() throws Exception {
+    var response = request("GET", "/", null, null, Map.of());
+    assertEquals(200, response.statusCode());
+    assertTrue(response.body().contains("href=\"/docs\""));
+    assertTrue(response.body().contains("href=\"/actuator/health\""));
+    assertEquals(401, request("GET", "/api/orders/" + Db.id(), null, null, Map.of()).statusCode());
+  }
+
+  @Test
+  void batchedEvaluationPreservesCoordinatesHeartbeatTtlAndPasswordIsolation() {
+    var f = fixture(10, 2);
+    for (var rider : f.riders) {
+      var position = locations.get(rider.id());
+      assertEquals(12.9716, position.get("lat"));
+      assertEquals(77.5946, position.get("lng"));
+      long ttl = redis.template.getExpire("tomato:location:" + rider.id());
+      assertTrue(ttl > 50 && ttl <= 60);
+      assertNull(
+          db.one("SELECT password_hash FROM users WHERE id=?", rider.id()).get("password_hash"));
+    }
+    assertEquals(10, locations.nearest(12.9716, 77.5946, 5).size());
+    locations.pingBatch(List.of(f.riders.get(0).id()), new Contracts.Point(89.0, 1.0));
+    assertEquals(89.0, locations.get(f.riders.get(0).id()).get("lat"));
+    assertTrue(accounts.passwords.encode("UnchangedStrength123!").startsWith("$2a$12$"));
+  }
+
+  @Test
+  void outboxBatchIsDurableAndOnlyCommittedEventsWakeIdlePublisher() {
+    var f = fixture(1, 1);
+    String id = create(f);
+    dispatch.publish();
+    long sleeping = System.nanoTime() + TimeUnit.SECONDS.toNanos(1);
+    dispatch.nextOutboxPollNanos = sleeping;
+    assertThrows(
+        IllegalStateException.class,
+        () ->
+            db.transaction(
+                () -> {
+                  db.event(id, "TRACK");
+                  throw new IllegalStateException("rollback");
+                }));
+    assertEquals(sleeping, dispatch.nextOutboxPollNanos);
+    db.transaction(
+        () -> {
+          for (int n = 0; n < 75; n++) db.event(id, "TRACK");
+          return null;
+        });
+    assertEquals(0, dispatch.nextOutboxPollNanos);
+    dispatch.publish();
+    assertEquals(0, db.count("SELECT COUNT(*) FROM outbox_events WHERE published=FALSE"));
+    dispatch.nextOutboxPollNanos = 0;
+    overrides.put("OUTBOX_IDLE_POLL_MS", "1000");
+    overrides.put("WORKERS_ENABLED", "true");
+    org.mockito.Mockito.clearInvocations(querySpy);
+    for (int n = 0; n < 10; n++) dispatch.scheduledPublish();
+    long queries =
+        org.mockito.Mockito.mockingDetails(querySpy).getInvocations().stream()
+            .filter(call -> call.getMethod().getName().equals("queryForList"))
+            .count();
+    assertEquals(1, queries);
+  }
 }
