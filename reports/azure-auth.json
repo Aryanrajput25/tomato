@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-12-27T07:18:10.227Z",
+  "passed": true,
+  "observations": [
+    {
+      "name": "public_landing",
+      "status": 200,
+      "elapsed_ms": 135
+    },
+    {
+      "name": "registration",
+      "status": 201,
+      "elapsed_ms": 361
+    },
+    {
+      "name": "login",
+      "status": 200,
+      "elapsed_ms": 327
+    },
+    {
+      "name": "wrong_password",
+      "status": 401,
+      "elapsed_ms": 318
+    },
+    {
+      "name": "protected_anonymous",
+      "status": 401,
+      "elapsed_ms": 27
+    },
+    {
+      "name": "customer_role_denied",
+      "status": 403,
+      "elapsed_ms": 34
+    },
+    {
+      "name": "forged_jwt_denied",
+      "status": 401,
+      "elapsed_ms": 35
+    }
+  ]
+}

@@ -1,3 +1,48 @@
+# Azure final verification — 27 December 2026
+
+[API](https://tomato-aryan.indiasouthcentral.cloudapp.azure.com) · [Swagger](https://tomato-aryan.indiasouthcentral.cloudapp.azure.com/docs) · [OpenAPI](https://tomato-aryan.indiasouthcentral.cloudapp.azure.com/v3/api-docs) · [Health](https://tomato-aryan.indiasouthcentral.cloudapp.azure.com/actuator/health) · [GitHub](https://github.com/Aryanrajput25/tomato)
+
+The unchanged public 300-order/100-rider evaluation delivered **300/300**, created orders in **117.394 seconds** (120-second limit), and measured **566 / 1117 / 2170 ms** dispatch p50/p95/p99. There were **0 failed requests, 0 double assignments, 0 capacity violations and 0 counter mismatches**. It received **153 SSE events**, rejected the deliberately late acceptance with 409, and reassigned the expired offer. Direct SQL confirms all 300 payments, assignments and complete state histories.
+
+| Requirement | Result | Executed evidence |
+|---|---|---|
+| M1 authentication, roles, validation and errors | PASS | Public register/login, wrong password, forged/old JWT rejection, ownership/admin denials; full integration suite |
+| M2 order state, money and idempotency | PASS | 20 concurrent identical creates produce one order; conflicting request 409; SQL histories for 300 complete lifecycles |
+| M3 GEO, online status and location ingestion | PASS | 100 riders moving every five seconds; real Redis GEO/TTL; SQL-path and stale-location regressions |
+| M4 asynchronous dispatch and concurrency | PASS | Original load, direct SQL invariant audit, capacity constraints, unique assignments, transactional outbox, expiry/reassignment and late 409 |
+| M5 SSE tracking and ETA | PASS | Public Caddy-proxied authenticated SSE, live rider location/ETA and delivered event; original load SSE events |
+| M6 signed payments and replay protection | PASS | 300 real signed payments; unsigned/forged/stale/tampered signatures rejected; ten concurrent webhook replays have one effect |
+| M7 grounded tool-calling AI | PASS | Six genuine Groq responses; actual order/status/location/ETA and PAYMENT_PENDING tools; cross-customer 403 |
+| Route-aware batching bonus | PASS | Two compatible capacity-two orders assigned to the same rider and delivered; positive ETA; incompatible-route integration tests |
+| Surge bonus | PASS | Rider 6.116 km away gets two offers beyond the base 5 km radius; bounded radius regressions |
+| Redis rate-limit bonus | PASS | Actual configured 120/min location bucket: 120 successes, five HTTP 429 responses with Retry-After |
+| Engineering and deployment | PASS | Java 17, PostgreSQL 17/Redis 7.4, Flyway, Docker health, 35 tests per profile, green source CI, HTTPS Swagger Try it out |
+
+
+All 34 existing tests (including the original 31) are preserved; one HTTPS forwarding regression brings the total to **35 passing tests in each of the default and render-free profiles**, with zero failures/errors/skips. [Source CI](https://github.com/Aryanrajput25/tomato/actions/runs/52073423065) passed both profiles.
+
+## Security and operations
+
+JWT and PostgreSQL credentials were rotated without data loss; old JWT/password rejection and new-password acceptance were checked. The evaluator webhook secret was preserved. `.env` is mode 600, ignored and untracked. No secret values are included in evidence. PostgreSQL/Redis have no host bindings and app 8080 binds only to loopback. Caddy replaces untrusted forwarding headers; both spoof tests and browser HTTPS Try it out returned the canonical HTTPS server. Public sensitive-file/metrics requests are denied.
+
+All containers use `unless-stopped`; a real app process crash restarted automatically and recovered healthy. Both named volumes survived container recreation with nonempty SQL data and a Redis AOF sentinel. Docker and Caddy are enabled at boot. Caddy certificate storage persists on the VM and automatic HTTPS is active; the current certificate expires 27 March 2027. Future renewal is configured, not claimed as a time-tested future event. The service needs neither an SSH tunnel nor the MacBook; shutdown of the MacBook and VM reboot were not physically performed. This is one VM without cross-host failover or off-VM backup; a private pre-rotation dump exists on the VM. No additional cloud resources or paid upgrades were created.
+
+## Evidence and measurement limits
+
+- [Original unchanged load](reports/azure-public-300.json), [direct Azure SQL audit](reports/azure-database-audit.json), [resource samples](reports/azure-load-resources.json).
+- [Contracts](reports/azure-contracts.json), [auth](reports/azure-auth.json), [public SSE smoke](reports/azure-smoke.json), [genuine AI](reports/azure-live-ai.json), [bonuses](reports/azure-bonus.json).
+- [Rotation](reports/azure-security-rotation.json), [TLS/port isolation](reports/azure-https-security.json), [restart/persistence](reports/azure-reliability.json), [integration tests](reports/azure-integration.json).
+
+The original simulator file is unchanged. Its `database_audit` is null because it ran locally against HTTPS, not against a local Compose database. The separate SQL report audits the actual Azure database using the exact new order-ID set before/after the run, with no concurrent order writers. Sampled invariants supplement physical CHECK/unique constraints; sampling alone is not proof of every instant. Dispatch measurements include client polling and network delay, rather than isolated worker execution. Intentional security-test 401/403/409/422/429 responses are separate from the load's zero failed requests. The deliberate pre-load crash accounts for the application's restart count of one; no load restart/OOM occurred.
+
+ETA is geometric rather than a road-routing guarantee; SSE reconnect starts from a fresh snapshot. Refunds, trusted rider/restaurant enrollment and published-event retention remain production extensions. This run verifies the specified workload, not 50,000 orders/day or high availability. PostgreSQL is the user-approved replacement for the original MySQL requirement. Original reference/AI assistance provenance is retained. Historical Render failure results remain unchanged in their reports and are not current Azure failures.
+
+![Browser HTTPS Try it out proof](reports/azure-swagger-https.png)
+
+---
+
+## Historical MySQL audit (superseded deployment)
+
 > Historical MySQL audit, before the PostgreSQL migration. Current findings and limitations: [PostgreSQL migration](deployment/POSTGRESQL_MIGRATION.md).
 
 # Final correction audit

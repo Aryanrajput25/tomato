@@ -1,0 +1,27 @@
+{
+  "creation_window_seconds_observed": 117.394,
+  "scenario": {
+    "geography": "10 sites across approximately 5 km, scattered customer destinations",
+    "concurrent_creations": 5,
+    "orders": 300,
+    "riders": 100,
+    "creation_window_seconds": 120
+  },
+  "elapsed_seconds": 123.475,
+  "created": 300,
+  "assigned": 300,
+  "delivered": 300,
+  "failed_requests": 0,
+  "critical_invariant_violations": 0,
+  "dispatch_latency_ms": {
+    "p50": 566,
+    "p95": 1117,
+    "p99": 2170
+  },
+  "tracking_events": 153,
+  "successful_late_acceptances": 0,
+  "late_acceptance_rejections": 1,
+  "held_offer_reassigned": true,
+  "database_audit": null,
+  "failures": []
+}

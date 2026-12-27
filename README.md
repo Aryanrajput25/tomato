@@ -2,6 +2,14 @@
 
 Java 17 / Spring Boot 3 modular food-delivery backend. PostgreSQL 17 is authoritative; Redis provides GEO search, expiring heartbeats, Streams, Pub/Sub and atomic rate limits. No frontend.
 
+## Public deployment
+
+[API](https://tomato-aryan.indiasouthcentral.cloudapp.azure.com) · [Swagger](https://tomato-aryan.indiasouthcentral.cloudapp.azure.com/docs) · [OpenAPI](https://tomato-aryan.indiasouthcentral.cloudapp.azure.com/v3/api-docs) · [Health](https://tomato-aryan.indiasouthcentral.cloudapp.azure.com/actuator/health) · [GitHub](https://github.com/Aryanrajput25/tomato)
+
+The unchanged public 300-order/100-rider evaluation delivered **300/300**, created orders in **117.394 seconds** (120-second limit), and measured **566 / 1117 / 2170 ms** dispatch p50/p95/p99. There were **0 failed requests, 0 double assignments, 0 capacity violations and 0 counter mismatches**. It received **153 SSE events**, rejected the deliberately late acceptance with 409, and reassigned the expired offer. Direct SQL confirms all 300 payments, assignments and complete state histories.
+
+[Verified requirement checklist](EVALUATION_CHECKLIST.md) · [Azure deployment and operations](deployment/AZURE.md) · [Final audit](AUDIT_REPORT.md)
+
 ## Run locally
 
 Requires Docker Compose, or Java 17 + Maven and reachable PostgreSQL/Redis. The Maven Wrapper downloads Maven 3.9.9. Node 20+ runs the dependency-free simulator.
@@ -192,13 +200,13 @@ Historical MySQL audit results are retained in `reports/` and on `codex/backup-m
 
 ## Deployment and operation
 
-`Dockerfile` builds with Java 17 and runs a non-root JRE image. Compose supplies separate PostgreSQL and Redis AOF volumes and health dependencies. The current reviewed target is Render Free web + native Free PostgreSQL, existing Upstash TomatoEval and the existing Groq configuration. No new Redis database is needed. [Render setup](deployment/RENDER_FREE_SETUP.md) documents the explicit approval gates and Free database expiration. Legacy Railway/OCI/Filess plans are retired.
+`Dockerfile` builds with Java 17 and runs a non-root JRE image. The existing Azure VM (2 vCPUs, 8 GB RAM) runs host Caddy plus Spring Boot, PostgreSQL 17 and Redis 7.4 under Docker Compose. Caddy terminates HTTPS; only loopback 8080 reaches the app and SQL/Redis have no host ports. Named PostgreSQL and Redis AOF volumes persist data; all containers restart unless explicitly stopped. See [Azure setup](deployment/AZURE.md). No new paid resources were created. Prior Render/Railway/Filess plans and measurements are historical; those resources were not modified.
 
 `/actuator/health` is public for probes; `/actuator/metrics` requires authentication. Metrics include dispatch offer/expiry counts, no-capacity retries, worker failures, chosen search radius and dispatch latency. Logs use structured key/value fields and never intentionally include credentials. Monitor READY age, outbox backlog and Redis stream pending entries. Database retries are bounded; the queue and reconciliation provide subsequent retries. CI runs the container-backed tests with Java 17.
 
 For administrator provisioning, set ADMIN_BOOTSTRAP_ENABLED=true with ADMIN_EMAIL and a strong ADMIN_PASSWORD supplied as secrets. Startup creates the first ADMIN account transactionally; it is idempotent and fails if the chosen email belongs to an ordinary account. Existing passwords are never reset automatically. Disable the bootstrap flag after provisioning. Login normally to obtain the ADMIN JWT. `GET /api/ops/delays?limit=50&cursor=...` scans at most 100 active orders plus a lookahead row and returns grounded delayed orders; follow next_cursor while has_more, including empty pages. It shares the support classifier. No password hashes are exposed by APIs. Local `scripts/token.mjs` remains a trusted administration utility for pre-existing actors.
 
-Deployment: [API](https://tomato-backend-0fg9.onrender.com), [Swagger](https://tomato-backend-0fg9.onrender.com/docs). Migration and MySQL backup branches are pushed; PostgreSQL CI passed both profiles. Public smoke tests passed, including signed payments, SSE and genuine Groq tool calling. The initial unchanged 300-order experiment did not finish within its observation deadline. A single targeted optimization bounded Redis listener threads and batched outbox/actor writes; all 31 tests plus 3 regressions pass in both profiles. The final image passed 300/300 locally at one CPU/512 MiB in a 116.519-second creation window, The unchanged Render evaluation also delivered 300/300 with zero failed requests, but its 543.509-second creation window exceeded the required 120 seconds. Render Free remains **not evaluation-ready** under its 0.15-core limit and SQL-pool queueing. See [the one-cycle audit](deployment/OPTIMIZATION_CYCLE.md) and [initial deployment evidence](deployment/RENDER_EXPERIMENT.md). Native Free PostgreSQL expires 25 January 2027. ETA is geometric, SSE reconnects from a fresh snapshot, refunds/trusted rider enrollment are external integrations, and published events need retention. Local results do not establish50,000-orders/day capacity.
+Current verified deployment is Azure, as linked above. All 34 existing tests plus the HTTPS regression pass (35 per profile); [source CI is green](https://github.com/Aryanrajput25/tomato/actions/runs/52073423065). Genuine Groq tool calls, signed payments, public SSE, bonus features and the unchanged full public evaluation passed. See [the audit](AUDIT_REPORT.md) for exact evidence and limits. ETA is geometric, SSE reconnects from a fresh snapshot, refunds/trusted enrollment are external integrations, and event retention needs an operational policy. This workload does not establish 50,000-orders/day capacity.
 
 Dependency baseline: [Spring Boot 3.5.9 release](https://spring.io/blog/2025/12/18/spring-boot-3-5-9-available-now/). Redis behavior follows [GEOSEARCH](https://redis.io/docs/latest/commands/geosearch/) and [XAUTOCLAIM](https://redis.io/docs/latest/commands/xautoclaim/).
 

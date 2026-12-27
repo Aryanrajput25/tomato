@@ -1,0 +1,10 @@
+{
+  "scripts/simulate.mjs": {
+    "sha256": "6ada72b33d027a9c8b59fc6bfb512cb0b1e972dc5be40404f77ae478a72a796e",
+    "unchanged_from_pre_azure_commit": "71b7f46"
+  },
+  "scripts/smoke.mjs": {
+    "sha256": "133938267642bda9b8d073e3c48b038508bae871794032224a67b99326551036",
+    "unchanged_from_pre_azure_commit": "71b7f46"
+  }
+}

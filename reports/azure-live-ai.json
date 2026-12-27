@@ -1,0 +1,82 @@
+{
+  "provider": "Groq",
+  "base_url": "https://api.groq.com/openai/v1",
+  "model": "openai/gpt-oss-120b",
+  "timestamp": "2026-12-27T07:18:07.601Z",
+  "actual_provider_responses": 6,
+  "unauthorized_status": 403,
+  "observations": [
+    {
+      "question": "Where is my order?",
+      "mode": "ai_tool_call",
+      "status": "READY",
+      "eta_seconds": 476,
+      "delay_reason": "ON_TIME",
+      "rider": {
+        "lat": 12.9031,
+        "lng": 77.5022,
+        "id": "17ae2141-0904-4e99-88db-7f09a5cc30b5",
+        "last_seen": "2026-12-27T07:18:04.807Z",
+        "online": true
+      },
+      "tool_calls": [
+        {
+          "arguments": {
+            "order_id": "5c45a7d6-4b7e-4bc1-b499-a2400e90b8e2"
+          },
+          "name": "get_order_context"
+        }
+      ],
+      "provider_request_ids": [
+        "chatcmpl-f4924cd4-b7df-4cf1-847a-dad56e96ed08",
+        "chatcmpl-04daba6d-6abc-4d0b-990e-100a5d3ee803"
+      ],
+      "answer": "Order is READY. No operational delay threshold is currently exceeded. Estimated travel ETA: 476 seconds. Latest rider location: latitude 12.9031, longitude 77.5022 (last seen 2026-12-27T07:18:04.807Z)."
+    },
+    {
+      "question": "Why is it late?",
+      "mode": "ai_tool_call",
+      "status": "READY",
+      "eta_seconds": 476,
+      "delay_reason": "ON_TIME",
+      "rider": {
+        "lat": 12.9031,
+        "lng": 77.5022,
+        "id": "17ae2141-0904-4e99-88db-7f09a5cc30b5",
+        "last_seen": "2026-12-27T07:18:04.807Z",
+        "online": true
+      },
+      "tool_calls": [
+        {
+          "arguments": {
+            "order_id": "5c45a7d6-4b7e-4bc1-b499-a2400e90b8e2"
+          },
+          "name": "get_order_context"
+        }
+      ],
+      "provider_request_ids": [
+        "chatcmpl-9ac7bd67-4655-4a8c-9948-479dd3c743e9",
+        "chatcmpl-c1895715-7873-4377-b025-5274bf7afdc7"
+      ],
+      "answer": "Order is READY. No operational delay threshold is currently exceeded. Estimated travel ETA: 476 seconds. Latest rider location: latitude 12.9031, longitude 77.5022 (last seen 2026-12-27T07:18:04.807Z)."
+    },
+    {
+      "question": "Why is the unpaid order late?",
+      "mode": "ai_tool_call",
+      "status": "PLACED",
+      "delay_reason": "PAYMENT_PENDING",
+      "tool_calls": [
+        {
+          "arguments": {
+            "order_id": "fd488f28-b87e-455c-9415-80942a1fb07e"
+          },
+          "name": "get_order_context"
+        }
+      ],
+      "provider_request_ids": [
+        "chatcmpl-224d7958-7705-4175-8f40-c5d7717d68c5",
+        "chatcmpl-8a294fee-d6d5-4322-ad44-c2297d4476d2"
+      ]
+    }
+  ]
+}

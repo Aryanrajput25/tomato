@@ -1,0 +1,87 @@
+{
+  "dns": "172.128.40.88",
+  "normal_openapi_servers": [
+    {
+      "url": "https://tomato-aryan.indiasouthcentral.cloudapp.azure.com",
+      "description": "Generated server url"
+    }
+  ],
+  "spoofed_openapi_servers": [
+    {
+      "url": "https://tomato-aryan.indiasouthcentral.cloudapp.azure.com",
+      "description": "Generated server url"
+    }
+  ],
+  "tls": {
+    "version": "TLSv1.2",
+    "certificate": {
+      "subject": [
+        [
+          [
+            "commonName",
+            "tomato-aryan.indiasouthcentral.cloudapp.azure.com"
+          ]
+        ]
+      ],
+      "issuer": [
+        [
+          [
+            "countryName",
+            "US"
+          ]
+        ],
+        [
+          [
+            "organizationName",
+            "Let's Encrypt"
+          ]
+        ],
+        [
+          [
+            "commonName",
+            "YE2"
+          ]
+        ]
+      ],
+      "version": 3,
+      "serialNumber": "069A6A97C159158D2A0817C58C5B4151DD3F",
+      "notBefore": "Dec 27 05:56:50 2026 GMT",
+      "notAfter": "Mar 27 05:56:49 2027 GMT",
+      "subjectAltName": [
+        [
+          "DNS",
+          "tomato-aryan.indiasouthcentral.cloudapp.azure.com"
+        ]
+      ],
+      "caIssuers": [
+        "http://ye2.i.lencr.org/"
+      ],
+      "crlDistributionPoints": [
+        "http://ye2.c.lencr.org/64.crl"
+      ]
+    }
+  },
+  "public_ports_reachable": {
+    "22": true,
+    "80": true,
+    "443": true,
+    "8080": false,
+    "5432": false,
+    "5433": false,
+    "6379": false,
+    "6380": false,
+    "2019": false
+  },
+  "http_redirect_status": 308,
+  "http_redirect_final_url": "https://tomato-aryan.indiasouthcentral.cloudapp.azure.com/",
+  "protected_paths": {
+    "/.env": 401,
+    "/.git/config": 401,
+    "/actuator/metrics": 401
+  },
+  "swagger_browser_try_it_out": {
+    "request_url": "https://tomato-aryan.indiasouthcentral.cloudapp.azure.com/",
+    "status": 200,
+    "screenshot": "azure-swagger-https.png"
+  }
+}
