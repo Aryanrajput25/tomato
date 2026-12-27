@@ -1,5 +1,7 @@
 # Render Free deployment experiment — 26 December 2026
 
+Historical first experiment. The subsequent single optimization cycle deployed source `d83c050`; see [current measurements](OPTIMIZATION_CYCLE.md).
+
 **Deployed, but not evaluation-ready.** Both smoke suites passed; the unchanged full workload did not finish within the bounded observation period. The application source is commit `a6225f0e1781de9275872a33b6395a8e1c440d48` on `codex/postgresql-migration`. The MySQL backup branch remains preserved on GitHub. GitHub Actions passed both default and Render-free PostgreSQL test profiles.
 
 - API: https://tomato-backend-0fg9.onrender.com

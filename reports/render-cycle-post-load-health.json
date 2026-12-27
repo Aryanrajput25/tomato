@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-27T04:14:50.372414+00:00",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "elapsed_ms": 312
+    },
+    {
+      "path": "/docs",
+      "status": 200,
+      "elapsed_ms": 874
+    },
+    {
+      "path": "/actuator/health",
+      "status": 200,
+      "elapsed_ms": 385,
+      "body": {
+        "status": "UP",
+        "groups": [
+          "liveness",
+          "readiness"
+        ]
+      }
+    },
+    {
+      "path": "/actuator/health/readiness",
+      "status": 200,
+      "elapsed_ms": 690,
+      "body": {
+        "status": "UP"
+      }
+    }
+  ],
+  "unchanged_original_smoke_exit_code": 0
+}

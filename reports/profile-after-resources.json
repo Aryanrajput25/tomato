@@ -1,0 +1,371 @@
+{
+  "cpu_limit": 0.5,
+  "memory_limit_bytes": 536870912,
+  "startup_cpu_boost": false,
+  "samples": [
+    {
+      "elapsed_seconds": 3.93,
+      "memory_bytes": 71032832,
+      "cpu_usage_usec": 1745168,
+      "threads": 13
+    },
+    {
+      "elapsed_seconds": 7.23,
+      "memory_bytes": 94941184,
+      "cpu_usage_usec": 3402741,
+      "threads": 19
+    },
+    {
+      "elapsed_seconds": 10.95,
+      "memory_bytes": 118677504,
+      "cpu_usage_usec": 5256814,
+      "threads": 19
+    },
+    {
+      "elapsed_seconds": 14.27,
+      "memory_bytes": 138944512,
+      "cpu_usage_usec": 6936838,
+      "threads": 18
+    },
+    {
+      "elapsed_seconds": 17.53,
+      "memory_bytes": 156639232,
+      "cpu_usage_usec": 8545024,
+      "threads": 18
+    },
+    {
+      "elapsed_seconds": 20.73,
+      "memory_bytes": 177926144,
+      "cpu_usage_usec": 10154152,
+      "threads": 24
+    },
+    {
+      "elapsed_seconds": 23.93,
+      "memory_bytes": 215912448,
+      "cpu_usage_usec": 11743413,
+      "threads": 24
+    },
+    {
+      "elapsed_seconds": 27.23,
+      "memory_bytes": 219316224,
+      "cpu_usage_usec": 13400900,
+      "threads": 23
+    },
+    {
+      "elapsed_seconds": 30.63,
+      "memory_bytes": 245813248,
+      "cpu_usage_usec": 15093562,
+      "threads": 25
+    },
+    {
+      "elapsed_seconds": 34.14,
+      "memory_bytes": 258691072,
+      "cpu_usage_usec": 16857237,
+      "threads": 25
+    },
+    {
+      "elapsed_seconds": 37.83,
+      "memory_bytes": 284733440,
+      "cpu_usage_usec": 18696368,
+      "threads": 35
+    },
+    {
+      "elapsed_seconds": 41.03,
+      "memory_bytes": 287137792,
+      "cpu_usage_usec": 19793418,
+      "threads": 35
+    },
+    {
+      "elapsed_seconds": 44.24,
+      "memory_bytes": 300892160,
+      "cpu_usage_usec": 21332361,
+      "threads": 44
+    },
+    {
+      "elapsed_seconds": 49.65,
+      "memory_bytes": 314286080,
+      "cpu_usage_usec": 24023965,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 53.34,
+      "memory_bytes": 324075520,
+      "cpu_usage_usec": 25853972,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 58.24,
+      "memory_bytes": 327270400,
+      "cpu_usage_usec": 28273634,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 62.97,
+      "memory_bytes": 333160448,
+      "cpu_usage_usec": 30580809,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 67.84,
+      "memory_bytes": 337674240,
+      "cpu_usage_usec": 33116147,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 73.33,
+      "memory_bytes": 345792512,
+      "cpu_usage_usec": 35830144,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 78.34,
+      "memory_bytes": 349577216,
+      "cpu_usage_usec": 38346396,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 82.84,
+      "memory_bytes": 352231424,
+      "cpu_usage_usec": 40587792,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 86.75,
+      "memory_bytes": 356212736,
+      "cpu_usage_usec": 42576843,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 90.44,
+      "memory_bytes": 361598976,
+      "cpu_usage_usec": 44374528,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 93.84,
+      "memory_bytes": 365916160,
+      "cpu_usage_usec": 46122082,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 98.04,
+      "memory_bytes": 369741824,
+      "cpu_usage_usec": 48200840,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 102.16,
+      "memory_bytes": 373272576,
+      "cpu_usage_usec": 50231489,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 106.45,
+      "memory_bytes": 380108800,
+      "cpu_usage_usec": 52340398,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 109.64,
+      "memory_bytes": 384217088,
+      "cpu_usage_usec": 53982689,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 113.37,
+      "memory_bytes": 386441216,
+      "cpu_usage_usec": 55805661,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 117.64,
+      "memory_bytes": 393220096,
+      "cpu_usage_usec": 57972152,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 121.25,
+      "memory_bytes": 396656640,
+      "cpu_usage_usec": 59749432,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 125.34,
+      "memory_bytes": 405606400,
+      "cpu_usage_usec": 61824556,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 129.15,
+      "memory_bytes": 410460160,
+      "cpu_usage_usec": 63707959,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 133.38,
+      "memory_bytes": 414785536,
+      "cpu_usage_usec": 65723163,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 137.15,
+      "memory_bytes": 418590720,
+      "cpu_usage_usec": 67714514,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 141.75,
+      "memory_bytes": 428314624,
+      "cpu_usage_usec": 70020633,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 145.54,
+      "memory_bytes": 431939584,
+      "cpu_usage_usec": 71930264,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 149.55,
+      "memory_bytes": 433221632,
+      "cpu_usage_usec": 73854918,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 153.75,
+      "memory_bytes": 434294784,
+      "cpu_usage_usec": 75985576,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 157.64,
+      "memory_bytes": 434814976,
+      "cpu_usage_usec": 77923528,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 161.54,
+      "memory_bytes": 435818496,
+      "cpu_usage_usec": 79853927,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 164.94,
+      "memory_bytes": 436064256,
+      "cpu_usage_usec": 81548653,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 168.95,
+      "memory_bytes": 436903936,
+      "cpu_usage_usec": 83555694,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 172.95,
+      "memory_bytes": 437821440,
+      "cpu_usage_usec": 85531382,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 176.95,
+      "memory_bytes": 437612544,
+      "cpu_usage_usec": 87551246,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 180.43,
+      "memory_bytes": 439435264,
+      "cpu_usage_usec": 89292984,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 183.84,
+      "memory_bytes": 440549376,
+      "cpu_usage_usec": 91006693,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 187.44,
+      "memory_bytes": 443752448,
+      "cpu_usage_usec": 92767896,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 190.84,
+      "memory_bytes": 444022784,
+      "cpu_usage_usec": 94489763,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 194.85,
+      "memory_bytes": 444510208,
+      "cpu_usage_usec": 96446317,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 198.14,
+      "memory_bytes": 444796928,
+      "cpu_usage_usec": 98101696,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 201.65,
+      "memory_bytes": 444854272,
+      "cpu_usage_usec": 99843707,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 205.05,
+      "memory_bytes": 445698048,
+      "cpu_usage_usec": 101596088,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 208.54,
+      "memory_bytes": 445956096,
+      "cpu_usage_usec": 103286253,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 212.45,
+      "memory_bytes": 446431232,
+      "cpu_usage_usec": 105279950,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 215.84,
+      "memory_bytes": 446910464,
+      "cpu_usage_usec": 106919156,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 219.54,
+      "memory_bytes": 447188992,
+      "cpu_usage_usec": 108795502,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 223.25,
+      "memory_bytes": 447963136,
+      "cpu_usage_usec": 110609668,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 226.64,
+      "memory_bytes": 448491520,
+      "cpu_usage_usec": 112334799,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 230.24,
+      "memory_bytes": 449011712,
+      "cpu_usage_usec": 114126821,
+      "threads": 68
+    }
+  ],
+  "readiness_seconds": 40.867,
+  "load_exit_code": -15,
+  "peak_sampled_memory_bytes": 449011712,
+  "peak_sampled_threads": 68
+}

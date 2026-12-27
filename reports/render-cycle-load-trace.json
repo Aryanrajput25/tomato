@@ -1,0 +1,129 @@
+{
+  "timestamp": "2026-12-27T04:12:24.258Z",
+  "elapsed_seconds": 575.798,
+  "groups": {
+    "POST /api/eval/actors": {
+      "started": 10,
+      "completed": 10,
+      "failures": 0,
+      "statuses": {
+        "201": 10
+      },
+      "p50_ms": 1637,
+      "p95_ms": 1832,
+      "max_ms": 1832
+    },
+    "POST /api/riders/:id/location": {
+      "started": 6700,
+      "completed": 6700,
+      "failures": 0,
+      "statuses": {
+        "200": 6700
+      },
+      "p50_ms": 2102,
+      "p95_ms": 5035,
+      "max_ms": 13181
+    },
+    "GET /api/riders/:id/offers": {
+      "started": 8000,
+      "completed": 8000,
+      "failures": 0,
+      "statuses": {
+        "200": 8000
+      },
+      "p50_ms": 1968,
+      "p95_ms": 4694,
+      "max_ms": 8579
+    },
+    "POST /api/orders": {
+      "started": 300,
+      "completed": 300,
+      "failures": 0,
+      "statuses": {
+        "201": 300
+      },
+      "p50_ms": 1896,
+      "p95_ms": 4595,
+      "max_ms": 7442
+    },
+    "POST /api/riders/:id/offers/:id/accept": {
+      "started": 307,
+      "completed": 307,
+      "failures": 0,
+      "statuses": {
+        "200": 306,
+        "409": 1
+      },
+      "p50_ms": 2389,
+      "p95_ms": 5622,
+      "max_ms": 8715
+    },
+    "POST /api/payments/webhook": {
+      "started": 300,
+      "completed": 300,
+      "failures": 0,
+      "statuses": {
+        "200": 300
+      },
+      "p50_ms": 1907,
+      "p95_ms": 4108,
+      "max_ms": 6309
+    },
+    "POST /api/orders/:id/status [ACCEPTED]": {
+      "started": 300,
+      "completed": 300,
+      "failures": 0,
+      "statuses": {
+        "200": 300
+      },
+      "p50_ms": 1096,
+      "p95_ms": 3696,
+      "max_ms": 8795
+    },
+    "POST /api/orders/:id/status [READY]": {
+      "started": 300,
+      "completed": 300,
+      "failures": 0,
+      "statuses": {
+        "200": 300
+      },
+      "p50_ms": 2280,
+      "p95_ms": 4493,
+      "max_ms": 6719
+    },
+    "GET /api/orders/:id/track": {
+      "started": 10,
+      "completed": 10,
+      "failures": 0,
+      "statuses": {
+        "200": 10
+      },
+      "p50_ms": 4097,
+      "p95_ms": 8798,
+      "max_ms": 8798
+    },
+    "POST /api/orders/:id/status [PICKED_UP]": {
+      "started": 306,
+      "completed": 306,
+      "failures": 0,
+      "statuses": {
+        "200": 306
+      },
+      "p50_ms": 2304,
+      "p95_ms": 5693,
+      "max_ms": 8502
+    },
+    "POST /api/orders/:id/status [DELIVERED]": {
+      "started": 306,
+      "completed": 306,
+      "failures": 0,
+      "statuses": {
+        "200": 306
+      },
+      "p50_ms": 2102,
+      "p95_ms": 5123,
+      "max_ms": 8309
+    }
+  },
+  "pending": []
+}

@@ -1,0 +1,265 @@
+{
+  "resourceId": "srv-dcnvmbkipgvc73drvt60",
+  "timeRange": {
+    "start": "2026-12-27T04:02:48Z",
+    "end": "2026-12-27T04:12:25Z"
+  },
+  "metrics": [
+    {
+      "type": "cpu_usage",
+      "data": [
+        {
+          "labels": [
+            {
+              "field": "instance",
+              "value": "srv-dcnvmbkipgvc73drvt60-sdm2x"
+            },
+            {
+              "field": "service",
+              "value": "srv-dcnvmbkipgvc73drvt60"
+            },
+            {
+              "field": "resource",
+              "value": "srv-dcnvmbkipgvc73drvt60"
+            }
+          ],
+          "unit": "cpu",
+          "values": [
+            {
+              "timestamp": "2026-12-27T04:02:48Z",
+              "value": 0.13178416
+            },
+            {
+              "timestamp": "2026-12-27T04:03:48Z",
+              "value": 0.06736761
+            },
+            {
+              "timestamp": "2026-12-27T04:04:48Z",
+              "value": 0.110936515
+            },
+            {
+              "timestamp": "2026-12-27T04:05:48Z",
+              "value": 0.15
+            },
+            {
+              "timestamp": "2026-12-27T04:06:48Z",
+              "value": 0.14254102
+            },
+            {
+              "timestamp": "2026-12-27T04:07:48Z",
+              "value": 0.13603571
+            },
+            {
+              "timestamp": "2026-12-27T04:08:48Z",
+              "value": 0.14319265
+            },
+            {
+              "timestamp": "2026-12-27T04:09:48Z",
+              "value": 0.15
+            },
+            {
+              "timestamp": "2026-12-27T04:10:48Z",
+              "value": 0.14329256
+            },
+            {
+              "timestamp": "2026-12-27T04:11:48Z",
+              "value": 0.13259831
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cpu_limit",
+      "data": [
+        {
+          "labels": [
+            {
+              "field": "service",
+              "value": "srv-dcnvmbkipgvc73drvt60"
+            },
+            {
+              "field": "resource",
+              "value": "srv-dcnvmbkipgvc73drvt60"
+            },
+            {
+              "field": "instance",
+              "value": "srv-dcnvmbkipgvc73drvt60-sdm2x"
+            }
+          ],
+          "unit": "cpu",
+          "values": [
+            {
+              "timestamp": "2026-12-27T04:02:48Z",
+              "value": 0.15
+            },
+            {
+              "timestamp": "2026-12-27T04:03:48Z",
+              "value": 0.15
+            },
+            {
+              "timestamp": "2026-12-27T04:04:48Z",
+              "value": 0.15
+            },
+            {
+              "timestamp": "2026-12-27T04:05:48Z",
+              "value": 0.15
+            },
+            {
+              "timestamp": "2026-12-27T04:06:48Z",
+              "value": 0.15
+            },
+            {
+              "timestamp": "2026-12-27T04:07:48Z",
+              "value": 0.15
+            },
+            {
+              "timestamp": "2026-12-27T04:08:48Z",
+              "value": 0.15
+            },
+            {
+              "timestamp": "2026-12-27T04:09:48Z",
+              "value": 0.15
+            },
+            {
+              "timestamp": "2026-12-27T04:10:48Z",
+              "value": 0.15
+            },
+            {
+              "timestamp": "2026-12-27T04:11:48Z",
+              "value": 0.15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "memory_usage",
+      "data": [
+        {
+          "labels": [
+            {
+              "field": "instance",
+              "value": "srv-dcnvmbkipgvc73drvt60-sdm2x"
+            },
+            {
+              "field": "service",
+              "value": "srv-dcnvmbkipgvc73drvt60"
+            },
+            {
+              "field": "resource",
+              "value": "srv-dcnvmbkipgvc73drvt60"
+            }
+          ],
+          "unit": "bytes",
+          "values": [
+            {
+              "timestamp": "2026-12-27T04:02:48Z",
+              "value": 336314370
+            },
+            {
+              "timestamp": "2026-12-27T04:03:48Z",
+              "value": 358162430
+            },
+            {
+              "timestamp": "2026-12-27T04:04:48Z",
+              "value": 365707260
+            },
+            {
+              "timestamp": "2026-12-27T04:05:48Z",
+              "value": 380391420
+            },
+            {
+              "timestamp": "2026-12-27T04:06:48Z",
+              "value": 386801660
+            },
+            {
+              "timestamp": "2026-12-27T04:07:48Z",
+              "value": 384016400
+            },
+            {
+              "timestamp": "2026-12-27T04:08:48Z",
+              "value": 390225920
+            },
+            {
+              "timestamp": "2026-12-27T04:09:48Z",
+              "value": 399298560
+            },
+            {
+              "timestamp": "2026-12-27T04:10:48Z",
+              "value": 395902980
+            },
+            {
+              "timestamp": "2026-12-27T04:11:48Z",
+              "value": 393932800
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "memory_limit",
+      "data": [
+        {
+          "labels": [
+            {
+              "field": "instance",
+              "value": "srv-dcnvmbkipgvc73drvt60-sdm2x"
+            },
+            {
+              "field": "service",
+              "value": "srv-dcnvmbkipgvc73drvt60"
+            },
+            {
+              "field": "resource",
+              "value": "srv-dcnvmbkipgvc73drvt60"
+            }
+          ],
+          "unit": "bytes",
+          "values": [
+            {
+              "timestamp": "2026-12-27T04:02:48Z",
+              "value": 536870900
+            },
+            {
+              "timestamp": "2026-12-27T04:03:48Z",
+              "value": 536870900
+            },
+            {
+              "timestamp": "2026-12-27T04:04:48Z",
+              "value": 536870900
+            },
+            {
+              "timestamp": "2026-12-27T04:05:48Z",
+              "value": 536870900
+            },
+            {
+              "timestamp": "2026-12-27T04:06:48Z",
+              "value": 536870900
+            },
+            {
+              "timestamp": "2026-12-27T04:07:48Z",
+              "value": 536870900
+            },
+            {
+              "timestamp": "2026-12-27T04:08:48Z",
+              "value": 536870900
+            },
+            {
+              "timestamp": "2026-12-27T04:09:48Z",
+              "value": 536870900
+            },
+            {
+              "timestamp": "2026-12-27T04:10:48Z",
+              "value": 536870900
+            },
+            {
+              "timestamp": "2026-12-27T04:11:48Z",
+              "value": 536870900
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

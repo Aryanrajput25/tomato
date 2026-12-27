@@ -1,0 +1,1 @@
+{"postgres_version" : "PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit", "orders" : 300, "deliveries" : 300, "capacity_violations" : 0, "duplicate_assignments" : 0, "counter_mismatches" : 0}

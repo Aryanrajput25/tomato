@@ -1,0 +1,269 @@
+{
+  "cpu_limit": 1.0,
+  "memory_limit_bytes": 536870912,
+  "startup_cpu_boost": false,
+  "samples": [
+    {
+      "elapsed_seconds": 3.5,
+      "memory_bytes": 128827392,
+      "cpu_usage_usec": 3208674,
+      "threads": 18
+    },
+    {
+      "elapsed_seconds": 6.7,
+      "memory_bytes": 171704320,
+      "cpu_usage_usec": 6404096,
+      "threads": 24
+    },
+    {
+      "elapsed_seconds": 9.9,
+      "memory_bytes": 246812672,
+      "cpu_usage_usec": 9614309,
+      "threads": 25
+    },
+    {
+      "elapsed_seconds": 13.0,
+      "memory_bytes": 299855872,
+      "cpu_usage_usec": 12705962,
+      "threads": 35
+    },
+    {
+      "elapsed_seconds": 16.8,
+      "memory_bytes": 320819200,
+      "cpu_usage_usec": 16466255,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 20.1,
+      "memory_bytes": 333402112,
+      "cpu_usage_usec": 19770635,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 23.49,
+      "memory_bytes": 345501696,
+      "cpu_usage_usec": 23141093,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 26.69,
+      "memory_bytes": 358010880,
+      "cpu_usage_usec": 26383121,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 30.09,
+      "memory_bytes": 370565120,
+      "cpu_usage_usec": 29782369,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 33.29,
+      "memory_bytes": 380784640,
+      "cpu_usage_usec": 32990139,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 36.69,
+      "memory_bytes": 397770752,
+      "cpu_usage_usec": 36314662,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 40.0,
+      "memory_bytes": 406962176,
+      "cpu_usage_usec": 39673413,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 43.2,
+      "memory_bytes": 415047680,
+      "cpu_usage_usec": 42858776,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 46.29,
+      "memory_bytes": 429809664,
+      "cpu_usage_usec": 45924095,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 49.51,
+      "memory_bytes": 432197632,
+      "cpu_usage_usec": 48859164,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 52.8,
+      "memory_bytes": 437456896,
+      "cpu_usage_usec": 51814492,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 55.89,
+      "memory_bytes": 448978944,
+      "cpu_usage_usec": 54840006,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 58.99,
+      "memory_bytes": 455237632,
+      "cpu_usage_usec": 57699479,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 62.3,
+      "memory_bytes": 452886528,
+      "cpu_usage_usec": 60264164,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 65.39,
+      "memory_bytes": 463265792,
+      "cpu_usage_usec": 62746385,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 68.69,
+      "memory_bytes": 459280384,
+      "cpu_usage_usec": 64837375,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 71.89,
+      "memory_bytes": 474124288,
+      "cpu_usage_usec": 67313066,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 74.98,
+      "memory_bytes": 485580800,
+      "cpu_usage_usec": 69482415,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 78.08,
+      "memory_bytes": 475635712,
+      "cpu_usage_usec": 71293226,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 81.15,
+      "memory_bytes": 487059456,
+      "cpu_usage_usec": 73487291,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 84.29,
+      "memory_bytes": 491036672,
+      "cpu_usage_usec": 75577920,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 87.5,
+      "memory_bytes": 500195328,
+      "cpu_usage_usec": 78094562,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 90.8,
+      "memory_bytes": 504696832,
+      "cpu_usage_usec": 80380173,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 93.95,
+      "memory_bytes": 508588032,
+      "cpu_usage_usec": 81957382,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 97.1,
+      "memory_bytes": 507314176,
+      "cpu_usage_usec": 83979804,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 100.22,
+      "memory_bytes": 514654208,
+      "cpu_usage_usec": 85630252,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 103.31,
+      "memory_bytes": 515059712,
+      "cpu_usage_usec": 86967269,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 106.39,
+      "memory_bytes": 515719168,
+      "cpu_usage_usec": 88342431,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 109.48,
+      "memory_bytes": 515678208,
+      "cpu_usage_usec": 89781425,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 112.6,
+      "memory_bytes": 513503232,
+      "cpu_usage_usec": 91054248,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 115.7,
+      "memory_bytes": 516022272,
+      "cpu_usage_usec": 92371911,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 118.78,
+      "memory_bytes": 518672384,
+      "cpu_usage_usec": 93607295,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 121.88,
+      "memory_bytes": 517124096,
+      "cpu_usage_usec": 94600038,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 125.03,
+      "memory_bytes": 510599168,
+      "cpu_usage_usec": 95826289,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 128.11,
+      "memory_bytes": 517472256,
+      "cpu_usage_usec": 97072678,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 131.22,
+      "memory_bytes": 515461120,
+      "cpu_usage_usec": 98081732,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 134.4,
+      "memory_bytes": 511070208,
+      "cpu_usage_usec": 99438119,
+      "threads": 68
+    },
+    {
+      "elapsed_seconds": 137.49,
+      "memory_bytes": 517664768,
+      "cpu_usage_usec": 100554459,
+      "threads": 68
+    }
+  ],
+  "readiness_seconds": 12.986,
+  "load_exit_code": 0,
+  "peak_sampled_memory_bytes": 518672384,
+  "peak_sampled_threads": 68
+}

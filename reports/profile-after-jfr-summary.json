@@ -1,0 +1,56 @@
+{
+  "scope": "Final code, local 0.5 CPU diagnostic; terminated after observed creation deadline failure; not a complete load pass",
+  "thread_starts_by_prefix": [
+    [
+      "http-nio-8080-exec",
+      32
+    ],
+    [
+      "scheduling",
+      4
+    ],
+    [
+      "Catalina-utility",
+      2
+    ],
+    [
+      "HikariPool-1:connection",
+      2
+    ],
+    [
+      "http-nio-8080",
+      2
+    ],
+    [
+      "lettuce-nioEventLoop-4",
+      2
+    ],
+    [
+      "tracking",
+      2
+    ],
+    [
+      "JFR Recording Scheduler",
+      1
+    ],
+    [
+      "Notification Thread",
+      1
+    ],
+    [
+      "main",
+      1
+    ],
+    [
+      "background",
+      1
+    ],
+    [
+      "Thread",
+      1
+    ]
+  ],
+  "tracking_worker_starts": 2,
+  "tracking_subscription_starts": 0,
+  "baseline_listener_thread_starts": 4902
+}

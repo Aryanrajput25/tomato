@@ -1,0 +1,550 @@
+{
+  "timestamp": "2026-12-27T03:58:15.240Z",
+  "elapsed_seconds": 190.035,
+  "groups": {
+    "POST /api/eval/actors": {
+      "started": 10,
+      "completed": 10,
+      "failures": 0,
+      "statuses": {
+        "201": 10
+      },
+      "p50_ms": 4234,
+      "p95_ms": 4339,
+      "max_ms": 4339
+    },
+    "POST /api/riders/:id/location": {
+      "started": 2500,
+      "completed": 2500,
+      "failures": 0,
+      "statuses": {
+        "200": 2500
+      },
+      "p50_ms": 1803,
+      "p95_ms": 6589,
+      "max_ms": 13288
+    },
+    "GET /api/riders/:id/offers": {
+      "started": 3400,
+      "completed": 3300,
+      "failures": 0,
+      "statuses": {
+        "200": 3300
+      },
+      "p50_ms": 1391,
+      "p95_ms": 4503,
+      "max_ms": 9493
+    },
+    "POST /api/orders": {
+      "started": 120,
+      "completed": 120,
+      "failures": 0,
+      "statuses": {
+        "201": 120
+      },
+      "p50_ms": 1690,
+      "p95_ms": 5609,
+      "max_ms": 11147
+    },
+    "POST /api/payments/webhook": {
+      "started": 120,
+      "completed": 120,
+      "failures": 0,
+      "statuses": {
+        "200": 120
+      },
+      "p50_ms": 400,
+      "p95_ms": 4092,
+      "max_ms": 6000
+    },
+    "POST /api/orders/:id/status [ACCEPTED]": {
+      "started": 120,
+      "completed": 120,
+      "failures": 0,
+      "statuses": {
+        "200": 120
+      },
+      "p50_ms": 1078,
+      "p95_ms": 5196,
+      "max_ms": 7300
+    },
+    "POST /api/orders/:id/status [READY]": {
+      "started": 120,
+      "completed": 119,
+      "failures": 0,
+      "statuses": {
+        "200": 119
+      },
+      "p50_ms": 1195,
+      "p95_ms": 3506,
+      "max_ms": 4789
+    },
+    "GET /api/orders/:id/track": {
+      "started": 10,
+      "completed": 10,
+      "failures": 0,
+      "statuses": {
+        "200": 10
+      },
+      "p50_ms": 5105,
+      "p95_ms": 5593,
+      "max_ms": 5593
+    },
+    "POST /api/riders/:id/offers/:id/accept": {
+      "started": 115,
+      "completed": 115,
+      "failures": 0,
+      "statuses": {
+        "200": 114,
+        "409": 1
+      },
+      "p50_ms": 1410,
+      "p95_ms": 4402,
+      "max_ms": 5294
+    },
+    "POST /api/orders/:id/status [PICKED_UP]": {
+      "started": 114,
+      "completed": 111,
+      "failures": 0,
+      "statuses": {
+        "200": 111
+      },
+      "p50_ms": 1790,
+      "p95_ms": 4598,
+      "max_ms": 5896
+    },
+    "POST /api/orders/:id/status [DELIVERED]": {
+      "started": 110,
+      "completed": 109,
+      "failures": 0,
+      "statuses": {
+        "200": 109
+      },
+      "p50_ms": 986,
+      "p95_ms": 3486,
+      "max_ms": 3797
+    }
+  },
+  "pending": [
+    {
+      "route": "POST /api/orders/:id/status [PICKED_UP]",
+      "age_ms": 1556
+    },
+    {
+      "route": "POST /api/orders/:id/status [PICKED_UP]",
+      "age_ms": 1243
+    },
+    {
+      "route": "POST /api/orders/:id/status [PICKED_UP]",
+      "age_ms": 1243
+    },
+    {
+      "route": "POST /api/orders/:id/status [READY]",
+      "age_ms": 958
+    },
+    {
+      "route": "POST /api/orders/:id/status [DELIVERED]",
+      "age_ms": 645
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 151
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 151
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 151
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 151
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 151
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 150
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 150
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 150
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 150
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 150
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 150
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 150
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 150
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 150
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 150
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 150
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 149
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 149
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 149
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 149
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 149
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 149
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 149
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 149
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 149
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 149
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 149
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 149
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 149
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 149
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 149
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 148
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 148
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 148
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 148
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 148
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 148
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 148
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 148
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 148
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 148
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 148
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 148
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 147
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 147
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 147
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 147
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 147
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 147
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 147
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 147
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 147
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 147
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 147
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 146
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 146
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 146
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 146
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 146
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 146
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 146
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 146
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 146
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 145
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 145
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 145
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 145
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 145
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 145
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 145
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 145
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 145
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 145
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 145
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 144
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 144
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 144
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 144
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 144
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 144
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 144
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 144
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 144
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 144
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 144
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 144
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 144
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 143
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 143
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 143
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 143
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 143
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 143
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 143
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 143
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 143
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 143
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 143
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 143
+    },
+    {
+      "route": "GET /api/riders/:id/offers",
+      "age_ms": 143
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "scope": "Single local 0.5 CPU thread dump during constrained diagnostic; cumulative thread CPU, not exclusive application bottleneck",
+  "compiler_threads": [],
+  "compiler_cpu_ms_total": 0
+}

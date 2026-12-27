@@ -1,0 +1,9 @@
+{
+  "name": "unchanged original smoke",
+  "exit_code": 1,
+  "failed_stage": "PICKED_UP status transition after accepting the first offer returned",
+  "http_status": 403,
+  "error_code": "FORBIDDEN",
+  "reason": "Original smoke accepts offers[0] without matching its created order_id. Existing READY work can supply an offer for another order; the subsequent transition of the smoke order is correctly denied. The original script was preserved. Extended smoke filters its own order and passed.",
+  "tokens_recorded": false
+}

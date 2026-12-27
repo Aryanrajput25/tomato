@@ -1,0 +1,59 @@
+{
+  "timestamp": "2026-12-27T04:00:15.063290+00:00",
+  "source_commit": "d83c050638466e08aa698c7f27f6b66b2dba4ce7",
+  "deploy_id": "dep-dco8pe7lk1mc73e55nsg",
+  "api_url": "https://tomato-backend-0fg9.onrender.com",
+  "steps": [
+    {
+      "name": "extended-smoke",
+      "exit_code": 0,
+      "elapsed_seconds": 36.315
+    },
+    {
+      "name": "authentication",
+      "exit_code": 0,
+      "elapsed_seconds": 12.807
+    },
+    {
+      "name": "original-smoke",
+      "exit_code": 1,
+      "elapsed_seconds": 5.201
+    },
+    {
+      "name": "genuine-ai",
+      "exit_code": 0,
+      "elapsed_seconds": 11.387
+    },
+    {
+      "name": "original-300-evaluation",
+      "exit_code": 1,
+      "elapsed_seconds": 576.248
+    }
+  ],
+  "workload_modified": false,
+  "charges_authorized": false,
+  "public_new_version_observed_at": "2026-12-27T04:00:36.477983+00:00",
+  "full_evaluation_started_at": "2026-12-27T04:02:48.201569+00:00",
+  "full_evaluation_finished_at": "2026-12-27T04:12:24.463775+00:00",
+  "standard_full_report_emitted": true,
+  "evaluation_ready": false,
+  "creation_requirement_met": false,
+  "original_workload_completed": true,
+  "full_evaluation_passed": false,
+  "creation_window_seconds_observed": 543.509,
+  "github_actions_url": "https://github.com/Aryanrajput25/tomato/actions/runs/52053650366",
+  "github_actions_status": "success",
+  "cloud_database_invariants_verified": false,
+  "observed_web_cpu_peak_cores": 0.15,
+  "observed_web_memory_peak_bytes": 399298560,
+  "observed_postgres_cpu_peak_cores": 0.03484065,
+  "minimum_validated_local_cpu_cores": 1,
+  "minimum_validated_local_memory_mib": 512,
+  "recommended_memory_with_headroom_mib": 1024,
+  "optimization_cycles": 1,
+  "post_load_original_smoke_passed": true,
+  "post_load_public_health_up": true,
+  "post_load_swagger_http_status": 200,
+  "post_load_landing_http_status": 200,
+  "post_load_original_smoke_ai_mode": "ai_tool_call"
+}

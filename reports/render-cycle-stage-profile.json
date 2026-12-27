@@ -1,0 +1,2705 @@
+[
+  {
+    "timestamp": "2026-12-27T04:00:26.658810921Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:00:56.660465335Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "location.nearest": {
+        "wall_ms": 10190,
+        "thread_cpu_ms": 43,
+        "calls": 90
+      },
+      "redis.command": {
+        "wall_ms": 10329,
+        "thread_cpu_ms": 41,
+        "calls": 92
+      },
+      "redis.lua": {
+        "wall_ms": 1900,
+        "thread_cpu_ms": 63,
+        "calls": 1
+      },
+      "sql.count": {
+        "wall_ms": 1721,
+        "thread_cpu_ms": 54,
+        "calls": 91
+      },
+      "sql.query": {
+        "wall_ms": 4941,
+        "thread_cpu_ms": 112,
+        "calls": 150
+      },
+      "sql.update": {
+        "wall_ms": 523,
+        "thread_cpu_ms": 27,
+        "calls": 46
+      },
+      "worker.consume": {
+        "wall_ms": 898,
+        "thread_cpu_ms": 15,
+        "calls": 1
+      },
+      "worker.maintenance": {
+        "wall_ms": 22889,
+        "thread_cpu_ms": 315,
+        "calls": 14
+      },
+      "worker.outbox": {
+        "wall_ms": 7291,
+        "thread_cpu_ms": 115,
+        "calls": 28
+      },
+      "worker.recover": {
+        "wall_ms": 200,
+        "thread_cpu_ms": 0,
+        "calls": 1
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:01:26.662018401Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 396,
+        "thread_cpu_ms": 2,
+        "calls": 1
+      },
+      "actors.total": {
+        "wall_ms": 1898,
+        "thread_cpu_ms": 68,
+        "calls": 1
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 1400,
+        "thread_cpu_ms": 61,
+        "calls": 9
+      },
+      "jwt.verify": {
+        "wall_ms": 230,
+        "thread_cpu_ms": 17,
+        "calls": 14
+      },
+      "location.get": {
+        "wall_ms": 1066,
+        "thread_cpu_ms": 7,
+        "calls": 19
+      },
+      "location.nearest": {
+        "wall_ms": 20054,
+        "thread_cpu_ms": 93,
+        "calls": 208
+      },
+      "redis.command": {
+        "wall_ms": 19778,
+        "thread_cpu_ms": 78,
+        "calls": 212
+      },
+      "redis.lua": {
+        "wall_ms": 4305,
+        "thread_cpu_ms": 77,
+        "calls": 20
+      },
+      "sql.count": {
+        "wall_ms": 3212,
+        "thread_cpu_ms": 95,
+        "calls": 214
+      },
+      "sql.query": {
+        "wall_ms": 10123,
+        "thread_cpu_ms": 220,
+        "calls": 403
+      },
+      "sql.update": {
+        "wall_ms": 2529,
+        "thread_cpu_ms": 62,
+        "calls": 144
+      },
+      "worker.consume": {
+        "wall_ms": 2417,
+        "thread_cpu_ms": 37,
+        "calls": 4
+      },
+      "worker.maintenance": {
+        "wall_ms": 41551,
+        "thread_cpu_ms": 573,
+        "calls": 36
+      },
+      "worker.outbox": {
+        "wall_ms": 10759,
+        "thread_cpu_ms": 176,
+        "calls": 59
+      },
+      "worker.recover": {
+        "wall_ms": 401,
+        "thread_cpu_ms": 1,
+        "calls": 2
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:01:56.663443476Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 588,
+        "thread_cpu_ms": 4,
+        "calls": 3
+      },
+      "actors.total": {
+        "wall_ms": 2395,
+        "thread_cpu_ms": 79,
+        "calls": 3
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 1497,
+        "thread_cpu_ms": 64,
+        "calls": 15
+      },
+      "jwt.verify": {
+        "wall_ms": 270,
+        "thread_cpu_ms": 31,
+        "calls": 37
+      },
+      "location.get": {
+        "wall_ms": 3855,
+        "thread_cpu_ms": 31,
+        "calls": 98
+      },
+      "location.nearest": {
+        "wall_ms": 28327,
+        "thread_cpu_ms": 167,
+        "calls": 320
+      },
+      "redis.command": {
+        "wall_ms": 23612,
+        "thread_cpu_ms": 100,
+        "calls": 327
+      },
+      "redis.lua": {
+        "wall_ms": 5611,
+        "thread_cpu_ms": 88,
+        "calls": 49
+      },
+      "sql.count": {
+        "wall_ms": 4700,
+        "thread_cpu_ms": 147,
+        "calls": 444
+      },
+      "sql.query": {
+        "wall_ms": 12201,
+        "thread_cpu_ms": 323,
+        "calls": 782
+      },
+      "sql.update": {
+        "wall_ms": 3092,
+        "thread_cpu_ms": 86,
+        "calls": 277
+      },
+      "worker.consume": {
+        "wall_ms": 3677,
+        "thread_cpu_ms": 51,
+        "calls": 8
+      },
+      "worker.maintenance": {
+        "wall_ms": 55069,
+        "thread_cpu_ms": 843,
+        "calls": 68
+      },
+      "worker.outbox": {
+        "wall_ms": 13109,
+        "thread_cpu_ms": 241,
+        "calls": 97
+      },
+      "worker.recover": {
+        "wall_ms": 423,
+        "thread_cpu_ms": 1,
+        "calls": 3
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:02:26.665897513Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 588,
+        "thread_cpu_ms": 4,
+        "calls": 3
+      },
+      "actors.total": {
+        "wall_ms": 2395,
+        "thread_cpu_ms": 79,
+        "calls": 3
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 1497,
+        "thread_cpu_ms": 64,
+        "calls": 15
+      },
+      "jwt.verify": {
+        "wall_ms": 270,
+        "thread_cpu_ms": 31,
+        "calls": 37
+      },
+      "location.get": {
+        "wall_ms": 6029,
+        "thread_cpu_ms": 48,
+        "calls": 171
+      },
+      "location.nearest": {
+        "wall_ms": 35680,
+        "thread_cpu_ms": 241,
+        "calls": 464
+      },
+      "redis.command": {
+        "wall_ms": 27112,
+        "thread_cpu_ms": 120,
+        "calls": 473
+      },
+      "redis.lua": {
+        "wall_ms": 5634,
+        "thread_cpu_ms": 88,
+        "calls": 50
+      },
+      "sql.count": {
+        "wall_ms": 5364,
+        "thread_cpu_ms": 207,
+        "calls": 733
+      },
+      "sql.query": {
+        "wall_ms": 12859,
+        "thread_cpu_ms": 403,
+        "calls": 1148
+      },
+      "sql.update": {
+        "wall_ms": 3230,
+        "thread_cpu_ms": 99,
+        "calls": 356
+      },
+      "worker.consume": {
+        "wall_ms": 3900,
+        "thread_cpu_ms": 56,
+        "calls": 10
+      },
+      "worker.maintenance": {
+        "wall_ms": 66823,
+        "thread_cpu_ms": 1161,
+        "calls": 105
+      },
+      "worker.outbox": {
+        "wall_ms": 13362,
+        "thread_cpu_ms": 277,
+        "calls": 127
+      },
+      "worker.recover": {
+        "wall_ms": 446,
+        "thread_cpu_ms": 1,
+        "calls": 4
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:02:56.667033686Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 13
+      },
+      "actors.total": {
+        "wall_ms": 8925,
+        "thread_cpu_ms": 162,
+        "calls": 13
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2508,
+        "thread_cpu_ms": 115,
+        "calls": 225
+      },
+      "jwt.verify": {
+        "wall_ms": 6791,
+        "thread_cpu_ms": 81,
+        "calls": 150
+      },
+      "location.get": {
+        "wall_ms": 7056,
+        "thread_cpu_ms": 51,
+        "calls": 184
+      },
+      "location.nearest": {
+        "wall_ms": 45002,
+        "thread_cpu_ms": 286,
+        "calls": 575
+      },
+      "redis.command": {
+        "wall_ms": 30912,
+        "thread_cpu_ms": 134,
+        "calls": 585
+      },
+      "redis.lua": {
+        "wall_ms": 78957,
+        "thread_cpu_ms": 133,
+        "calls": 242
+      },
+      "sql.count": {
+        "wall_ms": 6496,
+        "thread_cpu_ms": 234,
+        "calls": 871
+      },
+      "sql.query": {
+        "wall_ms": 41537,
+        "thread_cpu_ms": 498,
+        "calls": 1486
+      },
+      "sql.update": {
+        "wall_ms": 3472,
+        "thread_cpu_ms": 114,
+        "calls": 420
+      },
+      "worker.consume": {
+        "wall_ms": 3922,
+        "thread_cpu_ms": 57,
+        "calls": 11
+      },
+      "worker.maintenance": {
+        "wall_ms": 72974,
+        "thread_cpu_ms": 1325,
+        "calls": 138
+      },
+      "worker.outbox": {
+        "wall_ms": 14607,
+        "thread_cpu_ms": 309,
+        "calls": 156
+      },
+      "worker.recover": {
+        "wall_ms": 468,
+        "thread_cpu_ms": 1,
+        "calls": 5
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:03:26.759418843Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 13
+      },
+      "actors.total": {
+        "wall_ms": 8925,
+        "thread_cpu_ms": 162,
+        "calls": 13
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2508,
+        "thread_cpu_ms": 115,
+        "calls": 225
+      },
+      "jwt.verify": {
+        "wall_ms": 22581,
+        "thread_cpu_ms": 247,
+        "calls": 585
+      },
+      "location.get": {
+        "wall_ms": 57892,
+        "thread_cpu_ms": 93,
+        "calls": 446
+      },
+      "location.nearest": {
+        "wall_ms": 52891,
+        "thread_cpu_ms": 301,
+        "calls": 590
+      },
+      "redis.command": {
+        "wall_ms": 36546,
+        "thread_cpu_ms": 137,
+        "calls": 606
+      },
+      "redis.lua": {
+        "wall_ms": 296619,
+        "thread_cpu_ms": 280,
+        "calls": 905
+      },
+      "sql.count": {
+        "wall_ms": 9083,
+        "thread_cpu_ms": 247,
+        "calls": 931
+      },
+      "sql.query": {
+        "wall_ms": 483503,
+        "thread_cpu_ms": 746,
+        "calls": 2431
+      },
+      "sql.update": {
+        "wall_ms": 7231,
+        "thread_cpu_ms": 149,
+        "calls": 638
+      },
+      "worker.consume": {
+        "wall_ms": 15818,
+        "thread_cpu_ms": 75,
+        "calls": 16
+      },
+      "worker.maintenance": {
+        "wall_ms": 104695,
+        "thread_cpu_ms": 1387,
+        "calls": 148
+      },
+      "worker.outbox": {
+        "wall_ms": 35633,
+        "thread_cpu_ms": 344,
+        "calls": 177
+      },
+      "worker.recover": {
+        "wall_ms": 970,
+        "thread_cpu_ms": 2,
+        "calls": 6
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:03:57.260192667Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 13
+      },
+      "actors.total": {
+        "wall_ms": 8925,
+        "thread_cpu_ms": 162,
+        "calls": 13
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2508,
+        "thread_cpu_ms": 115,
+        "calls": 225
+      },
+      "jwt.verify": {
+        "wall_ms": 34859,
+        "thread_cpu_ms": 386,
+        "calls": 1053
+      },
+      "location.get": {
+        "wall_ms": 108175,
+        "thread_cpu_ms": 135,
+        "calls": 770
+      },
+      "location.nearest": {
+        "wall_ms": 61318,
+        "thread_cpu_ms": 316,
+        "calls": 612
+      },
+      "redis.command": {
+        "wall_ms": 43205,
+        "thread_cpu_ms": 141,
+        "calls": 640
+      },
+      "redis.lua": {
+        "wall_ms": 453894,
+        "thread_cpu_ms": 373,
+        "calls": 1567
+      },
+      "sql.count": {
+        "wall_ms": 11048,
+        "thread_cpu_ms": 263,
+        "calls": 1018
+      },
+      "sql.query": {
+        "wall_ms": 1082699,
+        "thread_cpu_ms": 1042,
+        "calls": 3627
+      },
+      "sql.update": {
+        "wall_ms": 12564,
+        "thread_cpu_ms": 199,
+        "calls": 966
+      },
+      "worker.consume": {
+        "wall_ms": 34919,
+        "thread_cpu_ms": 110,
+        "calls": 24
+      },
+      "worker.maintenance": {
+        "wall_ms": 128215,
+        "thread_cpu_ms": 1433,
+        "calls": 159
+      },
+      "worker.outbox": {
+        "wall_ms": 60407,
+        "thread_cpu_ms": 383,
+        "calls": 197
+      },
+      "worker.recover": {
+        "wall_ms": 1070,
+        "thread_cpu_ms": 2,
+        "calls": 7
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:04:27.260951171Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 13
+      },
+      "actors.total": {
+        "wall_ms": 8925,
+        "thread_cpu_ms": 162,
+        "calls": 13
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2508,
+        "thread_cpu_ms": 115,
+        "calls": 225
+      },
+      "jwt.verify": {
+        "wall_ms": 49003,
+        "thread_cpu_ms": 520,
+        "calls": 1614
+      },
+      "location.get": {
+        "wall_ms": 152720,
+        "thread_cpu_ms": 176,
+        "calls": 1093
+      },
+      "location.nearest": {
+        "wall_ms": 67498,
+        "thread_cpu_ms": 329,
+        "calls": 632
+      },
+      "redis.command": {
+        "wall_ms": 47864,
+        "thread_cpu_ms": 144,
+        "calls": 671
+      },
+      "redis.lua": {
+        "wall_ms": 645847,
+        "thread_cpu_ms": 488,
+        "calls": 2433
+      },
+      "sql.count": {
+        "wall_ms": 12198,
+        "thread_cpu_ms": 277,
+        "calls": 1094
+      },
+      "sql.query": {
+        "wall_ms": 1636547,
+        "thread_cpu_ms": 1360,
+        "calls": 4963
+      },
+      "sql.update": {
+        "wall_ms": 18954,
+        "thread_cpu_ms": 247,
+        "calls": 1300
+      },
+      "worker.consume": {
+        "wall_ms": 52585,
+        "thread_cpu_ms": 145,
+        "calls": 35
+      },
+      "worker.maintenance": {
+        "wall_ms": 150617,
+        "thread_cpu_ms": 1468,
+        "calls": 173
+      },
+      "worker.outbox": {
+        "wall_ms": 85454,
+        "thread_cpu_ms": 429,
+        "calls": 223
+      },
+      "worker.recover": {
+        "wall_ms": 1169,
+        "thread_cpu_ms": 2,
+        "calls": 8
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:04:57.26196031Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 13
+      },
+      "actors.total": {
+        "wall_ms": 8925,
+        "thread_cpu_ms": 162,
+        "calls": 13
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2508,
+        "thread_cpu_ms": 115,
+        "calls": 225
+      },
+      "jwt.verify": {
+        "wall_ms": 61120,
+        "thread_cpu_ms": 676,
+        "calls": 2259
+      },
+      "location.get": {
+        "wall_ms": 209020,
+        "thread_cpu_ms": 220,
+        "calls": 1488
+      },
+      "location.nearest": {
+        "wall_ms": 73680,
+        "thread_cpu_ms": 341,
+        "calls": 652
+      },
+      "redis.command": {
+        "wall_ms": 52778,
+        "thread_cpu_ms": 147,
+        "calls": 702
+      },
+      "redis.lua": {
+        "wall_ms": 816062,
+        "thread_cpu_ms": 604,
+        "calls": 3323
+      },
+      "sql.count": {
+        "wall_ms": 13871,
+        "thread_cpu_ms": 291,
+        "calls": 1174
+      },
+      "sql.query": {
+        "wall_ms": 2199647,
+        "thread_cpu_ms": 1713,
+        "calls": 6505
+      },
+      "sql.update": {
+        "wall_ms": 25557,
+        "thread_cpu_ms": 298,
+        "calls": 1636
+      },
+      "worker.consume": {
+        "wall_ms": 66575,
+        "thread_cpu_ms": 170,
+        "calls": 46
+      },
+      "worker.maintenance": {
+        "wall_ms": 171183,
+        "thread_cpu_ms": 1515,
+        "calls": 190
+      },
+      "worker.outbox": {
+        "wall_ms": 111936,
+        "thread_cpu_ms": 470,
+        "calls": 246
+      },
+      "worker.recover": {
+        "wall_ms": 1394,
+        "thread_cpu_ms": 2,
+        "calls": 9
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:05:27.357221969Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 14
+      },
+      "actors.total": {
+        "wall_ms": 9518,
+        "thread_cpu_ms": 164,
+        "calls": 14
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2604,
+        "thread_cpu_ms": 116,
+        "calls": 226
+      },
+      "jwt.verify": {
+        "wall_ms": 72623,
+        "thread_cpu_ms": 823,
+        "calls": 2846
+      },
+      "location.get": {
+        "wall_ms": 268923,
+        "thread_cpu_ms": 262,
+        "calls": 1890
+      },
+      "location.nearest": {
+        "wall_ms": 78893,
+        "thread_cpu_ms": 356,
+        "calls": 672
+      },
+      "redis.command": {
+        "wall_ms": 56618,
+        "thread_cpu_ms": 151,
+        "calls": 733
+      },
+      "redis.lua": {
+        "wall_ms": 964029,
+        "thread_cpu_ms": 716,
+        "calls": 4167
+      },
+      "sql.count": {
+        "wall_ms": 15324,
+        "thread_cpu_ms": 306,
+        "calls": 1260
+      },
+      "sql.query": {
+        "wall_ms": 2787857,
+        "thread_cpu_ms": 2059,
+        "calls": 8077
+      },
+      "sql.update": {
+        "wall_ms": 32627,
+        "thread_cpu_ms": 352,
+        "calls": 1995
+      },
+      "worker.consume": {
+        "wall_ms": 81502,
+        "thread_cpu_ms": 196,
+        "calls": 54
+      },
+      "worker.maintenance": {
+        "wall_ms": 192132,
+        "thread_cpu_ms": 1557,
+        "calls": 207
+      },
+      "worker.outbox": {
+        "wall_ms": 135023,
+        "thread_cpu_ms": 510,
+        "calls": 271
+      },
+      "worker.recover": {
+        "wall_ms": 1493,
+        "thread_cpu_ms": 2,
+        "calls": 10
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:05:57.557926762Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 14
+      },
+      "actors.total": {
+        "wall_ms": 9518,
+        "thread_cpu_ms": 164,
+        "calls": 14
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2604,
+        "thread_cpu_ms": 116,
+        "calls": 226
+      },
+      "jwt.verify": {
+        "wall_ms": 85067,
+        "thread_cpu_ms": 983,
+        "calls": 3520
+      },
+      "location.get": {
+        "wall_ms": 315032,
+        "thread_cpu_ms": 303,
+        "calls": 2299
+      },
+      "location.nearest": {
+        "wall_ms": 86404,
+        "thread_cpu_ms": 373,
+        "calls": 702
+      },
+      "redis.command": {
+        "wall_ms": 62498,
+        "thread_cpu_ms": 156,
+        "calls": 779
+      },
+      "redis.lua": {
+        "wall_ms": 1140474,
+        "thread_cpu_ms": 835,
+        "calls": 5139
+      },
+      "sql.count": {
+        "wall_ms": 17312,
+        "thread_cpu_ms": 323,
+        "calls": 1373
+      },
+      "sql.query": {
+        "wall_ms": 3358543,
+        "thread_cpu_ms": 2404,
+        "calls": 9775
+      },
+      "sql.update": {
+        "wall_ms": 37873,
+        "thread_cpu_ms": 406,
+        "calls": 2418
+      },
+      "worker.consume": {
+        "wall_ms": 99448,
+        "thread_cpu_ms": 228,
+        "calls": 65
+      },
+      "worker.maintenance": {
+        "wall_ms": 216450,
+        "thread_cpu_ms": 1612,
+        "calls": 218
+      },
+      "worker.outbox": {
+        "wall_ms": 159581,
+        "thread_cpu_ms": 552,
+        "calls": 297
+      },
+      "worker.recover": {
+        "wall_ms": 1594,
+        "thread_cpu_ms": 2,
+        "calls": 11
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:06:27.658661409Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 14
+      },
+      "actors.total": {
+        "wall_ms": 9518,
+        "thread_cpu_ms": 164,
+        "calls": 14
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2604,
+        "thread_cpu_ms": 116,
+        "calls": 226
+      },
+      "jwt.verify": {
+        "wall_ms": 98377,
+        "thread_cpu_ms": 1143,
+        "calls": 4200
+      },
+      "location.get": {
+        "wall_ms": 361911,
+        "thread_cpu_ms": 343,
+        "calls": 2717
+      },
+      "location.nearest": {
+        "wall_ms": 93336,
+        "thread_cpu_ms": 388,
+        "calls": 730
+      },
+      "redis.command": {
+        "wall_ms": 67677,
+        "thread_cpu_ms": 160,
+        "calls": 823
+      },
+      "redis.lua": {
+        "wall_ms": 1302840,
+        "thread_cpu_ms": 953,
+        "calls": 6107
+      },
+      "sql.count": {
+        "wall_ms": 19038,
+        "thread_cpu_ms": 340,
+        "calls": 1480
+      },
+      "sql.query": {
+        "wall_ms": 3958385,
+        "thread_cpu_ms": 2743,
+        "calls": 11489
+      },
+      "sql.update": {
+        "wall_ms": 43753,
+        "thread_cpu_ms": 464,
+        "calls": 2882
+      },
+      "worker.consume": {
+        "wall_ms": 113152,
+        "thread_cpu_ms": 254,
+        "calls": 75
+      },
+      "worker.maintenance": {
+        "wall_ms": 237381,
+        "thread_cpu_ms": 1662,
+        "calls": 235
+      },
+      "worker.outbox": {
+        "wall_ms": 185673,
+        "thread_cpu_ms": 593,
+        "calls": 321
+      },
+      "worker.recover": {
+        "wall_ms": 1723,
+        "thread_cpu_ms": 2,
+        "calls": 12
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:06:57.659922291Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 14
+      },
+      "actors.total": {
+        "wall_ms": 9518,
+        "thread_cpu_ms": 164,
+        "calls": 14
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2604,
+        "thread_cpu_ms": 116,
+        "calls": 226
+      },
+      "jwt.verify": {
+        "wall_ms": 113326,
+        "thread_cpu_ms": 1303,
+        "calls": 4920
+      },
+      "location.get": {
+        "wall_ms": 408062,
+        "thread_cpu_ms": 381,
+        "calls": 3172
+      },
+      "location.nearest": {
+        "wall_ms": 99442,
+        "thread_cpu_ms": 402,
+        "calls": 757
+      },
+      "redis.command": {
+        "wall_ms": 72623,
+        "thread_cpu_ms": 164,
+        "calls": 866
+      },
+      "redis.lua": {
+        "wall_ms": 1480693,
+        "thread_cpu_ms": 1064,
+        "calls": 7123
+      },
+      "sql.count": {
+        "wall_ms": 20550,
+        "thread_cpu_ms": 356,
+        "calls": 1598
+      },
+      "sql.query": {
+        "wall_ms": 4498553,
+        "thread_cpu_ms": 3082,
+        "calls": 13334
+      },
+      "sql.update": {
+        "wall_ms": 49935,
+        "thread_cpu_ms": 522,
+        "calls": 3379
+      },
+      "worker.consume": {
+        "wall_ms": 130761,
+        "thread_cpu_ms": 286,
+        "calls": 90
+      },
+      "worker.maintenance": {
+        "wall_ms": 258719,
+        "thread_cpu_ms": 1706,
+        "calls": 251
+      },
+      "worker.outbox": {
+        "wall_ms": 209244,
+        "thread_cpu_ms": 634,
+        "calls": 349
+      },
+      "worker.recover": {
+        "wall_ms": 1894,
+        "thread_cpu_ms": 2,
+        "calls": 13
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:07:27.8585278Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 14
+      },
+      "actors.total": {
+        "wall_ms": 9518,
+        "thread_cpu_ms": 164,
+        "calls": 14
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2604,
+        "thread_cpu_ms": 116,
+        "calls": 226
+      },
+      "jwt.verify": {
+        "wall_ms": 127245,
+        "thread_cpu_ms": 1459,
+        "calls": 5698
+      },
+      "location.get": {
+        "wall_ms": 461789,
+        "thread_cpu_ms": 417,
+        "calls": 3608
+      },
+      "location.nearest": {
+        "wall_ms": 107364,
+        "thread_cpu_ms": 417,
+        "calls": 788
+      },
+      "redis.command": {
+        "wall_ms": 77691,
+        "thread_cpu_ms": 168,
+        "calls": 913
+      },
+      "redis.lua": {
+        "wall_ms": 1676894,
+        "thread_cpu_ms": 1178,
+        "calls": 8314
+      },
+      "sql.count": {
+        "wall_ms": 21910,
+        "thread_cpu_ms": 371,
+        "calls": 1714
+      },
+      "sql.query": {
+        "wall_ms": 5041247,
+        "thread_cpu_ms": 3394,
+        "calls": 15204
+      },
+      "sql.update": {
+        "wall_ms": 56337,
+        "thread_cpu_ms": 576,
+        "calls": 3867
+      },
+      "worker.consume": {
+        "wall_ms": 148908,
+        "thread_cpu_ms": 318,
+        "calls": 103
+      },
+      "worker.maintenance": {
+        "wall_ms": 276609,
+        "thread_cpu_ms": 1747,
+        "calls": 267
+      },
+      "worker.outbox": {
+        "wall_ms": 232394,
+        "thread_cpu_ms": 675,
+        "calls": 377
+      },
+      "worker.recover": {
+        "wall_ms": 1993,
+        "thread_cpu_ms": 3,
+        "calls": 14
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:07:57.860344367Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 14
+      },
+      "actors.total": {
+        "wall_ms": 9518,
+        "thread_cpu_ms": 164,
+        "calls": 14
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2604,
+        "thread_cpu_ms": 116,
+        "calls": 226
+      },
+      "jwt.verify": {
+        "wall_ms": 138265,
+        "thread_cpu_ms": 1607,
+        "calls": 6482
+      },
+      "location.get": {
+        "wall_ms": 523432,
+        "thread_cpu_ms": 455,
+        "calls": 4142
+      },
+      "location.nearest": {
+        "wall_ms": 115191,
+        "thread_cpu_ms": 434,
+        "calls": 822
+      },
+      "redis.command": {
+        "wall_ms": 83995,
+        "thread_cpu_ms": 172,
+        "calls": 963
+      },
+      "redis.lua": {
+        "wall_ms": 1859452,
+        "thread_cpu_ms": 1270,
+        "calls": 9407
+      },
+      "sql.count": {
+        "wall_ms": 24476,
+        "thread_cpu_ms": 390,
+        "calls": 1847
+      },
+      "sql.query": {
+        "wall_ms": 5568912,
+        "thread_cpu_ms": 3753,
+        "calls": 17291
+      },
+      "sql.update": {
+        "wall_ms": 62021,
+        "thread_cpu_ms": 629,
+        "calls": 4363
+      },
+      "worker.consume": {
+        "wall_ms": 165778,
+        "thread_cpu_ms": 355,
+        "calls": 117
+      },
+      "worker.maintenance": {
+        "wall_ms": 302430,
+        "thread_cpu_ms": 1806,
+        "calls": 282
+      },
+      "worker.outbox": {
+        "wall_ms": 258797,
+        "thread_cpu_ms": 714,
+        "calls": 405
+      },
+      "worker.recover": {
+        "wall_ms": 2115,
+        "thread_cpu_ms": 3,
+        "calls": 15
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:08:27.959488731Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 14
+      },
+      "actors.total": {
+        "wall_ms": 9518,
+        "thread_cpu_ms": 164,
+        "calls": 14
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2604,
+        "thread_cpu_ms": 116,
+        "calls": 226
+      },
+      "jwt.verify": {
+        "wall_ms": 155166,
+        "thread_cpu_ms": 1764,
+        "calls": 7355
+      },
+      "location.get": {
+        "wall_ms": 569434,
+        "thread_cpu_ms": 490,
+        "calls": 4648
+      },
+      "location.nearest": {
+        "wall_ms": 122184,
+        "thread_cpu_ms": 449,
+        "calls": 854
+      },
+      "redis.command": {
+        "wall_ms": 89420,
+        "thread_cpu_ms": 176,
+        "calls": 1012
+      },
+      "redis.lua": {
+        "wall_ms": 2048826,
+        "thread_cpu_ms": 1360,
+        "calls": 10667
+      },
+      "sql.count": {
+        "wall_ms": 25531,
+        "thread_cpu_ms": 406,
+        "calls": 1978
+      },
+      "sql.query": {
+        "wall_ms": 6107533,
+        "thread_cpu_ms": 4106,
+        "calls": 19562
+      },
+      "sql.update": {
+        "wall_ms": 67576,
+        "thread_cpu_ms": 686,
+        "calls": 4920
+      },
+      "worker.consume": {
+        "wall_ms": 181274,
+        "thread_cpu_ms": 388,
+        "calls": 135
+      },
+      "worker.maintenance": {
+        "wall_ms": 320400,
+        "thread_cpu_ms": 1849,
+        "calls": 302
+      },
+      "worker.outbox": {
+        "wall_ms": 283725,
+        "thread_cpu_ms": 755,
+        "calls": 434
+      },
+      "worker.recover": {
+        "wall_ms": 2416,
+        "thread_cpu_ms": 3,
+        "calls": 16
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:08:57.960543055Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 14
+      },
+      "actors.total": {
+        "wall_ms": 9518,
+        "thread_cpu_ms": 164,
+        "calls": 14
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2604,
+        "thread_cpu_ms": 116,
+        "calls": 226
+      },
+      "jwt.verify": {
+        "wall_ms": 168283,
+        "thread_cpu_ms": 1913,
+        "calls": 8193
+      },
+      "location.get": {
+        "wall_ms": 622728,
+        "thread_cpu_ms": 525,
+        "calls": 5157
+      },
+      "location.nearest": {
+        "wall_ms": 130903,
+        "thread_cpu_ms": 466,
+        "calls": 892
+      },
+      "redis.command": {
+        "wall_ms": 95946,
+        "thread_cpu_ms": 181,
+        "calls": 1070
+      },
+      "redis.lua": {
+        "wall_ms": 2226873,
+        "thread_cpu_ms": 1442,
+        "calls": 11904
+      },
+      "sql.count": {
+        "wall_ms": 27465,
+        "thread_cpu_ms": 425,
+        "calls": 2135
+      },
+      "sql.query": {
+        "wall_ms": 6662859,
+        "thread_cpu_ms": 4440,
+        "calls": 21683
+      },
+      "sql.update": {
+        "wall_ms": 72724,
+        "thread_cpu_ms": 747,
+        "calls": 5530
+      },
+      "worker.consume": {
+        "wall_ms": 201367,
+        "thread_cpu_ms": 432,
+        "calls": 155
+      },
+      "worker.maintenance": {
+        "wall_ms": 342322,
+        "thread_cpu_ms": 1901,
+        "calls": 319
+      },
+      "worker.outbox": {
+        "wall_ms": 310566,
+        "thread_cpu_ms": 790,
+        "calls": 456
+      },
+      "worker.recover": {
+        "wall_ms": 2615,
+        "thread_cpu_ms": 3,
+        "calls": 17
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:09:28.063684062Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 14
+      },
+      "actors.total": {
+        "wall_ms": 9518,
+        "thread_cpu_ms": 164,
+        "calls": 14
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2604,
+        "thread_cpu_ms": 116,
+        "calls": 226
+      },
+      "jwt.verify": {
+        "wall_ms": 181682,
+        "thread_cpu_ms": 2069,
+        "calls": 9104
+      },
+      "location.get": {
+        "wall_ms": 680188,
+        "thread_cpu_ms": 562,
+        "calls": 5717
+      },
+      "location.nearest": {
+        "wall_ms": 139084,
+        "thread_cpu_ms": 483,
+        "calls": 927
+      },
+      "redis.command": {
+        "wall_ms": 102698,
+        "thread_cpu_ms": 186,
+        "calls": 1127
+      },
+      "redis.lua": {
+        "wall_ms": 2414810,
+        "thread_cpu_ms": 1519,
+        "calls": 13191
+      },
+      "sql.count": {
+        "wall_ms": 29317,
+        "thread_cpu_ms": 443,
+        "calls": 2270
+      },
+      "sql.query": {
+        "wall_ms": 7190597,
+        "thread_cpu_ms": 4839,
+        "calls": 24077
+      },
+      "sql.update": {
+        "wall_ms": 79529,
+        "thread_cpu_ms": 812,
+        "calls": 6120
+      },
+      "worker.consume": {
+        "wall_ms": 215914,
+        "thread_cpu_ms": 467,
+        "calls": 167
+      },
+      "worker.maintenance": {
+        "wall_ms": 359609,
+        "thread_cpu_ms": 1943,
+        "calls": 336
+      },
+      "worker.outbox": {
+        "wall_ms": 336217,
+        "thread_cpu_ms": 831,
+        "calls": 485
+      },
+      "worker.recover": {
+        "wall_ms": 2714,
+        "thread_cpu_ms": 3,
+        "calls": 18
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:09:58.259361021Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 14
+      },
+      "actors.total": {
+        "wall_ms": 9518,
+        "thread_cpu_ms": 164,
+        "calls": 14
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2604,
+        "thread_cpu_ms": 116,
+        "calls": 226
+      },
+      "jwt.verify": {
+        "wall_ms": 194616,
+        "thread_cpu_ms": 2232,
+        "calls": 10130
+      },
+      "location.get": {
+        "wall_ms": 742512,
+        "thread_cpu_ms": 606,
+        "calls": 6394
+      },
+      "location.nearest": {
+        "wall_ms": 146021,
+        "thread_cpu_ms": 498,
+        "calls": 962
+      },
+      "redis.command": {
+        "wall_ms": 107556,
+        "thread_cpu_ms": 189,
+        "calls": 1177
+      },
+      "redis.lua": {
+        "wall_ms": 2631888,
+        "thread_cpu_ms": 1598,
+        "calls": 14650
+      },
+      "sql.count": {
+        "wall_ms": 30614,
+        "thread_cpu_ms": 462,
+        "calls": 2418
+      },
+      "sql.query": {
+        "wall_ms": 7679720,
+        "thread_cpu_ms": 5286,
+        "calls": 26833
+      },
+      "sql.update": {
+        "wall_ms": 84675,
+        "thread_cpu_ms": 874,
+        "calls": 6754
+      },
+      "worker.consume": {
+        "wall_ms": 233089,
+        "thread_cpu_ms": 505,
+        "calls": 184
+      },
+      "worker.maintenance": {
+        "wall_ms": 381258,
+        "thread_cpu_ms": 1997,
+        "calls": 358
+      },
+      "worker.outbox": {
+        "wall_ms": 360880,
+        "thread_cpu_ms": 869,
+        "calls": 517
+      },
+      "worker.recover": {
+        "wall_ms": 2814,
+        "thread_cpu_ms": 3,
+        "calls": 19
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:10:28.358721196Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 14
+      },
+      "actors.total": {
+        "wall_ms": 9518,
+        "thread_cpu_ms": 164,
+        "calls": 14
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2604,
+        "thread_cpu_ms": 116,
+        "calls": 226
+      },
+      "jwt.verify": {
+        "wall_ms": 207243,
+        "thread_cpu_ms": 2391,
+        "calls": 11196
+      },
+      "location.get": {
+        "wall_ms": 802900,
+        "thread_cpu_ms": 653,
+        "calls": 7104
+      },
+      "location.nearest": {
+        "wall_ms": 153439,
+        "thread_cpu_ms": 517,
+        "calls": 1002
+      },
+      "redis.command": {
+        "wall_ms": 113250,
+        "thread_cpu_ms": 194,
+        "calls": 1238
+      },
+      "redis.lua": {
+        "wall_ms": 2821041,
+        "thread_cpu_ms": 1679,
+        "calls": 16112
+      },
+      "sql.count": {
+        "wall_ms": 32396,
+        "thread_cpu_ms": 482,
+        "calls": 2573
+      },
+      "sql.query": {
+        "wall_ms": 8181103,
+        "thread_cpu_ms": 5685,
+        "calls": 29447
+      },
+      "sql.update": {
+        "wall_ms": 90487,
+        "thread_cpu_ms": 934,
+        "calls": 7359
+      },
+      "worker.consume": {
+        "wall_ms": 249982,
+        "thread_cpu_ms": 545,
+        "calls": 201
+      },
+      "worker.maintenance": {
+        "wall_ms": 399825,
+        "thread_cpu_ms": 2048,
+        "calls": 379
+      },
+      "worker.outbox": {
+        "wall_ms": 384171,
+        "thread_cpu_ms": 908,
+        "calls": 550
+      },
+      "worker.recover": {
+        "wall_ms": 2836,
+        "thread_cpu_ms": 3,
+        "calls": 20
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:10:58.35873243Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 14
+      },
+      "actors.total": {
+        "wall_ms": 9518,
+        "thread_cpu_ms": 164,
+        "calls": 14
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2604,
+        "thread_cpu_ms": 116,
+        "calls": 226
+      },
+      "jwt.verify": {
+        "wall_ms": 219016,
+        "thread_cpu_ms": 2546,
+        "calls": 12264
+      },
+      "location.get": {
+        "wall_ms": 867831,
+        "thread_cpu_ms": 703,
+        "calls": 7836
+      },
+      "location.nearest": {
+        "wall_ms": 161857,
+        "thread_cpu_ms": 535,
+        "calls": 1043
+      },
+      "redis.command": {
+        "wall_ms": 120049,
+        "thread_cpu_ms": 199,
+        "calls": 1302
+      },
+      "redis.lua": {
+        "wall_ms": 3025127,
+        "thread_cpu_ms": 1765,
+        "calls": 17589
+      },
+      "sql.count": {
+        "wall_ms": 34613,
+        "thread_cpu_ms": 502,
+        "calls": 2739
+      },
+      "sql.query": {
+        "wall_ms": 8662825,
+        "thread_cpu_ms": 6106,
+        "calls": 32206
+      },
+      "sql.update": {
+        "wall_ms": 96972,
+        "thread_cpu_ms": 1001,
+        "calls": 8032
+      },
+      "worker.consume": {
+        "wall_ms": 265102,
+        "thread_cpu_ms": 581,
+        "calls": 217
+      },
+      "worker.maintenance": {
+        "wall_ms": 417973,
+        "thread_cpu_ms": 2105,
+        "calls": 402
+      },
+      "worker.outbox": {
+        "wall_ms": 408630,
+        "thread_cpu_ms": 949,
+        "calls": 580
+      },
+      "worker.recover": {
+        "wall_ms": 2938,
+        "thread_cpu_ms": 3,
+        "calls": 21
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:11:28.359746356Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 14
+      },
+      "actors.total": {
+        "wall_ms": 9518,
+        "thread_cpu_ms": 164,
+        "calls": 14
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2604,
+        "thread_cpu_ms": 116,
+        "calls": 226
+      },
+      "jwt.verify": {
+        "wall_ms": 232893,
+        "thread_cpu_ms": 2709,
+        "calls": 13593
+      },
+      "location.get": {
+        "wall_ms": 945354,
+        "thread_cpu_ms": 756,
+        "calls": 8733
+      },
+      "location.nearest": {
+        "wall_ms": 169236,
+        "thread_cpu_ms": 555,
+        "calls": 1087
+      },
+      "redis.command": {
+        "wall_ms": 125391,
+        "thread_cpu_ms": 205,
+        "calls": 1370
+      },
+      "redis.lua": {
+        "wall_ms": 3254151,
+        "thread_cpu_ms": 1861,
+        "calls": 19379
+      },
+      "sql.count": {
+        "wall_ms": 35894,
+        "thread_cpu_ms": 522,
+        "calls": 2910
+      },
+      "sql.query": {
+        "wall_ms": 9099893,
+        "thread_cpu_ms": 6589,
+        "calls": 35382
+      },
+      "sql.update": {
+        "wall_ms": 101634,
+        "thread_cpu_ms": 1068,
+        "calls": 8743
+      },
+      "worker.consume": {
+        "wall_ms": 280380,
+        "thread_cpu_ms": 622,
+        "calls": 234
+      },
+      "worker.maintenance": {
+        "wall_ms": 435820,
+        "thread_cpu_ms": 2158,
+        "calls": 424
+      },
+      "worker.outbox": {
+        "wall_ms": 431158,
+        "thread_cpu_ms": 996,
+        "calls": 620
+      },
+      "worker.recover": {
+        "wall_ms": 3132,
+        "thread_cpu_ms": 3,
+        "calls": 22
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:11:58.557272927Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 14
+      },
+      "actors.total": {
+        "wall_ms": 9518,
+        "thread_cpu_ms": 164,
+        "calls": 14
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2604,
+        "thread_cpu_ms": 116,
+        "calls": 226
+      },
+      "jwt.verify": {
+        "wall_ms": 244405,
+        "thread_cpu_ms": 2885,
+        "calls": 15160
+      },
+      "location.get": {
+        "wall_ms": 1021231,
+        "thread_cpu_ms": 813,
+        "calls": 9873
+      },
+      "location.nearest": {
+        "wall_ms": 178159,
+        "thread_cpu_ms": 580,
+        "calls": 1146
+      },
+      "redis.command": {
+        "wall_ms": 131565,
+        "thread_cpu_ms": 211,
+        "calls": 1459
+      },
+      "redis.lua": {
+        "wall_ms": 3475146,
+        "thread_cpu_ms": 1969,
+        "calls": 21494
+      },
+      "sql.count": {
+        "wall_ms": 37515,
+        "thread_cpu_ms": 550,
+        "calls": 3142
+      },
+      "sql.query": {
+        "wall_ms": 9550974,
+        "thread_cpu_ms": 7153,
+        "calls": 39366
+      },
+      "sql.update": {
+        "wall_ms": 106911,
+        "thread_cpu_ms": 1155,
+        "calls": 9685
+      },
+      "worker.consume": {
+        "wall_ms": 298672,
+        "thread_cpu_ms": 674,
+        "calls": 256
+      },
+      "worker.maintenance": {
+        "wall_ms": 454645,
+        "thread_cpu_ms": 2234,
+        "calls": 445
+      },
+      "worker.outbox": {
+        "wall_ms": 456057,
+        "thread_cpu_ms": 1052,
+        "calls": 666
+      },
+      "worker.recover": {
+        "wall_ms": 3232,
+        "thread_cpu_ms": 3,
+        "calls": 23
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:12:28.558598596Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 14
+      },
+      "actors.total": {
+        "wall_ms": 9518,
+        "thread_cpu_ms": 164,
+        "calls": 14
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2604,
+        "thread_cpu_ms": 116,
+        "calls": 226
+      },
+      "jwt.verify": {
+        "wall_ms": 254146,
+        "thread_cpu_ms": 3039,
+        "calls": 16573
+      },
+      "location.get": {
+        "wall_ms": 1093916,
+        "thread_cpu_ms": 866,
+        "calls": 10950
+      },
+      "location.nearest": {
+        "wall_ms": 182948,
+        "thread_cpu_ms": 595,
+        "calls": 1182
+      },
+      "redis.command": {
+        "wall_ms": 135584,
+        "thread_cpu_ms": 215,
+        "calls": 1512
+      },
+      "redis.lua": {
+        "wall_ms": 3706814,
+        "thread_cpu_ms": 2060,
+        "calls": 23309
+      },
+      "sql.count": {
+        "wall_ms": 37899,
+        "thread_cpu_ms": 567,
+        "calls": 3285
+      },
+      "sql.query": {
+        "wall_ms": 9856616,
+        "thread_cpu_ms": 7725,
+        "calls": 42816
+      },
+      "sql.update": {
+        "wall_ms": 109932,
+        "thread_cpu_ms": 1211,
+        "calls": 10310
+      },
+      "worker.consume": {
+        "wall_ms": 309795,
+        "thread_cpu_ms": 707,
+        "calls": 274
+      },
+      "worker.maintenance": {
+        "wall_ms": 467682,
+        "thread_cpu_ms": 2298,
+        "calls": 482
+      },
+      "worker.outbox": {
+        "wall_ms": 472174,
+        "thread_cpu_ms": 1095,
+        "calls": 707
+      },
+      "worker.recover": {
+        "wall_ms": 3432,
+        "thread_cpu_ms": 4,
+        "calls": 24
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:12:58.559747521Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 14
+      },
+      "actors.total": {
+        "wall_ms": 9518,
+        "thread_cpu_ms": 164,
+        "calls": 14
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2604,
+        "thread_cpu_ms": 116,
+        "calls": 226
+      },
+      "jwt.verify": {
+        "wall_ms": 254146,
+        "thread_cpu_ms": 3039,
+        "calls": 16573
+      },
+      "location.get": {
+        "wall_ms": 1094416,
+        "thread_cpu_ms": 867,
+        "calls": 10960
+      },
+      "location.nearest": {
+        "wall_ms": 182948,
+        "thread_cpu_ms": 595,
+        "calls": 1182
+      },
+      "redis.command": {
+        "wall_ms": 135607,
+        "thread_cpu_ms": 215,
+        "calls": 1513
+      },
+      "redis.lua": {
+        "wall_ms": 3707388,
+        "thread_cpu_ms": 2061,
+        "calls": 23318
+      },
+      "sql.count": {
+        "wall_ms": 37899,
+        "thread_cpu_ms": 567,
+        "calls": 3285
+      },
+      "sql.query": {
+        "wall_ms": 9857228,
+        "thread_cpu_ms": 7752,
+        "calls": 42983
+      },
+      "sql.update": {
+        "wall_ms": 109932,
+        "thread_cpu_ms": 1211,
+        "calls": 10310
+      },
+      "worker.consume": {
+        "wall_ms": 309817,
+        "thread_cpu_ms": 707,
+        "calls": 275
+      },
+      "worker.maintenance": {
+        "wall_ms": 468043,
+        "thread_cpu_ms": 2318,
+        "calls": 542
+      },
+      "worker.outbox": {
+        "wall_ms": 472285,
+        "thread_cpu_ms": 1115,
+        "calls": 736
+      },
+      "worker.recover": {
+        "wall_ms": 3455,
+        "thread_cpu_ms": 4,
+        "calls": 25
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:13:28.560924627Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 14
+      },
+      "actors.total": {
+        "wall_ms": 9518,
+        "thread_cpu_ms": 164,
+        "calls": 14
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2604,
+        "thread_cpu_ms": 116,
+        "calls": 226
+      },
+      "jwt.verify": {
+        "wall_ms": 254146,
+        "thread_cpu_ms": 3039,
+        "calls": 16573
+      },
+      "location.get": {
+        "wall_ms": 1094416,
+        "thread_cpu_ms": 867,
+        "calls": 10960
+      },
+      "location.nearest": {
+        "wall_ms": 182948,
+        "thread_cpu_ms": 595,
+        "calls": 1182
+      },
+      "redis.command": {
+        "wall_ms": 135629,
+        "thread_cpu_ms": 215,
+        "calls": 1514
+      },
+      "redis.lua": {
+        "wall_ms": 3707410,
+        "thread_cpu_ms": 2061,
+        "calls": 23319
+      },
+      "sql.count": {
+        "wall_ms": 37899,
+        "thread_cpu_ms": 567,
+        "calls": 3285
+      },
+      "sql.query": {
+        "wall_ms": 9857546,
+        "thread_cpu_ms": 7778,
+        "calls": 43131
+      },
+      "sql.update": {
+        "wall_ms": 109932,
+        "thread_cpu_ms": 1211,
+        "calls": 10310
+      },
+      "worker.consume": {
+        "wall_ms": 309840,
+        "thread_cpu_ms": 707,
+        "calls": 276
+      },
+      "worker.maintenance": {
+        "wall_ms": 468274,
+        "thread_cpu_ms": 2340,
+        "calls": 601
+      },
+      "worker.outbox": {
+        "wall_ms": 472508,
+        "thread_cpu_ms": 1137,
+        "calls": 766
+      },
+      "worker.recover": {
+        "wall_ms": 3478,
+        "thread_cpu_ms": 4,
+        "calls": 26
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-27T04:13:58.562111769Z",
+    "instance": "srv-dcnvmbkipgvc73drvt60-sdm2x",
+    "stages": {
+      "actors.redis": {
+        "wall_ms": 1803,
+        "thread_cpu_ms": 8,
+        "calls": 14
+      },
+      "actors.total": {
+        "wall_ms": 9518,
+        "thread_cpu_ms": 164,
+        "calls": 14
+      },
+      "bcrypt.bootstrap": {
+        "wall_ms": 5199,
+        "thread_cpu_ms": 270,
+        "calls": 1
+      },
+      "bcrypt.dummy": {
+        "wall_ms": 3700,
+        "thread_cpu_ms": 309,
+        "calls": 1
+      },
+      "bcrypt.login": {
+        "wall_ms": 5803,
+        "thread_cpu_ms": 538,
+        "calls": 2
+      },
+      "bcrypt.register": {
+        "wall_ms": 4299,
+        "thread_cpu_ms": 268,
+        "calls": 1
+      },
+      "jwt.issue": {
+        "wall_ms": 2604,
+        "thread_cpu_ms": 116,
+        "calls": 226
+      },
+      "jwt.verify": {
+        "wall_ms": 254146,
+        "thread_cpu_ms": 3039,
+        "calls": 16573
+      },
+      "location.get": {
+        "wall_ms": 1094416,
+        "thread_cpu_ms": 867,
+        "calls": 10960
+      },
+      "location.nearest": {
+        "wall_ms": 182948,
+        "thread_cpu_ms": 595,
+        "calls": 1182
+      },
+      "redis.command": {
+        "wall_ms": 135652,
+        "thread_cpu_ms": 215,
+        "calls": 1515
+      },
+      "redis.lua": {
+        "wall_ms": 3707434,
+        "thread_cpu_ms": 2061,
+        "calls": 23320
+      },
+      "sql.count": {
+        "wall_ms": 37899,
+        "thread_cpu_ms": 567,
+        "calls": 3285
+      },
+      "sql.query": {
+        "wall_ms": 9857726,
+        "thread_cpu_ms": 7803,
+        "calls": 43281
+      },
+      "sql.update": {
+        "wall_ms": 109932,
+        "thread_cpu_ms": 1211,
+        "calls": 10310
+      },
+      "worker.consume": {
+        "wall_ms": 309863,
+        "thread_cpu_ms": 708,
+        "calls": 277
+      },
+      "worker.maintenance": {
+        "wall_ms": 468424,
+        "thread_cpu_ms": 2361,
+        "calls": 661
+      },
+      "worker.outbox": {
+        "wall_ms": 472645,
+        "thread_cpu_ms": 1158,
+        "calls": 796
+      },
+      "worker.recover": {
+        "wall_ms": 3500,
+        "thread_cpu_ms": 4,
+        "calls": 27
+      }
+    }
+  }
+]

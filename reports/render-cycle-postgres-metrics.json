@@ -1,0 +1,177 @@
+{
+  "resourceId": "dpg-dcnvlmkipgvc73dru1gg-a",
+  "timeRange": {
+    "start": "2026-12-27T04:02:48Z",
+    "end": "2026-12-27T04:12:25Z"
+  },
+  "metrics": [
+    {
+      "type": "cpu_usage",
+      "data": [
+        {
+          "labels": [
+            {
+              "field": "resource",
+              "value": "dpg-dcnvlmkipgvc73dru1gg-a"
+            }
+          ],
+          "unit": "cpu",
+          "values": [
+            {
+              "timestamp": "2026-12-27T04:02:48Z",
+              "value": 0.0095719835
+            },
+            {
+              "timestamp": "2026-12-27T04:03:48Z",
+              "value": 0.014354933
+            },
+            {
+              "timestamp": "2026-12-27T04:04:48Z",
+              "value": 0.015781667
+            },
+            {
+              "timestamp": "2026-12-27T04:05:48Z",
+              "value": 0.02032235
+            },
+            {
+              "timestamp": "2026-12-27T04:06:48Z",
+              "value": 0.019644534
+            },
+            {
+              "timestamp": "2026-12-27T04:07:48Z",
+              "value": 0.020765033
+            },
+            {
+              "timestamp": "2026-12-27T04:08:48Z",
+              "value": 0.029325534
+            },
+            {
+              "timestamp": "2026-12-27T04:09:48Z",
+              "value": 0.025858883
+            },
+            {
+              "timestamp": "2026-12-27T04:10:48Z",
+              "value": 0.0206881
+            },
+            {
+              "timestamp": "2026-12-27T04:11:48Z",
+              "value": 0.03484065
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "memory_usage",
+      "data": [
+        {
+          "labels": [
+            {
+              "field": "resource",
+              "value": "dpg-dcnvlmkipgvc73dru1gg-a"
+            }
+          ],
+          "unit": "bytes",
+          "values": [
+            {
+              "timestamp": "2026-12-27T04:02:48Z",
+              "value": 49422336
+            },
+            {
+              "timestamp": "2026-12-27T04:03:48Z",
+              "value": 51441664
+            },
+            {
+              "timestamp": "2026-12-27T04:04:48Z",
+              "value": 52310016
+            },
+            {
+              "timestamp": "2026-12-27T04:05:48Z",
+              "value": 52994050
+            },
+            {
+              "timestamp": "2026-12-27T04:06:48Z",
+              "value": 53682176
+            },
+            {
+              "timestamp": "2026-12-27T04:07:48Z",
+              "value": 53854210
+            },
+            {
+              "timestamp": "2026-12-27T04:08:48Z",
+              "value": 54530050
+            },
+            {
+              "timestamp": "2026-12-27T04:09:48Z",
+              "value": 54251520
+            },
+            {
+              "timestamp": "2026-12-27T04:10:48Z",
+              "value": 54415360
+            },
+            {
+              "timestamp": "2026-12-27T04:11:48Z",
+              "value": 54808576
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "active_connections",
+      "data": [
+        {
+          "labels": [
+            {
+              "field": "resource",
+              "value": "dpg-dcnvlmkipgvc73dru1gg-a"
+            }
+          ],
+          "unit": "unitless",
+          "values": [
+            {
+              "timestamp": "2026-12-27T04:02:48Z",
+              "value": 3
+            },
+            {
+              "timestamp": "2026-12-27T04:03:48Z",
+              "value": 3
+            },
+            {
+              "timestamp": "2026-12-27T04:04:48Z",
+              "value": 3
+            },
+            {
+              "timestamp": "2026-12-27T04:05:48Z",
+              "value": 3
+            },
+            {
+              "timestamp": "2026-12-27T04:06:48Z",
+              "value": 3
+            },
+            {
+              "timestamp": "2026-12-27T04:07:48Z",
+              "value": 3
+            },
+            {
+              "timestamp": "2026-12-27T04:08:48Z",
+              "value": 3
+            },
+            {
+              "timestamp": "2026-12-27T04:09:48Z",
+              "value": 3
+            },
+            {
+              "timestamp": "2026-12-27T04:10:48Z",
+              "value": 3
+            },
+            {
+              "timestamp": "2026-12-27T04:11:48Z",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

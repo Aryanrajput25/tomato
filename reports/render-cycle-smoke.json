@@ -1,0 +1,114 @@
+{
+  "timestamp": "2026-12-27T04:00:36.751Z",
+  "base_url": "https://tomato-backend-0fg9.onrender.com",
+  "scope": "smoke only; not the required full evaluation",
+  "requests": [
+    {
+      "name": "dependency_health",
+      "status": 200,
+      "elapsed_ms": 2461
+    },
+    {
+      "name": "readiness",
+      "status": 200,
+      "elapsed_ms": 221
+    },
+    {
+      "name": "swagger",
+      "status": 200,
+      "elapsed_ms": 1417
+    },
+    {
+      "name": "openapi",
+      "status": 200,
+      "elapsed_ms": 15993
+    },
+    {
+      "name": "anonymous_admin_denied",
+      "status": 401,
+      "elapsed_ms": 297
+    },
+    {
+      "name": "actor_provisioning",
+      "status": 201,
+      "elapsed_ms": 4298
+    },
+    {
+      "name": "customer_admin_denied",
+      "status": 403,
+      "elapsed_ms": 719
+    },
+    {
+      "name": "order_creation",
+      "status": 201,
+      "elapsed_ms": 1156
+    },
+    {
+      "name": "order_ownership_denied",
+      "status": 403,
+      "elapsed_ms": 701
+    },
+    {
+      "name": "unsigned_payment_denied",
+      "status": 401,
+      "elapsed_ms": 294
+    },
+    {
+      "name": "signed_payment",
+      "status": 200,
+      "elapsed_ms": 604
+    },
+    {
+      "name": "restaurant_acceptance",
+      "status": 200,
+      "elapsed_ms": 994
+    },
+    {
+      "name": "order_ready",
+      "status": 200,
+      "elapsed_ms": 535
+    },
+    {
+      "name": "offer_poll",
+      "status": 200,
+      "elapsed_ms": 859
+    },
+    {
+      "name": "offer_poll",
+      "status": 200,
+      "elapsed_ms": 489
+    },
+    {
+      "name": "offer_acceptance",
+      "status": 200,
+      "elapsed_ms": 867
+    },
+    {
+      "name": "rider_movement",
+      "status": 200,
+      "elapsed_ms": 505
+    },
+    {
+      "name": "pickup",
+      "status": 200,
+      "elapsed_ms": 1409
+    },
+    {
+      "name": "delivery",
+      "status": 200,
+      "elapsed_ms": 867
+    }
+  ],
+  "passed": true,
+  "actor_counts": {
+    "riders": 2,
+    "restaurants": 1,
+    "customers": 2
+  },
+  "order_id": "19fb5462-3ed3-4c34-be3e-1deef988cb6f",
+  "offer_observed_ms": 2698,
+  "sse_snapshots": 7,
+  "live_location_eta_via_sse": true,
+  "delivered_status_via_sse": true,
+  "elapsed_seconds": 35.97
+}
