@@ -1,9 +1,0 @@
-{
-  "admin_login_status": 200,
-  "public_registration_status": 201,
-  "admin_access_status": 200,
-  "ordinary_user_status": 403,
-  "unauthenticated_status": 401,
-  "observed_delay_reason": "PAYMENT_PENDING",
-  "timestamp": "2026-12-26T12:51:08.438Z"
-}

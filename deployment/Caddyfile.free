@@ -1,5 +1,0 @@
-{$PUBLIC_HOST} {
-    # Caddy flushes text/event-stream immediately by default.
-    # No compression, response buffering, cache, or short stream timeout is added.
-    reverse_proxy app:8080
-}

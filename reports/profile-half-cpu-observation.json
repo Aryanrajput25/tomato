@@ -1,7 +1,0 @@
-{
-  "scope": "Local constrained diagnostic stopped after the required creation deadline was already missed; not a completed evaluator result",
-  "stopped_after_seconds": 190.035,
-  "orders_created": 120,
-  "cpu_limit": 0.5,
-  "continued_optimization": false
-}
